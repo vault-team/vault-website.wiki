@@ -26,6 +26,10 @@ Install MySQL / MariaDB with version >= 5.6
 (https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
 2.  Unzip the source code
 3.  Modify configurations in `conf/vault_query_router.conf`
+Parameter Name | Description
+------------ | -------------
+BACKEND_DB_HOST| The IP address of the host 
+
 4.  Start query router by `bin/daemon.sh start`
 5.  (Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
 
