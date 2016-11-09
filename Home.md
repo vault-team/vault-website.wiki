@@ -3,6 +3,6 @@
 [//]: # (* [Introduction](https://github.com/polyu-vault/vault-website/wikimark))
 * Installation:
     * Prerequisite
-    * [Install Vault Query Router](https://github.com/polyu-vault/vault-website/wiki)
+    * [Install Vault Query Router](https://github.com/polyu-vault/vault-website/wiki/Query-Router)
     * [Install Vault Deployment Master](https://github.com/polyu-vault/vault-website/wiki)
     * [Install Vault Openstack Dashboard Extension](https://github.com/polyu-vault/vault-website/wiki)
