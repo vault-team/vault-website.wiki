@@ -20,7 +20,7 @@ Install MySQL / MariaDB with version >= 5.6
 5.  (Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
 
 # Install Deployment Master
-1. Download deployment master from:
+1. Download deployment master from:                        
 [https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
 (https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
 2. Modify configurations in `conf/deployment_master.conf`
