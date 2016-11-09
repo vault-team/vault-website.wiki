@@ -6,4 +6,15 @@ Before installing Vault, a OpenStack cluster should be prepared. Vault is based 
 ## OpenStack Trove Kilo
 Vault depends on OpenStack Trove to create parallel database instances. The parallel database instances launched with Vault require a Trove Vertica Image, therefore you should prepare a Trove Vertica Image before the parallel database instances creation. For the details of Trove Image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
+
 ## MySQL
+Install MySQL / MariaDB with version >= 5.6
+
+# Prerequisite
+## Install Query Router
+1.  Download query router binary distribution :
+	[https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk](https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
+2.  Unzip the source code
+3.  change configation in `conf/vault_query_router.conf`
+4.  start query router by `bin/daemon.sh start`
+5.  (Optional) to ensure the query router run normally,  check log file in `log/qr.log` 
