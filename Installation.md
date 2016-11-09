@@ -13,7 +13,8 @@ Install MySQL / MariaDB with version >= 5.6
 # Prerequisite
 ## Install Query Router
 1.  Download query router binary distribution:
-[https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk](https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
+[https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk]
+(https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
 2.  Unzip the source code
 3.  change configation in `conf/vault_query_router.conf`
 4.  start query router by `bin/daemon.sh start`
