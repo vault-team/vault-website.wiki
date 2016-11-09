@@ -7,8 +7,18 @@ Before installing Vault, a OpenStack cluster should be prepared. Vault is based 
 Vault depends on OpenStack Trove to create parallel database instances. The parallel database instances launched with Vault require a Trove Vertica Image, therefore you should prepare a Trove Vertica Image before the parallel database instances creation. For the details of Trove Image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
+Please ensure you are able to create a parallel database instances before using the parallel database a service.
+
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
+1. Create a user for the backend database and grant user permission for the database use
+2. Upload the SQL schema file, the schema file can be download from:
+
+3. Create the thrifty database 
+   create database thrifty;
+
+GRANT ALL PRIVILEGES ON *.* TO 'thrifty'@'%'
+mysql -u thrifty -p thrifty < dump20161012.sql
 
 # Install Query Router
 1.  Download query router binary distribution:                                                            
@@ -27,7 +37,7 @@ Install MySQL / MariaDB with version >= 5.6
 3. Start deployment master by `bin/daemon.sh start`
 
 # Install Dashboard
-1. Download dashboard code 
+1. Download dashboard code from:                   
 2. Unzip the source code
 3. Move all the files to …..
 4. Change the configuration variables in file….
