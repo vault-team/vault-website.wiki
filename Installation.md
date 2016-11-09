@@ -1,3 +1,4 @@
+# Download 
 # Prerequisite
 ## OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document. 
@@ -11,12 +12,20 @@ Please ensure you are able to create a parallel database instances before using 
 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
+
+## Download Vault Binary Package
+Vault package can be download:
+[https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip](https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip)
+## Unpack the Binary Package
+Unzip the Zip file. It will be extracted into a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
+
+
+# Load Vault database schema 
 1. Create a user for the backend database and grant user permission for the database use
 2. Upload the SQL schema file, the schema file can be download from:
-
 3. Create the thrifty database
    `create database thrifty;`
-4. Grant the database permission
+4. Gra1. nt the database permission
 5. Import the database schema
    `mysql -u USER_NAME -p DB_PASSWORD < SQL_SCHEMA_FILE`
 
