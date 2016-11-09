@@ -15,6 +15,13 @@ Install MySQL / MariaDB with version >= 5.6
 [https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk]
 (https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
 2.  Unzip the source code
-3.  change configation in `conf/vault_query_router.conf`
-4.  start query router by `bin/daemon.sh start`
-5.  (Optional) to ensure the query router run normally,  check log file in `log/qr.log` 
+3.  Modify configurations in `conf/vault_query_router.conf`
+4.  Start query router by `bin/daemon.sh start`
+5.  (Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
+
+# Install Deployment Master
+1. Download deployment master from:
+[https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
+(https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
+2. Modify configurations in `conf/deployment_master.conf`
+3. Start deployment master by `bin/daemon.sh start`
