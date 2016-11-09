@@ -14,11 +14,11 @@ Install MySQL / MariaDB with version >= 5.6
 1. Create a user for the backend database and grant user permission for the database use
 2. Upload the SQL schema file, the schema file can be download from:
 
-3. Create the thrifty database 
+3. Create the thrifty database
    create database thrifty;
-
-GRANT ALL PRIVILEGES ON *.* TO 'thrifty'@'%'
-mysql -u thrifty -p thrifty < dump20161012.sql
+4. Grant the database permission
+5. Import the database schema
+   mysql -u USER_NAME -p DB_PASSWORD < SQL_SCHEMA_FILE
 
 # Install Query Router
 1.  Download query router binary distribution:                                                            
