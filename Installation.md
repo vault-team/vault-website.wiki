@@ -10,8 +10,7 @@ Vault depends on OpenStack Trove to create parallel database instances. The para
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
 
-# Prerequisite
-## Install Query Router
+# Install Query Router
 1.  Download query router binary distribution: 
 [https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk]
 (https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
