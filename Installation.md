@@ -25,3 +25,10 @@ Install MySQL / MariaDB with version >= 5.6
 (https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
 2. Modify configurations in `conf/deployment_master.conf`
 3. Start deployment master by `bin/daemon.sh start`
+
+# Install Dashboard
+1. Download dashboard code 
+2. Unzip the source code
+3. Move all the files to …..
+4. Change the configuration variables in file….
+5. Execute command “service apache reload”
