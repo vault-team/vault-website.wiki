@@ -15,10 +15,10 @@ Install MySQL / MariaDB with version >= 5.6
 2. Upload the SQL schema file, the schema file can be download from:
 
 3. Create the thrifty database
-   create database thrifty;
+   `create database thrifty;`
 4. Grant the database permission
 5. Import the database schema
-   mysql -u USER_NAME -p DB_PASSWORD < SQL_SCHEMA_FILE
+   `mysql -u USER_NAME -p DB_PASSWORD < SQL_SCHEMA_FILE`
 
 # Install Query Router
 1.  Download query router binary distribution:                                                            
