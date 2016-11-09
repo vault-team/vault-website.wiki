@@ -25,7 +25,7 @@ Install MySQL / MariaDB with version >= 5.6
 [https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk]
 (https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
 2.  Unzip the source code
-3.  Modify configurations in `conf/vault_query_router.conf`
+3.  Modify configurations in `conf/vault_query_router.conf`                          
 Parameter Name | Description
 ------------ | -------------
 BACKEND_DB_HOST| The IP address of the host 
