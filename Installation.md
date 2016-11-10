@@ -13,14 +13,15 @@ Please ensure you are able to create a parallel database instances before using 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
 
-# Download Vault Binary Package
+# Steps
+## Download Vault Binary Package
 Vault package can be download:
 [https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip](https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip)
 ## Unpack the Binary Package
 Unzip the Zip file. It will be extracted into a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
 
 
-# Load Vault database schema 
+## Load Vault database schema 
 1. Create a user for the backend database and grant user permission for the database use
 2. Upload the SQL schema file, the schema file can be download from:
 3. Create the thrifty database
@@ -29,7 +30,7 @@ Unzip the Zip file. It will be extracted into a directory "vault". Put the direc
 5. Import the database schema
    `mysql -u USER_NAME -p DB_PASSWORD < SQL_SCHEMA_FILE`
 
-# Install Query Router
+## Install Query Router
 1.  Download query router binary distribution:                                                            
 [https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk]
 (https://drive.google.com/open?id=0B4GMkoHWUAU8TEhQZXJsOHpkclk)
@@ -42,14 +43,14 @@ BACKEND_DB_HOST| The IP address of the host
 4.  Start query router by `bin/daemon.sh start`
 5.  (Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
 
-# Install Deployment Master
+## Install Deployment Master
 1. Download deployment master from:                        
 [https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
 (https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
 2. Modify configurations in `conf/deployment_master.conf`
 3. Start deployment master by `bin/daemon.sh start`
 
-# Install Dashboard
+## Install Dashboard
 1. Download dashboard code from:                   
 2. Unzip the source code
 3. Move all the files to …..
