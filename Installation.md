@@ -1,4 +1,3 @@
-# Download 
 # Prerequisite
 ## OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document. 
