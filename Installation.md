@@ -73,6 +73,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 2. Unzip the source code
 3. Move all the files to …..
 4. Change the configuration variables in `openstack_dashboard/dashboards/thrifty/conf.py`.
+
 Parameter Name | Description                       
 ------------ | ------------- 
 VAULT_DM_REST_URL | Specifies the Vault REST API URL
