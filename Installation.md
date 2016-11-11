@@ -12,6 +12,9 @@ Please ensure you are able to create a parallel database instances before using 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
 
+Populating the Time Zone Tables, you can refer to the MySQL official document.               
+[https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html]
+(https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html)
 # Steps
 ## Download Vault Binary Package
 Vault package can be download:
