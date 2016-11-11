@@ -16,7 +16,7 @@ Populating the Time Zone Tables, you can refer to the MySQL official document.
 [https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html]
 (https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html)
 
-After populating the time zone tables, you should login as the root of the database and set the time zone of the database as: `SET time_zone = GMT;`
+After populating the time zone tables, you should login as the root of the database and set the time zone of the database as: `mysql> SET time_zone = GMT;`
 
 # Steps
 ## Download Vault Binary Package
@@ -44,14 +44,14 @@ BACKEND_DB_HOST| The IP address of the host
 [https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
 (https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
 2. Modify configurations in `conf/deployment_master.conf`
-3. Start deployment master by `bin/daemon.sh start`
+3. Start deployment master by `$ bin/daemon.sh start`
 
 ## Install Dashboard
 1. Download dashboard code from:                   
 2. Unzip the source code
 3. Move all the files to …..
 4. Change the configuration variables in file….
-5. Execute command “service apache reload”
+5. Execute command “# service apache reload”
 
 ## Start Vault
 4.  Start query router by `bin/daemon.sh start`
