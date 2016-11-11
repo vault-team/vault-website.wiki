@@ -30,11 +30,17 @@ $ mysql -u DB_USER_NAME -p DB_PASSWORD < $VAULT_HOME/query_router/vault_db_schem
 ```
 
 ## Configurate Query Router
-Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`                          
+Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
+                        
 Parameter Name | Description                       
------------- | -------------                            
-BACKEND_DB_HOST| The IP address of the host                   
-
+------------ | -------------   
+LISTEN_HOST | Specifies the ip address of the host where query router runs on
+LISTEN_PORT | Specifies the port which query router listens on                         
+BACKEND_DB_HOST| Specifies the ip address of the host which containing the back-end database                  
+BACKEND_DB_PORT | Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
+BACKEND_DB_USERNAME | Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
 
 ## Configurate Deployment Master
