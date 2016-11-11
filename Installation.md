@@ -72,7 +72,17 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 1. Download dashboard code from:                   
 2. Unzip the source code
 3. Move all the files to …..
-4. Change the configuration variables in file….
+4. Change the configuration variables in `openstack_dashboard/dashboards/thrifty/conf.py`.
+Parameter Name | Description                       
+------------ | ------------- 
+VAULT_DM_REST_URL | Specifies the Vault REST API URL
+OPENSTACK_USERNAME | The user name in OpenStack
+OPENSTACK_PASSWORD | The password of the user in OpenStack
+PROJECT_ID | The id of the project you choose
+AUTH_URL | The authentication URL of Identity v2 API
+VAULT_PROJECT_ID | The id of the Vault project
+VAULT_ROLE_ID | the role id of the Vault project
+
 5. Execute command “# service apache reload”
 
 ## Start Vault
