@@ -48,6 +48,24 @@ BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 [https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
 (https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
 2. Modify configurations in `conf/deployment_master.conf`
+
+Parameter Name | Description                       
+------------ | -------------   
+BACKEND_DB_HOST | Specifies the ip address of the host which containing the back-end database
+BACKEND_DB_PORT | Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
+BACKEND_DB_USERNAME | Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD | Specifies the password of the back-end database
+OPENSTACK_USERNAME | The user name in OpenStack
+OPENSTACK_PASSWORD | The password of the user in OpenStack
+OPENSTACK_PROJECT_ID | The id of the project you choose
+OPENSTACK_AUTH_URL | The authentication URL of Identity v2 API
+OPENSTACK_CLUSTER_NAME | The name of the cluster you will create
+OPENSTACK_CLUSTER_DATASTORE | The name of the datastore your trove image located at
+OPENSTACK_CLUSTER_DATASTORE_VERSION | The version of the datastore your trove image located at
+OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you will create
+OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
+
 3. Start deployment master by `$ bin/daemon.sh start`
 
 ## Install Dashboard
