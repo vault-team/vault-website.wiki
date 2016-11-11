@@ -16,8 +16,7 @@ Populating the Time Zone Tables, you can refer to the MySQL official document.
 [https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html]
 (https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html)
 
-After populating the time zone tables, you should login as the root of the database and set the time zone of the database as:                 
-`SET time_zone = GMT;`
+After populating the time zone tables, you should login as the root of the database and set the time zone of the database as: `SET time_zone = GMT;`
 
 # Steps
 ## Download Vault Binary Package
