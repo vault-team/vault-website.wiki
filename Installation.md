@@ -16,7 +16,7 @@ Populating the Time Zone Tables, you can refer to the MySQL official document.
 [https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html]
 (https://dev.mysql.com/doc/refman/5.5/en/time-zone-support.html)
 
-After populating the time zone tables, you should set the time zone of the database as: 
+After populating the time zone tables, you should set the time zone of the database as:                 
 `SET time_zone = GMT;`
 
 # Steps
