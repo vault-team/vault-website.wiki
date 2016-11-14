@@ -87,12 +87,14 @@ AUTH_URL | The authentication URL of Identity v2 API
 VAULT_PROJECT_ID | The id of the Vault project
 VAULT_ROLE_ID | the role id of the Vault project
 
-5. Execute command “# service apache reload”
+5. Reload the web server by executing command
+```
+# service apache reload
+```
 
 ## Start Vault
 1.  Start deployment master by `$VAULT_HOME/deployment_master/bin/daemon.sh start`
 2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
-
 
 # TroubleShooting
 ## Log location
