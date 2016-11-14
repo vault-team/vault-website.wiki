@@ -89,7 +89,7 @@ VAULT_ROLE_ID | the role id of the Vault project
 
 5. Reload the web server by executing command
 ```
-# service apache reload
+service apache reload
 ```
 
 ## Start Vault
