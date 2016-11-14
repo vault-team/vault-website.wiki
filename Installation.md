@@ -44,10 +44,7 @@ BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
 
 ## Configurate Deployment Master
-1. Download deployment master from:                        
-[https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview]
-(https://bitbucket.org/polyuthrifty/thrifty-deploymentmaster/overview)
-2. Modify configurations in `conf/deployment_master.conf`
+Modify configurations in `$VAULT_HOME/conf/deployment_master.conf`
 
 Parameter Name | Description                       
 ------------ | -------------   
@@ -66,12 +63,16 @@ OPENSTACK_CLUSTER_DATASTORE_VERSION | The version of the datastore your trove im
 OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you will create
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
 
-3. Start deployment master by `$ bin/daemon.sh start`
-
 ## Install Dashboard
-1. Download dashboard code from:                   
-2. Unzip the source code
-3. Move all the files to …..
+1. Identify the directory of Openstack Horizon 
+* For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
+2. Link the Vault Dashboard code to Horizon
+```bash
+ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/
+ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/
+ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/
+```
+3. Move all the files t
 4. Change the configuration variables in `openstack_dashboard/dashboards/thrifty/conf.py`.
 
 Parameter Name | Description                       
@@ -87,7 +88,9 @@ VAULT_ROLE_ID | the role id of the Vault project
 5. Execute command “# service apache reload”
 
 ## Start Vault
-4.  Start query router by `$ bin/daemon.sh start`
+1.  Start deployment master by `$VAULT_HOME/deployment_master/bin/daemon.sh start`
+2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
+
 
 # TroubleShooting
 ## Log location
