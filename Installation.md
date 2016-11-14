@@ -66,13 +66,15 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 ## Install Dashboard
 1. Identify the directory of Openstack Horizon 
 * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
-2. Link the Vault Dashboard code to Horizon
+2. Link the Vault Dashboard code to Horizon. Execute commands
 ```bash
-ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/
-ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/
-ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/
+ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
 ```
-3. Move all the files t
 4. Change the configuration variables in `openstack_dashboard/dashboards/thrifty/conf.py`.
 
 Parameter Name | Description                       
