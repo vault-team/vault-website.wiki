@@ -32,7 +32,7 @@ Unzip the Zip file. It will be extracted into a directory "vault". Put the direc
 2. Create the user for Vault database
 3. Import the database schema
 ```bash
-$ mysql -u DB_USER_NAME -p DB_PASSWORD < $VAULT_HOME/query_router/vault_db_schema.sql
+$ mysql -u DB_USER_NAME -p DB_PASSWORD < $VAULT_HOME/thrifty_deploymentmaster/resources/vault_db_schema.sql
 ```
 
 ## Configurate Query Router
