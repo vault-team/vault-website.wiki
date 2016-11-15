@@ -50,7 +50,7 @@ BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
 
 ## Configurate Deployment Master
-Modify configurations in `$VAULT_HOME/conf/deployment_master.conf`
+Modify configurations in `$VAULT_HOME/thrifty_deploymentmaster/conf/deployment_master.conf`
 
 Parameter Name | Description                       
 ------------ | -------------   
