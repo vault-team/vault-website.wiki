@@ -68,6 +68,7 @@ OPENSTACK_CLUSTER_DATASTORE | The name of the datastore your trove image located
 OPENSTACK_CLUSTER_DATASTORE_VERSION | The version of the datastore your trove image located at
 OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you will create
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
+DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key pair file used for SSH connection to the database guest machine from local
 
 ## Install Dashboard
 1. Identify the directory of Openstack Horizon 
