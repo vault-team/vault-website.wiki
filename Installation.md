@@ -61,7 +61,7 @@ BACKEND_DB_USERNAME | Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 OPENSTACK_USERNAME | The user name in OpenStack
 OPENSTACK_PASSWORD | The password of the user in OpenStack
-OPENSTACK_PROJECT_ID | The id of the project you choose
+OPENSTACK_PROJECT_ID | The name of the project you choose
 OPENSTACK_AUTH_URL | The authentication URL of Identity v2 API
 OPENSTACK_CLUSTER_NAME | The name of the cluster you will create
 OPENSTACK_CLUSTER_DATASTORE | The name of the datastore your trove image located at
