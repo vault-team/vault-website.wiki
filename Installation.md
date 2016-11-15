@@ -81,7 +81,7 @@ ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/opensta
 ln -s $VAULT_HOME/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
 ```
-4. Change the configuration variables in `$VAULT_HOME/openstack_dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
+4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
 
 Parameter Name | Description                       
 ------------ | ------------- 
