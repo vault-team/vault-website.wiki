@@ -15,7 +15,7 @@ Vault depends on OpenStack Trove to create parallel database instances. The foll
 The parallel database instances launched with Vault require a Trove Vertica Image, therefore you should prepare a Trove Vertica Image before the parallel database instances creation. For the details of Trove Image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
-Please ensure that you are able to create and connect to the parallel database instance before using the parallel database a service.
+Please ensure that you are able to create the parallel database instance before using the parallel database a service.
 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
