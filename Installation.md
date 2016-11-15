@@ -28,7 +28,9 @@ Vault package can be download:
 Unzip the Zip file. It will be extracted into a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
 
 ## Load Vault database schema 
-1. Import the database schema
+1. Create the database
+2. Create the database user
+3. Import the database schema
 ```bash
 $ mysql -u DB_USER_NAME -p DB_PASSWORD < $VAULT_HOME/query_router/vault_db_schema.sql
 ```
