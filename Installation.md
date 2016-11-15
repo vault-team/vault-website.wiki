@@ -1,11 +1,9 @@
 # Prerequisite
 ## OpenStack Kilo
-Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document. 
-
+Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-The user with a role 'vault' or 'admin' can use Vault. So, you need to create vault project and role called 'vault' for using Vault.
-
+The user with a role 'vault' or 'admin' can use Vault. So, you need to create vault project and role called 'vault' for using Vault.                         
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html) 
 
