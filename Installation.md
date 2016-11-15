@@ -3,6 +3,8 @@
 Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document. 
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
+The user with a role 'vault' or 'admin' can use Vault. You need to create vault project and vault role for using Vault. 
+
 ## OpenStack Trove Kilo
 Vault depends on OpenStack Trove to create parallel database instances. The following link shows you how to install Trove in the existing OpenStack environment.
 [http://docs.openstack.org/developer/trove/dev/manual_install.html]
