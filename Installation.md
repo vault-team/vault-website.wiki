@@ -73,15 +73,21 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## Install Dashboard
-1. Identify the directory of Openstack Horizon 
+1. Remove the openstack-dashboard-ubuntu-theme package:
+`sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
+2. Identify the directory of Openstack Horizon 
 * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
-2. Link the Vault Dashboard code to Horizon. Execute commands
+3. Link the Vault Dashboard code to Horizon. Execute commands
 ```bash
 ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
+
+ln -s $VAULT_HOME/dashboard/vault-theme/_styles.scss ${HORIZON_HOME}/openstack_dashboard/static/dashboard/css;
+ln -s $VAULT_HOME/dashboard/vault-theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
+ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ```
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
 
