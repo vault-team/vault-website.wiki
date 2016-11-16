@@ -75,7 +75,6 @@ DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used f
 ## Install Dashboard
 1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
-
 2. Identify the directory of Openstack Horizon             
 * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute commands
@@ -100,9 +99,12 @@ PROJECT_ID | The id of the project you choose
 AUTH_URL | The authentication URL of Identity v2 API
 VAULT_PROJECT_ID | The id of the Vault project
 VAULT_ROLE_ID | the role id of the Vault project
-5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html`       
+
+5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
+      
 6. Add the following line into the template:         
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
+
 7. Reload the web server by executing command
 ```
 service apache2 restart
