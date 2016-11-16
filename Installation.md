@@ -102,10 +102,10 @@ VAULT_PROJECT_ID | The id of the Vault project
 VAULT_ROLE_ID | the role id of the Vault project
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html`       
-Add the following line into the template:      
+6. Add the following line into the template:         
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-6. Reload the web server by executing command
+7. Reload the web server by executing command
 ```
 service apache2 restart
 ```
