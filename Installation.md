@@ -88,6 +88,7 @@ ln -s $VAULT_HOME/dashboard/vault-theme/_styles.scss ${HORIZON_HOME}/openstack_d
 ln -s $VAULT_HOME/dashboard/vault-theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ```
+
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
 
 Parameter Name | Description                       
@@ -100,7 +101,7 @@ AUTH_URL | The authentication URL of Identity v2 API
 VAULT_PROJECT_ID | The id of the Vault project
 VAULT_ROLE_ID | the role id of the Vault project
 
-5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html`
+5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html`       
 Add the following line into the template:      
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
