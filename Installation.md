@@ -84,9 +84,6 @@ ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashb
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
-ln -s $VAULT_HOME/dashboard/vault-theme/_styles.scss ${HORIZON_HOME}/openstack_dashboard/static/dashboard/css;
-ln -s $VAULT_HOME/dashboard/vault-theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
-ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ```
 
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
