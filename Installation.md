@@ -76,7 +76,7 @@ DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used f
 1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon             
-  * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
+ * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute commands
 ```bash
 ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
