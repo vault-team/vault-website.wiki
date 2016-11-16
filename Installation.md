@@ -91,15 +91,15 @@ ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack
 
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
 
-Parameter Name | Description                       
------------- | ------------- 
-VAULT_DM_REST_URL | Specifies the Vault REST API URL
-OPENSTACK_USERNAME | The user name in OpenStack
-OPENSTACK_PASSWORD | The password of the user in OpenStack
-PROJECT_ID | The id of the project you choose
-AUTH_URL | The authentication URL of Identity v2 API
-VAULT_PROJECT_ID | The id of the Vault project
-VAULT_ROLE_ID | the role id of the Vault project
+ Parameter Name | Description                       
+ ------------ | ------------- 
+ VAULT_DM_REST_URL | Specifies the Vault REST API URL
+ OPENSTACK_USERNAME | The user name in OpenStack
+ OPENSTACK_PASSWORD | The password of the user in OpenStack
+ PROJECT_ID | The id of the project you choose
+ AUTH_URL | The authentication URL of Identity v2 API
+ VAULT_PROJECT_ID | The id of the Vault project
+ VAULT_ROLE_ID | the role id of the Vault project
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
       
