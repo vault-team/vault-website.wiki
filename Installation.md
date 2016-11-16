@@ -88,6 +88,10 @@ ln -s $VAULT_HOME/dashboard/vault-theme/_styles.scss ${HORIZON_HOME}/openstack_d
 ln -s $VAULT_HOME/dashboard/vault-theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
 ```
+4.
+5.
+6.
+7.
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
 
 Parameter Name | Description                       
