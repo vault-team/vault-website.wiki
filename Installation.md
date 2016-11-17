@@ -73,7 +73,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## Install Dashboard
-1. Remove the openstack-dashboard-ubuntu-theme package (Optional):           
+1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon             
  * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
