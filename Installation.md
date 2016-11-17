@@ -96,7 +96,7 @@ ln -s $VAULT_HOME/dashboard/vault-theme/vault_logo.png ${HORIZON_HOME}/openstack
  VAULT_DM_REST_URL | Specifies the Vault REST API URL
  OPENSTACK_USERNAME | The user name in OpenStack
  OPENSTACK_PASSWORD | The password of the user in OpenStack
- PROJECT_ID | The id of the project you choose
+ PROJECT_ID | The name of the project you choose
  AUTH_URL | The authentication URL of Identity v2 API
  VAULT_PROJECT_ID | The id of the Vault project
  VAULT_ROLE_ID | the role id of the Vault project
