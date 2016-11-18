@@ -20,7 +20,7 @@ Please ensure that you are able to create the parallel database instance before 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
 
-# Steps
+#Steps
 ## Download Vault Binary Package
 Vault package can be download:
 [https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip](https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip)
