@@ -16,31 +16,22 @@ Vault user need to register their account before using the Vault service.
 
 The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the Vault admin user do not  need to register for the Vault system.
 
-
-## Web-based system
-As a Vault end user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
-
-As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
-
-# Vault dashboard
+## Log in to the dashboard
 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in section 2.1.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the dashboard page. For example, http://IP_ADDRESS/horizon.
 4. Put your user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as an end user, the Vault tab will be displayed.
-    * If you are logged in as an administrator, the Vault Admin tab will be displayed. 
+    * If you are logged in as an administrator, the Vault Admin tab will be displayed.
 
+## Web-based system
+As a Vault end user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
 
-## Log in to the dashboard
-### Vault dashboard - Vault tab
-From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
- * Parallel Database Application: View, create and delete Parallel databases
- * Users: View, create and delete users in Parallel database 
+As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
-
-###Vault dashboard - Vault Admin tab
+# Services - Cloud Administrator
+## Vault dashboard - Vault Admin tab
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
 1. Tenants: View the list of all Tenant details.
@@ -52,54 +43,6 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png" width="636" height="250">
-
-## Services - Cloud end-user
-### Launch and manage Parallel databases
-Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
-#### Launch Parallel Database
-<img src="https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png" width="345" height="308">
-
-1. Log in to the dashboard.
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click the Parallel Database Application category.
-The dashboard shows the Parallel Databases with its name, id, node quantity status and so on.
-4. Click Request Parallel Database above the table.
-5. In the Request Parallel Database dialog box, specify the following values:
-	Tenant Name
-		Assign a name to the Tenant.
-	Node Quantity
-		To launch a multiple node parallel database, enter a value to specify the node quantity. 
-Flavor
-	Specify the size of the parallel database to launch
-6. Click Add. 
- * The parallel database starts to be created in the cloud.
-
-#### Manage a Parallel Database
-1. Log in to the dashboard
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click Parallel Database Application category.
-4. Select a parallel database
-5. Click the Delete Parallel Database to delete the unecessary parallel database in the cloud
-
-### Create and manage User
-<img src="https://github.com/polyu-vault/vault-website/blob/master/create_users.png" width="344" height="382">
-
-1. Log in to the dashboard.
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click User category.
- * The dashboard shows the users with their id, name and tenant name.
-4. Click Add User above the table.
-5. In the Add User dialog box, specify the following values:
-	Tenant Name
-		Decide the user to which of the tenant’s parallel databases 
-	User Name
-		Assign a name to the user
-	Password
-		Assign password to the user
-	Confirmed Password
-		The Confirmed Password should be same as the password entered in the Password field.
-6. Click Create User
-	The user is created in the specified parallel databases.
 
 ## Services - Cloud Administrator
 ### Viewing Tenant
@@ -135,6 +78,61 @@ SLA Guarantee area chart: reflects the percentage of time the tenant can meet th
 Tenants deployed: displays the list of tenants which belong to the same group.
 
 Unconsolidated tenants: displays the list of tenants which need to be consolidated.
+
+
+# Services - Cloud end-user
+## Vault dashboard - Vault tab
+From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
+ * Parallel Database Application: View, create and delete Parallel databases
+ * Users: View, create and delete users in Parallel database 
+
+<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
+
+## Launch and manage Parallel databases
+Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
+<img src="https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png" width="345" height="308">
+
+1. Log in to the dashboard.
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click the Parallel Database Application category.
+The dashboard shows the Parallel Databases with its name, id, node quantity status and so on.
+4. Click Request Parallel Database above the table.
+5. In the Request Parallel Database dialog box, specify the following values:
+	Tenant Name
+		Assign a name to the Tenant.
+	Node Quantity
+		To launch a multiple node parallel database, enter a value to specify the node quantity. 
+Flavor
+	Specify the size of the parallel database to launch
+6. Click Add. 
+ * The parallel database starts to be created in the cloud.
+
+## Manage a Parallel Database
+1. Log in to the dashboard
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click Parallel Database Application category.
+4. Select a parallel database
+5. Click the Delete Parallel Database to delete the unnecessary parallel database in the cloud
+
+## Create and manage User
+<img src="https://github.com/polyu-vault/vault-website/blob/master/create_users.png" width="344" height="382">
+
+1. Log in to the dashboard.
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click User category.
+ * The dashboard shows the users with their id, name and tenant name.
+4. Click Add User above the table.
+5. In the Add User dialog box, specify the following values:
+	Tenant Name
+		Decide the user to which of the tenant’s parallel databases 
+	User Name
+		Assign a name to the user
+	Password
+		Assign password to the user
+	Confirmed Password
+		The Confirmed Password should be same as the password entered in the Password field.
+6. Click Create User
+	The user is created in the specified parallel databases.
 
 # Deployment Master
 The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
