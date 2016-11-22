@@ -124,16 +124,13 @@ Consolidation Effectiveness: the effectiveness of the grouping after consolidati
 Composition: represents which tenants are involved in the group.
 
 ### Viewing Tenant Group Activity
+[[https://github.com/polyu-vault/vault-website/blob/master/tenant_group_status.png]]
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
-
 
 Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. For example, if the value of performance is 2.0 at 07:02:00, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
-
 SLA Guarantee area chart: reflects the percentage of time the tenant can meet their SLA. For example, if the value of RT-TTP is 100 which means the SLA could be reached all the time.
 
-
 Tenants deployed: displays the list of tenants which belong to the same group.
-
 
 Unconsolidated tenants: displays the list of tenants which need to be consolidated.
