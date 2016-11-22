@@ -38,7 +38,7 @@ From the Vault tab, you can view and manage the database within the Nova instanc
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database 
 
-[[https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png]]
+<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
 
 ###Vault dashboard - Vault Admin tab
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
@@ -51,7 +51,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
-[[https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png]]
+<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png" width="636" height="250">
 
 ## Services - Cloud end-user
 ### Launch and manage Parallel databases
@@ -110,7 +110,8 @@ Node Quantity: represents the number of nodes in parallel database that the tena
 Tenant Group ID: the ID represents which group the tenant is allocated to. 
 
 ### Viewing Tenant Activity
-[[https://github.com/polyu-vault/vault-website/blob/master/tenant_status.png]]
+<img src="https://github.com/polyu-vault/vault-website/blob/master/tenant_status.png" width="639" height="265">
+
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
 The activity of tenant will be displayed within a specified time period. For example, if there is 1 query of tenant 1 executed at 20:22:25, then the activity of tenant will be 1 at 20:22:30.
