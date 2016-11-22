@@ -37,6 +37,6 @@ As a Vault administrator, you are able to view and manage the consolidation of t
 From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database
-
+[[https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png]]
 ###Vault dashboard - Vault Admin tab
 ##Services - Cloud end-user
