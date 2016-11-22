@@ -57,19 +57,28 @@ From the Vault Admin tab, you can view the information related to tenant consoli
 ### Launch and manage Parallel databases
 Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 #### Launch Parallel Database
-[[https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png]]{:height="24px" width="48px"}
+[[https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png]]
 
-Log in to the dashboard.
-Select the appropriate project from the drop down menu at the top left.
-On the Vault tab, click the Parallel Database Application category.
+1. Log in to the dashboard.
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click the Parallel Database Application category.
 The dashboard shows the Parallel Databases with its name, id, node quantity status and so on.
-Click Request Parallel Database above the table.
-In the Request Parallel Database dialog box, specify the following values:
+4. Click Request Parallel Database above the table.
+5. In the Request Parallel Database dialog box, specify the following values:
 	Tenant Name
 		Assign a name to the Tenant.
 	Node Quantity
 		To launch a multiple node parallel database, enter a value to specify the node quantity. 
 Flavor
 	Specify the size of the parallel database to launch
-Click Add. 
-The parallel database starts to be created in the cloud.
+6. Click Add. 
+ * The parallel database starts to be created in the cloud.
+
+#### Manage a Parallel Database
+1. Log in to the dashboard
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click Parallel Database Application category.
+4. Select a parallel database
+5. Click the Delete Parallel Database to delete the unecessary parallel database in the cloud
+
+### Create and manage User
