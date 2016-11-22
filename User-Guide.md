@@ -5,8 +5,7 @@ This guide documents OpenStack Kilo release.
 
 # How can I use the Vault system?
 ## Vault User Registration
-<img src="https://github.com/polyu-vault/vault-website/blob/master/register_ui.png" width="218" height="198">
-[[https://github.com/polyu-vault/vault-website/blob/master/register_ui.png]]
+<img src="https://github.com/polyu-vault/vault-website/blob/master/register_ui.png" width="305" height="277">
 
 Vault user need to register their account before using the Vault service. 
  1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
