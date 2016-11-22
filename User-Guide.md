@@ -82,3 +82,35 @@ Flavor
 5. Click the Delete Parallel Database to delete the unecessary parallel database in the cloud
 
 ### Create and manage User
+[[https://github.com/polyu-vault/vault-website/blob/master/create_users.png]]
+
+1. Log in to the dashboard.
+2. Select the appropriate project from the drop down menu at the top left.
+3. On the Vault tab, click User category.
+ * The dashboard shows the users with their id, name and tenant name.
+4. Click Add User above the table.
+5. In the Add User dialog box, specify the following values:
+	Tenant Name
+		Decide the user to which of the tenant’s parallel databases 
+	User Name
+		Assign a name to the user
+	Password
+		Assign password to the user
+	Confirmed Password
+		The Confirmed Password should be same as the password entered in the Password field.
+6. Click Create User
+	The user is created in the specified parallel databases.
+
+## Services - Cloud Administrator
+### Viewing Tenant
+A list of tenant is displayed for tenant management. 
+ID: the tenant unique ID for identifying themselves.
+Name: the tenant name.
+Node Quantity: represents the number of nodes in parallel database that the tenant requested during parallel database creation.
+Tenant Group ID: the ID represents which group the tenant is allocated to. 
+
+### Viewing Tenant Activity
+
+All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
+
+The activity of tenant will be displayed within a specified time period. For example, if there is 1 query of tenant 1 executed at 20:22:25, then the activity of tenant will be 1 at 20:22:30.
