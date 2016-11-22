@@ -51,13 +51,13 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
-[[https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png]]=24x48
+[[https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png]]
 
 ## Services - Cloud end-user
 ### Launch and manage Parallel databases
 Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 #### Launch Parallel Database
-[[https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png]=24x48]
+[[https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png]]
 
 Log in to the dashboard.
 Select the appropriate project from the drop down menu at the top left.
