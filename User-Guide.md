@@ -30,8 +30,10 @@ As a Vault end user,  you are able to create and manage the parallel database wi
 
 As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
-# Services - Cloud Administrator
+# Cloud Administrator
 ## Vault dashboard - Vault Admin tab
+<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png" width="636" height="250">
+
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
 1. Tenants: View the list of all Tenant details.
@@ -42,9 +44,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png" width="636" height="250">
-
-## Services - Cloud Administrator
+## Services
 ### Viewing Tenant
 A list of tenant is displayed for tenant management. 
 ID: the tenant unique ID for identifying themselves.
@@ -80,15 +80,16 @@ Tenants deployed: displays the list of tenants which belong to the same group.
 Unconsolidated tenants: displays the list of tenants which need to be consolidated.
 
 
-# Services - Cloud end-user
+# Cloud end-user
 ## Vault dashboard - Vault tab
+<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
+
 From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database 
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
-
-## Launch and manage Parallel databases
+## Services
+### Launch and manage Parallel databases
 Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 <img src="https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png" width="345" height="308">
 
@@ -107,14 +108,14 @@ Flavor
 6. Click Add. 
  * The parallel database starts to be created in the cloud.
 
-## Manage a Parallel Database
+### Manage a Parallel Database
 1. Log in to the dashboard
 2. Select the appropriate project from the drop down menu at the top left.
 3. On the Vault tab, click Parallel Database Application category.
 4. Select a parallel database
 5. Click the Delete Parallel Database to delete the unnecessary parallel database in the cloud
 
-## Create and manage User
+### Create and manage User
 <img src="https://github.com/polyu-vault/vault-website/blob/master/create_users.png" width="344" height="382">
 
 1. Log in to the dashboard.
