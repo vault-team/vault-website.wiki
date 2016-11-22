@@ -7,6 +7,15 @@ This guide documents OpenStack Kilo release.
 ## Vault User Registration
 [[https://github.com/polyu-vault/vault-website/blob/master/register_ui.png]]
 
+Vault user need to register their account before using the Vault service. 
+Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
+Open a web browser 
+Enter the host name or IP address in the address bar to access the registration page. For example, http://IP_ADDRESS/horizon/vault_register.
+Put your user name and password on the registration page and click Confirm.
+Redirect you to the OpenStack dashboard page after registration.
+
+
+
 
 ## Web-based system
 
