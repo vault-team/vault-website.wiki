@@ -165,6 +165,8 @@ stmt.executeUpdate(sql);
 The intalled driver must be registered with your program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Thrifty driver.
 
 2. Creating Connection Object
+<img src="https://github.com/polyu-vault/vault-website/blob/master/connection_string.png" width="480" height="307">
+
 DriverManager.getConnection() method is used to create connection object, the connectionString can be found in Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
 
 
