@@ -57,7 +57,6 @@ From the Vault Admin tab, you can view the information related to tenant consoli
 ### Launch and manage Parallel databases
 Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 #### Launch Parallel Database
-[[https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png]]
 <img src="https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png" width="345" height="308">
 
 1. Log in to the dashboard.
@@ -83,7 +82,7 @@ Flavor
 5. Click the Delete Parallel Database to delete the unecessary parallel database in the cloud
 
 ### Create and manage User
-[[https://github.com/polyu-vault/vault-website/blob/master/create_users.png]]
+<img src="https://github.com/polyu-vault/vault-website/blob/master/create_users.png" width="344" height="382">
 
 1. Log in to the dashboard.
 2. Select the appropriate project from the drop down menu at the top left.
