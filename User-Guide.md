@@ -135,3 +135,45 @@ SLA Guarantee area chart: reflects the percentage of time the tenant can meet th
 Tenants deployed: displays the list of tenants which belong to the same group.
 
 Unconsolidated tenants: displays the list of tenants which need to be consolidated.
+
+# Deployment Master
+The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
+
+# Query Router
+Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
+
+## Query Execution
+1. Schema Usage
+To decide which tables should the query executed in, users need to define the schema by setting search path.  
+
+2. Default Schema:
+If the user has no definition on setting search path, your query will be executed in the default schema by default which is a schema created accompanying  by the parallel database creation.
+
+3. User-defined Schema:
+You can create and set your own schema on search path by using ‘set search_path to SCHEMA’. The query will be executed under the schema you set from now on.
+
+### Example
+
+Class.forName("com.polyu.dbg.thrifty.jdbc.driver.ThriftyDriver");
+String connectionString = "jdbc:vault://HOST_IP:PORT/DATABASE/TENANT_MPPDB_ID";
+conn = DriverManager.getConnection(connectionString, USER_NAME, PW);
+sql = "CREATE TABLE Market(consumer_id INTEGER not NULL,consumer_name VARCHAR(255), PRIMARY KEY ( consumer_id ))";
+stmt = conn.createStatement();
+stmt.executeUpdate(sql);
+
+1. Registering JDBC Driver
+The intalled driver must be registered with your program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Thrifty driver.
+
+2. Creating Connection Object
+DriverManager.getConnection() method is used to create connection object, the connectionString can be found in Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
+
+
+		Creating Statements
+		The statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
+
+
+		Executing Queries
+		Several query execution method could be used from Statement object:
+execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query.
+executeQuery: returns ResultSet object returned from the query.
+executeUpdate: Returns an integer which is the records quantity affected by the query.
