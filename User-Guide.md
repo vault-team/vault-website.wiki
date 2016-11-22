@@ -85,7 +85,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 * Unconsolidated tenants: displays the list of tenants which need to be consolidated.
 
 
-# Cloud end-user
+# Cloud End-user
 ## Vault dashboard - Vault tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
