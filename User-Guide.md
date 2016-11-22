@@ -22,7 +22,7 @@ As a Vault end user,  you are able to create and manage the parallel database wi
 
 As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
-#Vault dashboard
+# Vault dashboard
 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in section 2.1.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the dashboard page. For example, http://IP_ADDRESS/horizon.
@@ -32,7 +32,11 @@ As a Vault administrator, you are able to view and manage the consolidation of t
     * If you are logged in as an administrator, the Vault Admin tab will be displayed. 
 
 
-##Log in to the dashboard
-###Vault dashboard - Vault tab
+## Log in to the dashboard
+### Vault dashboard - Vault tab
+From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
+ * Parallel Database Application: View, create and delete Parallel databases
+ * Users: View, create and delete users in Parallel database
+
 ###Vault dashboard - Vault Admin tab
 ##Services - Cloud end-user
