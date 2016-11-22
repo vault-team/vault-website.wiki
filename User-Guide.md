@@ -124,7 +124,7 @@ Consolidation Effectiveness: the effectiveness of the grouping after consolidati
 Composition: represents which tenants are involved in the group.
 
 ### Viewing Tenant Group Activity
-<img src="https://github.com/polyu-vault/vault-website/blob/master/tenant_group_status.png" width="657" height="568">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/tenant_group_status.png" width="558" height="483">
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
 Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. For example, if the value of performance is 2.0 at 07:02:00, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
