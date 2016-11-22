@@ -36,7 +36,19 @@ As a Vault administrator, you are able to view and manage the consolidation of t
 ### Vault dashboard - Vault tab
 From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
- * Users: View, create and delete users in Parallel database
+ * Users: View, create and delete users in Parallel database 
+
 [[https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png]]
+
 ###Vault dashboard - Vault Admin tab
+From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
+
+1. Tenants: View the list of all Tenant details.
+2. Tenant Status:
+ * Tenant Activity: View the area charts which displays the tenant activity in a specified period.
+3. Tenant Groups: View the list of all tenant groups details.
+4. Tenant Group Status: 
+ * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
+ * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
+
 ##Services - Cloud end-user
