@@ -8,18 +8,30 @@ This guide documents OpenStack Kilo release.
 [[https://github.com/polyu-vault/vault-website/blob/master/register_ui.png]]
 
 Vault user need to register their account before using the Vault service. 
-Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
-Open a web browser 
-Enter the host name or IP address in the address bar to access the registration page. For example, http://IP_ADDRESS/horizon/vault_register.
-Put your user name and password on the registration page and click Confirm.
-Redirect you to the OpenStack dashboard page after registration.
+ 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
+ 2. Open a web browser 
+ 3. Enter the host name or IP address in the address bar to access the registration page. For example, http://IP_ADDRESS/horizon/vault_register.
+ 4. Put your user name and password on the registration page and click Confirm.
+  * Redirect you to the OpenStack dashboard page after registration.
 
-
+The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the Vault admin user do not  need to register for the Vault system.
 
 
 ## Web-based system
+As a Vault end user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
+
+As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
 #Vault dashboard
+ 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in section 2.1.
+ 2. Open a web browser 
+ 3. Enter the host name or IP address in the address bar to access the dashboard page. For example, http://IP_ADDRESS/horizon.
+ 4. Put your user name and password on the login page and click Sign In
+  *The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
+   *If you are logged in as an end user, the Vault tab will be displayed.
+   *If you are logged in as an administrator, the Vault Admin tab will be displayed. 
+
+
 ##Log in to the dashboard
 ###Vault dashboard - Vault tab
 ###Vault dashboard - Vault Admin tab
