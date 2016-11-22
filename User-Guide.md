@@ -28,8 +28,8 @@ As a Vault administrator, you are able to view and manage the consolidation of t
 3. Enter the host name or IP address in the address bar to access the dashboard page. For example, http://IP_ADDRESS/horizon.
 4. Put your user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
-  * If you are logged in as an end user, the Vault tab will be displayed.
-  * If you are logged in as an administrator, the Vault Admin tab will be displayed. 
+   * If you are logged in as an end user, the Vault tab will be displayed.
+   * If you are logged in as an administrator, the Vault Admin tab will be displayed. 
 
 
 ##Log in to the dashboard
