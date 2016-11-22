@@ -51,4 +51,6 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
+[[https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png]]
+
 ##Services - Cloud end-user
