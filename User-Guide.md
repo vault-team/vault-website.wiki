@@ -110,7 +110,30 @@ Node Quantity: represents the number of nodes in parallel database that the tena
 Tenant Group ID: the ID represents which group the tenant is allocated to. 
 
 ### Viewing Tenant Activity
-
+[[https://github.com/polyu-vault/vault-website/blob/master/tenant_status.png]]
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
 The activity of tenant will be displayed within a specified time period. For example, if there is 1 query of tenant 1 executed at 20:22:25, then the activity of tenant will be 1 at 20:22:30.
+
+### Viewing Tenant Group
+A list of tenant Group is displayed for tenant Group management
+Group: represents the tenant group ID.
+Node Quantity: represents the number nodes in parallel database within the group.
+SLA: a tick if the SLA is reached. 
+Consolidation Effectiveness: the effectiveness of the grouping after consolidation which implies how many nodes are saved after consolidation.
+Composition: represents which tenants are involved in the group.
+
+### Viewing Tenant Group Activity
+All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
+
+
+Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. For example, if the value of performance is 2.0 at 07:02:00, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
+
+
+SLA Guarantee area chart: reflects the percentage of time the tenant can meet their SLA. For example, if the value of RT-TTP is 100 which means the SLA could be reached all the time.
+
+
+Tenants deployed: displays the list of tenants which belong to the same group.
+
+
+Unconsolidated tenants: displays the list of tenants which need to be consolidated.
