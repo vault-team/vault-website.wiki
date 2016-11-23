@@ -168,7 +168,7 @@ You can create and set your own schema on search path by using `set search_path 
 
 ## JDBC Application Example
 
-The example details can be find in [here](https://polyu-vault.github.io/vault-website/index.html#example)
+The example details can be find in [here](https://vault-team.github.io/vault-website/index.html#example)
 
  1. Registering JDBC Driver
 The intalled driver must be registered with your program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Thrifty driver.
