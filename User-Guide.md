@@ -61,7 +61,7 @@ A list of tenant is displayed for tenant management.
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
-The tenant activity will be displayed within a specific time period. Given that the tenant activity checking period is between 12:06:15 to 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
+The tenant activity will be displayed within a specific time period. Given that one of the tenant activity checking period is between 12:06:15 to 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
 ### Viewing Tenant Group
 A list of tenant Group is displayed for tenant Group management
@@ -77,7 +77,7 @@ A list of tenant Group is displayed for tenant Group management
 
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
-* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. For example, if the value of performance is 2.0 at 07:02:00, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
+* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 to 13:21:35, if the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
 * SLA Guarantee area chart: reflects the percentage of time the tenant can meet their SLA. For example, if the value of RT-TTP is 100 which means the SLA could be reached all the time.
 
