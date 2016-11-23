@@ -57,7 +57,7 @@ A list of tenant is displayed for tenant management.
 
 ### Viewing Tenant Activity
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_status.png" width="639" height="265">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_status.png" width="635" height="290">
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
