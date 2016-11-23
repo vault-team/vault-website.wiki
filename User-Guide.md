@@ -6,7 +6,7 @@ This guide documents OpenStack Kilo release.
 # How can I use the Vault system?
 ## Vault User Registration
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/register_ui.png" width="305" height="277">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/register_ui.png" width="305" height="277">
 
 Vault user need to register their account before using the Vault service. 
  1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
@@ -34,7 +34,7 @@ As a Vault administrator, you are able to view and manage the consolidation of t
 # Cloud Administrator
 ## Vault dashboard - Vault Admin tab
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_admin_dashboard.png" width="636" height="250">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
 
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
@@ -56,7 +56,7 @@ A list of tenant is displayed for tenant management.
 
 ### Viewing Tenant Activity
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/tenant_status.png" width="639" height="265">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_status.png" width="639" height="265">
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
@@ -72,7 +72,7 @@ A list of tenant Group is displayed for tenant Group management
 
 ### Viewing Tenant Group Activity
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/tenant_group_status.png" width="558" height="483">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_group_status.png" width="558" height="483">
 
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
@@ -88,7 +88,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 # Cloud End-user
 ## Vault dashboard - Vault tab
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/vault_dashboard.png" width="636" height="250">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
 
 From the Vault tab, you can view and manage the database within the Nova instances. From the Vault tab, you can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
@@ -98,7 +98,7 @@ From the Vault tab, you can view and manage the database within the Nova instanc
 ### Launch Parallel databases
 Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/create_mppdbs.png" width="345" height="308">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="345" height="308">
 
 1. Log in to the dashboard.
 2. Select the appropriate project from the drop down menu at the top left.
@@ -124,7 +124,7 @@ Flavor
 
 ### Create Database User
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/create_users.png" width="344" height="382">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="344" height="382">
 
 1. Log in to the dashboard.
 2. Select the appropriate project from the drop down menu at the top left.
@@ -174,7 +174,7 @@ The intalled driver must be registered with your program. One of the most common
 
  2. Creating Connection Object
 
- <img src="https://github.com/polyu-vault/vault-website/blob/master/connection_string.png" width="480" height="307">
+ <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="480" height="307">
 
  DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
 
