@@ -23,7 +23,7 @@ Install MySQL / MariaDB with version >= 5.6
 #Steps
 ## Download Vault Binary Package
 Vault package can be download:
-[https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip](https://github.com/polyu-vault/vault-website/raw/master/vault_latest.zip)
+[https://github.com/vault-team/vault-website/blob/master/vault_latest.zip](https://github.com/vault-team/vault-website/blob/master/vault_latest.zip)
 ## Unpack the Binary Package
 Unzip the Zip file. It will be extracted into a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
 
