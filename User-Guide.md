@@ -61,7 +61,7 @@ A list of tenant is displayed for tenant management.
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
-The activity of tenant will be displayed within a specific time period. For example, if there is 1 query of tenant 1 executed at 15:00:00, then the activity of tenant will be 1 at 15:00:00.
+The tenant activity will be displayed within a specific time period. Given that the tenant activity checking period is between 12:06:15 to 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
 ### Viewing Tenant Group
 A list of tenant Group is displayed for tenant Group management
