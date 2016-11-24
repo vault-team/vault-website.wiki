@@ -5,7 +5,7 @@
     * [Prerequisite](https://github.com/vault-team/vault-website/wiki/Installation-Guide#prerequisite)
     * [Install Vault Query Router](https://github.com/vault-team/vault-website/wiki/Installation-Guide#configurate-query-router)
     * [Install Vault Deployment Master](https://github.com/vault-team/vault-website/wiki/Installation-Guide#configurate-deployment-master)
-    * [Install Vault Openstack Dashboard Extension](https://github.com/polyu-vault/vault-website/wiki/Installation#install-dashboard)
+    * [Install Vault Openstack Dashboard Extension](https://github.com/vault-team/vault-website/wiki/Installation-Guide#install-dashboard)
 
 * User Guide:
     * [Abstract](https://github.com/polyu-vault/vault-website/wiki/User-Guide#abstract)
