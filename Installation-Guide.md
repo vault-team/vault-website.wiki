@@ -90,7 +90,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault.png ${HORIZON_HOME}/openstack_dash
 ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
  ```
 
-4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty/conf.py`.
+4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py`.
 
  Parameter Name | Description                       
  ------------ | ------------- 
