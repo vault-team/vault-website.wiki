@@ -80,10 +80,10 @@ DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used f
  * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute commands
  ```bash
-ln -s $VAULT_HOME/dashboard/_50_thrifty.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
-ln -s $VAULT_HOME/dashboard/_55_thrifty_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
-ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty ${HORIZON_HOME}/openstack_dashboard/dashboards/;
-ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/thrifty_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/dashboard/_50_vault.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/dashboard/_55_vault_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
 ln -snf $VAULT_HOME/dashboard/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
 ln -s $VAULT_HOME/dashboard/vault_theme/_styles.scss ${HORIZON_HOME}/openstack_dashboard/static/dashboard/css;
 ln -s $VAULT_HOME/dashboard/vault_theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
