@@ -21,7 +21,7 @@ Service user need to register their account before using the Vault service.
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service user, the Vault tab will be displayed.
 
-# Starting Services
+# Services Usage
 ## Vault dashboard - Vault tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
