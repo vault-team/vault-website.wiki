@@ -117,6 +117,17 @@ service apache2 restart
 2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
 
 # After Installation
+The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
+
+## Log in to the dashboard
+1. Your user name and password should be the credentials you given in OpenStack.
+2. Open a web browser 
+3. Enter the host name or IP address in the address bar to access the dashboard page.            
+`http://IP_ADDRESS/horizon`
+4. Put your user name and password on the login page and click Sign In
+ * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
+    * If you are logged in as a service provider, the Vault Admin tab will be displayed.
+
 ## Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
@@ -132,18 +143,6 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
 ## Services
-The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
-
-### Log in to the dashboard
-1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in registration page.
-2. Open a web browser 
-3. Enter the host name or IP address in the address bar to access the dashboard page.            
-`http://IP_ADDRESS/horizon`
-4. Put your user name and password on the login page and click Sign In
- * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
-    * If you are logged in as a service user, the Vault tab will be displayed.
-    * If you are logged in as a service provider, the Vault Admin tab will be displayed.
-
 ### Viewing Tenant
 A list of tenant is displayed for tenant management. 
 * ID: the tenant unique ID for identifying themselves.
