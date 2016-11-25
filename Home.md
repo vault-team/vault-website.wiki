@@ -2,7 +2,8 @@
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Developer:
-
+    * [Abstract](https://github.com/vault-team/vault-website/wiki/Developer#abstract)
+    * [Vault Architecture](https://github.com/vault-team/vault-website/wiki/Developer#vault-architecture)
 * Service Provider:
     * [Prerequisite](https://github.com/vault-team/vault-website/wiki/Service-Provider#prerequisite)
     * [Query Router Configuration](https://github.com/vault-team/vault-website/wiki/Service-Provider#query-router-configuration)
