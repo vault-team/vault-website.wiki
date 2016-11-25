@@ -1,4 +1,4 @@
-#Prerequisite
+# Prerequisite
 ## OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
@@ -20,7 +20,7 @@ Please ensure that you are able to create the parallel database instance before 
 ## MySQL
 Install MySQL / MariaDB with version >= 5.6
 
-#Steps
+# Installation Steps
 ## Download Vault Binary Package
 Vault package can be download:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
