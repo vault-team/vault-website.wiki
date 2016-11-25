@@ -23,7 +23,7 @@ The Openstack user with the admin user role could use the Vault system directly 
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
-# Service User
+# Starting Services
 ## Vault dashboard - Vault tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
@@ -87,9 +87,6 @@ Flavor
 3. On the Vault tab, click Users category.
 4. Select a user
 5. Click Delete User button to delete the unnecessary user in the parallel database
-
-# Deployment Master
-The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
 
 # Query Router
 Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
