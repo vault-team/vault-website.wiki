@@ -86,7 +86,7 @@ Flavor
 4. Select a user
 5. Click Delete User button to delete the unnecessary user in the parallel database
 
-# Query Router
+# Query Routing
 Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
 
 ## Query Execution
