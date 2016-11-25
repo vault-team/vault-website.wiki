@@ -12,8 +12,6 @@ Service user need to register their account before using the Vault service.
  4. Put your user name and password on the registration page and click Confirm.
   * Redirect you to the OpenStack dashboard page after registration.
 
-The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not  need to register for the Vault system.
-
 ## Log in to the dashboard
 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in registration page.
 2. Open a web browser 
