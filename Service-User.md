@@ -100,8 +100,64 @@ You can create and set your own schema on search path by using `set search_path 
 
 ## JDBC Application Example
 
-The example details can be find in [here](https://vault-team.github.io/vault-website/index.html#example)
+Vault provides JDBC Driver to open a database connection, execute SQL query and return the results from the JDBC Application.
 
+According to the connection string provided in the JDBC application, Vault would route the request to the available MPPDB(s) for processing the query request.
+
+Example 1: Use this template example when you need to create your own JDBC application interacting with Vault. 
+ ```
+import java.sql.*;
+            
+public class Example() {
+  //JDBC driver name and database URL
+  static final String JDBC_DRIVER = "vault.jdbc.driver.VaultDriver";
+  static final String connectionString = "jdbc:vault://localhost:8080/db_srvr/1";
+  				
+  //Database credentials
+  static final String USER = "username";
+  static final String PASSWORD = "password";
+			
+  public static void main(String[] args){
+  Connection conn = null;
+  Statement stmt = null;
+  try{
+    //Register JDBC driver.
+   	Class.forName(JDBC_DRIVER);
+   	 					
+   	//Open a connection
+    System.out.println("Connecting to database...");
+    conn = DriverManager.getConnection(connectionString, USER, PASSWORD);
+      					
+    //Execute a query
+    System.out.println("Creating statement...");
+    stmt = conn.createStatement();
+    stmt.executeUpdate("CREATE TABLE Market(Date Date, Name varchar(64), PTID integer)");
+    stmt.execute("COPY Market From LOCAL '/Users/Vault/sample.txt' DELIMITER '\t'");
+    ResultSet rs = stmt.executeQuery("Select * FROM Market");
+    stmt.executeUpdate("DROP TABLE Market");					
+    } catch(SQLException se){
+      //Handle errors for JDBC
+      se.printStackTrace();
+   	}catch(Exception e){
+      //Handle errors for Class.forName
+      e.printStackTrace();
+   	}finally{
+      //finally block used to close resources
+      try{
+        if(stmt!=null)
+          stmt.close();
+      	}catch(SQLException se2){
+      	}// nothing we can do
+      	try{
+         if(conn!=null)
+           conn.close();
+      	}catch(SQLException se){
+           se.printStackTrace();
+      }//end finally try
+    }//end try
+  }//end main
+}//end Example
+ ```
  1. Registering JDBC Driver
 The intalled driver must be registered with your program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
