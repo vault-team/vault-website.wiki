@@ -11,6 +11,9 @@ They interact with each other as illustrated in the following diagram:
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
+Query Router finds the available MPPDB(s) and then routes the query to the target database through the Java Database Connectivity (JDBC) API. 
+Deployment Master manage the cloud resources through the Trove API, for example, MPPDBs creation, database users creation.
+
 Vault uses other OpenStack services to avoid the reimplementation of the existing functionality. Vault interacts with these services using their REST API through their python clients.
 
 The external services used by Vault are:
