@@ -36,7 +36,7 @@ Unzip the Zip file. It will be extracted into a directory "vault". Put the direc
 $ mysql -u DB_USER_NAME -p DB_NAME < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
 ```
 
-## Configurate Query Router
+## Query Router Configuration
 Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
                         
 Parameter Name | Description                       
@@ -50,7 +50,7 @@ BACKEND_DB_USERNAME | Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
 
-## Configurate Deployment Master
+## Deployment Master Configuration
 1. Put the key-pair file into a convenient location
 
 2. Modify configurations in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
@@ -73,7 +73,7 @@ OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you 
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
-## Configurate Dashboard
+## Dashboard Configuration
 1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon             
