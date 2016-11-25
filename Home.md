@@ -2,10 +2,10 @@
 
 [//]: # (* [Introduction](https://github.com/polyu-vault/vault-website/wikimark))
 * Service Provider:
-    * [Prerequisite](https://github.com/vault-team/vault-website/wiki/Installation-Guide#prerequisite)
-    * [Install Vault Query Router](https://github.com/vault-team/vault-website/wiki/Installation-Guide#configurate-query-router)
-    * [Install Vault Deployment Master](https://github.com/vault-team/vault-website/wiki/Installation-Guide#configurate-deployment-master)
-    * [Install Vault Openstack Dashboard Extension](https://github.com/vault-team/vault-website/wiki/Installation-Guide#install-dashboard)
+    * [Prerequisite](https://github.com/vault-team/vault-website/wiki/Service-Provider#prerequisite)
+    * [Install Vault Query Router](https://github.com/vault-team/vault-website/wiki/Service-Provider#configurate-query-router)
+    * [Install Vault Deployment Master](https://github.com/vault-team/vault-website/wiki/Service-Provider#configurate-deployment-master)
+    * [Install Vault Openstack Dashboard Extension](https://github.com/vault-team/vault-website/wiki/Service-Provider#install-dashboard)
 
 * Service User:
     * [Abstract](https://github.com/polyu-vault/vault-website/wiki/User-Guide#abstract)
