@@ -19,7 +19,7 @@ Service user need to register their account before using the Vault service.
 `http://IP_ADDRESS/horizon`
 4. Put your user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
-    * If you are logged in as a service provider, the Vault Admin tab will be displayed.
+    * If you are logged in as a service user, the Vault tab will be displayed.
 
 # Starting Services
 ## Vault dashboard - Vault tab
