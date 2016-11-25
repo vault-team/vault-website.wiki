@@ -1,21 +1,21 @@
 # Abstract
-Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. This guide shows Vault administrator and end user how to create and manage resources in OpenStack cloud using the Vault system.
+Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. This guide shows Vault service provider and service user how to create and manage resources in OpenStack cloud using the Vault system.
 
 This guide documents OpenStack Kilo release.
 
 # How can I use the Vault system?
-## Vault User Registration
+## Service User Registration
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/register_ui.png" width="305" height="277">
 
-Vault user need to register their account before using the Vault service. 
+Service user need to register their account before using the Vault service. 
  1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. 
  2. Open a web browser 
  3. Enter the host name or IP address in the address bar to access the registration page.   `http://IP_ADDRESS/horizon/vault_register`
  4. Put your user name and password on the registration page and click Confirm.
   * Redirect you to the OpenStack dashboard page after registration.
 
-The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the Vault admin user do not  need to register for the Vault system.
+The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not  need to register for the Vault system.
 
 ## Log in to the dashboard
 1. Host name or public IP address could be obtained from the cloud operator for accessing the dashboard. Your user name and password should be the credentials you given in registration page.
@@ -24,15 +24,15 @@ The Openstack user with the admin user role could use the Vault system directly 
 `http://IP_ADDRESS/horizon`
 4. Put your user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
-    * If you are logged in as an end user, the Vault tab will be displayed.
-    * If you are logged in as an administrator, the Vault Admin tab will be displayed.
+    * If you are logged in as a service user, the Vault tab will be displayed.
+    * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
 ## Web-based system
-As a Vault end user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
+As a service user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
 
-As a Vault administrator, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
+As a service provider, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
-# Cloud Administrator
+# Service Provider
 ## Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
@@ -86,7 +86,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 * Unconsolidated tenants: displays the list of tenants which need to be consolidated.
 
 
-# Cloud End-user
+# Service User
 ## Vault dashboard - Vault tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
