@@ -73,7 +73,7 @@ OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you 
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
-## Install Dashboard
+## Configurate Dashboard
 1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon             
