@@ -117,7 +117,6 @@ service apache2 restart
 2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
 
 # Services
-# Service Provider
 ## Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
