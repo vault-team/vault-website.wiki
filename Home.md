@@ -1,6 +1,6 @@
 # Vault Wiki
 
-[//]: # (* [Introduction](https://github.com/polyu-vault/vault-website/wikimark))
+[//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Developer:
 
 * Service Provider:
@@ -10,6 +10,6 @@
     * [Dashboard Configuration](https://github.com/vault-team/vault-website/wiki/Service-Provider#dashboard-configuration)
 
 * Service User:
-    * [How can I use the Vault system?](https://github.com/polyu-vault/vault-website/wiki/User-Guide#how-can-i-use-the-vault-system)
+    * [How can I use the Vault system?](https://github.com/vault-team/vault-website/wiki/Service-User#how-can-i-use-the-vault-system)
     * [Services Usage](https://github.com/vault-team/vault-website/wiki/Service-User#services-usage)
     * [Query Routing](https://github.com/vault-team/vault-website/wiki/Service-User#query-routing)
