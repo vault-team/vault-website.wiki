@@ -1,5 +1,5 @@
 # Abstract
-Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. This guide shows Vault service provider and service user how to create and manage resources in OpenStack cloud using the Vault system.
+Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. This guide shows Vault service user how to create and manage resources in OpenStack cloud using the Vault system.
 
 This guide documents OpenStack Kilo release.
 
@@ -24,13 +24,7 @@ The Openstack user with the admin user role could use the Vault system directly 
 `http://IP_ADDRESS/horizon`
 4. Put your user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
-    * If you are logged in as a service user, the Vault tab will be displayed.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
-
-## Web-based system
-As a service user,  you are able to create and manage the parallel database within a Nova instance. Vault dashboard provides a web-based graphical interface to view, create and manage resources.
-
-As a service provider, you are able to view and manage the consolidation of tenants on the OpenStack cloud. Vault dashboard provdes a web-based graphical interface to view the information related to tenants consolidation, for example, SLA guarantee, tenant activity and so on.
 
 # Service User
 ## Vault dashboard - Vault tab
