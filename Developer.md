@@ -1,5 +1,5 @@
-# Abstract
-Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. This guide shows Vault service user how to create and manage resources in OpenStack cloud using the Vault system.
+# Introduction
+Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
 # Vault Architecture
 Vault project consists of three main components:
@@ -11,8 +11,9 @@ They interact with each other as illustrated in the following diagram:
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
-In Vault, Query Router finds the available MPPDB(s) and then routes the query to the target database through the Java Database Connectivity (JDBC) API. 
-Deployment Master manage the cloud resources through the Trove API, for example, MPPDBs creation, database users creation.
+1. Query Router - routes the query to the database within Nova instances through the JDBC API.
+2. Deployment Master - follows deployment plan to start the MPPDB instances and deploy the tenants onto them. The command creating users, MPPDB send to OpenStack Trove API.
+3. Dashboard - vault dashboard is created using the various components in Horizon, users should be able to see Vault Admin or Vault shows up at the left side on horizon. 
 
 Vault uses other OpenStack services to avoid the reimplementation of the existing functionality. Vault interacts with these services using their REST API through their python clients.
 
