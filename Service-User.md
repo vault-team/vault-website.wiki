@@ -168,11 +168,11 @@ The intalled driver must be registered with your program. One of the most common
  DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
 
 
- 3. Creating Statements
+ 3. Creating Statements                  
 The statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
 
 
- 4. Executing Queries
+ 4. Executing Queries                 
 Several query execution method could be used from Statement object:
   * execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query.
   * executeQuery: returns ResultSet object returned from the query.
