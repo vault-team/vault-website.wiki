@@ -178,6 +178,15 @@ All tenant group activities are displayed as area charts. Each tenant group will
 
 * Unconsolidated tenants: displays the list of tenants which need to be consolidated.
 
+# How can Tenant use Vault system?
+## Tenant Registration and Login
+Tenant is necessary to register before using the Vault service. With the host name or public IP address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
+
+Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the dashboard.
+
+# Vault dashboard - Vault tab
+
+
 # TroubleShooting
 ## Log location
 (Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
