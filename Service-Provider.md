@@ -116,10 +116,9 @@ service apache2 restart
 1.  Start deployment master by `$VAULT_HOME/deployment_master/bin/daemon.sh start`
 2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
 
-# Services Usage
+## Log in to the dashboard
 The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
 
-## Log in to the dashboard
 1. Your user name and password should be the credentials you given in OpenStack.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the dashboard page.            
@@ -128,7 +127,7 @@ The Openstack user with the admin user role could use the Vault system directly 
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
-## Vault dashboard - Vault Admin tab
+# Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
 
@@ -142,15 +141,14 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
 
-## Services
-### Viewing Tenant
+## Viewing Tenant
 A list of tenant is displayed for tenant management. 
 * ID: the tenant unique ID for identifying themselves.
 * Name: the tenant name.
 * Node Quantity: represents the number of nodes in parallel database that the tenant requested during parallel database creation.
 * Tenant Group ID: the ID represents which group the tenant is allocated to. 
 
-### Viewing Tenant Activity
+## Viewing Tenant Activity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_status.png" width="635" height="290">
 
@@ -158,7 +156,7 @@ All tenant activities are displayed as area charts. Each tenant activity will be
 
 The tenant activity will be displayed within a specific time period. Given that one of the tenant activity checking period is between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
-### Viewing Tenant Group
+## Viewing Tenant Group
 A list of tenant Group is displayed for tenant Group management
 * Group: represents the tenant group ID.
 * Node Quantity: represents the number nodes in parallel database within the group.
@@ -166,7 +164,7 @@ A list of tenant Group is displayed for tenant Group management
 * Consolidation Effectiveness: the effectiveness of the grouping after consolidation which implies how many nodes are saved after consolidation.
 * Composition: represents which tenants are involved in the group.
 
-### Viewing Tenant Group Activity
+## Viewing Tenant Group Activity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_group_status.png" width="558" height="483">
 
