@@ -198,13 +198,13 @@ Tenant can create parallel database through providing tenant name, node quantity
 
 ## Manage Parallel Databases
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="586" height="396">
 
 The basic attributes of the parallel databases are shown in the table for tenant to manage. Tenant is able to delete a specific parallel database in the cloud with reference to the table information.
 
 ## Create Database User
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="636" height="382">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
 Tenant can create and assign user to their parallel databases
 
