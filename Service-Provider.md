@@ -200,47 +200,28 @@ Tenant can create parallel database through providing tenant name, node quantity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
 
-The basic attributes of the parallel databases are shown in the table for tenant to manage. Tenant is able to delete the unnecessary parallel database in the cloud with reference to the table.
+The basic attributes of the parallel databases are shown in the table for tenant to manage. Tenant is able to delete a specific parallel database in the cloud with reference to the table information.
 
 ## Create Database User
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="344" height="382">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="636" height="382">
 
-1. Log in to the dashboard.
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click User category.
- * The dashboard shows the users with their id, name and tenant name.
-4. Click Add User above the table.
-5. In the Add User dialog box, specify the following values:
-   * Tenant Name
-	Decide the user to which of the tenant’s parallel databases 
-   * User Name
-	Assign a name to the user
-   * Password
-	Assign password to the user
-   * Confirmed Password
-	The Confirmed Password should be same as the password entered in the Password field.
-6. Click Create User
-    * The user is created in the specific parallel databases.
+Tenant can create and assign user to their parallel databases
 
-### Manage Database Users
-1. Log in to the dashboard
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click Users category.
-4. Select a user
-5. Click Delete User button to delete the unnecessary user in the parallel database
+## Manage Database Users
 
-# Query Routing
-Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="626" height="382">
+
+The basic attributes of the database users are shown in the table for tenant to manage. Tenant is able to delete a user in the MPPDBs with reference to the table information.
 
 ## Query Execution
-To decide which tables should the query executed in, users need to define the schema by setting search path.  
+To decide which tables should the query executed in, database users need to define the schema by setting search path.  
 * Schema Usage
  * Default Schema:
-If the user has no definition on setting search path, your query will be executed in the default schema by default which is a schema created accompanying  by the parallel database creation.
+If the database user has no definition on setting search path, their query will be executed in the default schema by default which is a schema created accompanying  by the parallel database creation.
 
  * User-defined Schema:
-You can create and set your own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema you set from now on.
+Database user can create and set their own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema the database user set from now on.
 
 ## JDBC Application Example
 
@@ -248,7 +229,7 @@ Vault provides JDBC Driver to open a database connection, execute SQL query and 
 
 According to the connection string provided in the JDBC application, Vault would route the request to the available MPPDB(s) for processing the query request.
 
-Example 1: Use this template example when you need to create your own JDBC application interacting with Vault. 
+Example 1: Use this template example when you need to create the JDBC application interacting with Vault. 
  ```
 import java.sql.*;
             
@@ -303,7 +284,7 @@ public class Example() {
 }//end Example
  ```
  1. Registering JDBC Driver
-The intalled driver must be registered with your program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
+The intalled driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
  2. Creating Connection Object
 
