@@ -185,40 +185,24 @@ Tenant is necessary to register before using the Vault service. With the host na
 Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the dashboard.
 
 # Vault dashboard - Vault tab
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
 
 From the Vault tab, tenant can view and manage the database within the Nova instances. Tenant can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database 
 
 ## Launch Parallel databases
-Parallel database is a database running inside a cluster of instances. You can launch a parallel database using the trove images in the datastore.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="345" height="308">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
 
-1. Log in to the dashboard.
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click the Parallel Database Application category.
-The dashboard shows the Parallel Databases with its name, id, node quantity status and so on.
-4. Click Request Parallel Database above the table.
-5. In the Request Parallel Database dialog box, specify the following values:
-   * Tenant Name
-	Assign a name to the Tenant.
-   * Node Quantity
-	To launch a multiple node parallel database, enter a value to specify the node quantity. 
-Flavor
-	Specify the size of the parallel database to launch
-6. Click Add. 
- * The parallel database starts to be created in the cloud.
+Tenant can create parallel database through providing tenant name, node quantity and flavor. Then, the parallel database will start to be created in the cloud and the connection information will be returned.
 
-### Manage Parallel Databases
-1. Log in to the dashboard
-2. Select the appropriate project from the drop down menu at the top left.
-3. On the Vault tab, click Parallel Database Application category.
-4. Select a parallel database
-5. Click Delete Parallel Database button to delete the unnecessary parallel database in the cloud
+## Manage Parallel Databases
 
-### Create Database User
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="636" height="250">
+
+The basic attributes of the parallel databases are shown in the table for tenant to manage. Tenant is able to delete the unnecessary parallel database in the cloud with reference to the table.
+
+## Create Database User
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="344" height="382">
 
@@ -323,7 +307,7 @@ The intalled driver must be registered with your program. One of the most common
 
  2. Creating Connection Object
 
- <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="480" height="307">
+ <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
  DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
 
