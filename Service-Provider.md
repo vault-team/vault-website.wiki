@@ -186,7 +186,7 @@ Using the credentials given in registration page, the url `http://IP_ADDRESS/hor
 
 # Vault dashboard - Vault tab
 
-From the Vault tab, tenant can view and manage the database within the Nova instances. Tenant can access the following categories:
+From the Vault tab, tenant can view and manage the parallel databases. Tenant can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database 
 
@@ -200,26 +200,26 @@ Tenant can create parallel database through providing tenant name, node quantity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="586" height="396">
 
-The basic attributes of the parallel databases are shown in the table for tenant to manage. Tenant is able to delete a specific parallel database in the cloud with reference to the table information.
+The basic attributes of the parallel database are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a specific parallel database in the cloud.
 
 ## Create Database User
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
-Tenant can create and assign user to their parallel databases
+Tenant can create and assign user to their parallel databases.
 
 ## Manage Database Users
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="626" height="382">
 
-The basic attributes of the database users are shown in the table for tenant to manage. Tenant is able to delete a user in the MPPDBs with reference to the table information.
+The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a user in the MPPDBs.
 
 # Query Execution
 ## Schema Usage
 To decide which tables should the query executed in, database users need to define the schema by setting search path.  
 
 * Default Schema:
-If the database user has no definition on setting search path, their query will be executed in the default schema by default which is a schema created accompanying  by the parallel database creation.
+If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created accompanying by the parallel database creation.
 
 * User-defined Schema:
 Database user can create and set their own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema the database user set from now on.
@@ -229,13 +229,13 @@ Database user can create and set their own schema on search path by using `set s
 Vault provides JDBC Driver for database user to open a database connection, execute SQL query and return the results from the JDBC Application.
 
  1. Registering JDBC Driver
-The intalled driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
+The installed driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
  2. Creating Connection Object
 
  <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
- DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard (The Connection String section is located under Parallel Database Application in Vault Tab).
+ DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard as above.
 
 
  3. Creating Statements                  
