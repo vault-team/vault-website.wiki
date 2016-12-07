@@ -1,1 +1,0 @@
-* [Prerequisite](https://github.com/vault-team/vault-website/wiki/Service-Provider#prerequisite)
