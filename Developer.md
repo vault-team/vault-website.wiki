@@ -4,22 +4,25 @@ Vault is an open-source system that provides MPPDB as a Service. It achieves a l
 # Vault Architecture
 
 ## High Level description
-Vault is designed to provide a multi-tenant database within a Nova instance.
+Vault is designed to provide a multi-tenant database within a Nova instance. Vault interacts with other OpenStack services though their REST API to avoid the reimplementation of the existing functionality.
+
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
-Vault uses other OpenStack services to avoid the reimplementation of the existing functionality. Vault interacts with these services using their REST API through their python clients.
-
-The external services used by Vault are:
-  * Identity service (Keystone) to make vault API available to all OpenStack users.
-  * Compute service (Nova) to support the deployment and management of virtual
+The OpenStack services interact with Vault are:
+  * Keystone: make vault API available to all OpenStack users.
+  * Nova: support the deployment and management of virtual
 machines.
-  * Image service (Glance) to provide image discovery, registration and delivery services to the compute service as needed.
-  * Network service (Neutron) to provide virtual network devices and services, such as Router, Firewall, DHCP Server.
-  * Block Storage service (Cinder) to provide volume attaching on virtual machines.
-  * Dashboard (Horizon) to provide a web-based user interface to OpenStack services.
-  * Database as a Service (Trove) to allow cloud users and database administrators provision and manage multiple database instances as needed
+  * Glance: provide image discovery, registration and delivery services to the compute service as needed.
+  * Neutron: provide virtual network devices and services, such as Router, Firewall, DHCP Server.
+  * Cinder: provide volume attaching on virtual machines.
+  * Horizon: provide a web-based user interface to OpenStack services.
+  * Trove: allow cloud users and database administrators provision and manage multiple database instances as needed
 
 ## Vault-api
+
+## Vault-tam
+
+## Vault-dm
 
 
 
@@ -34,4 +37,3 @@ Vault project consists of three main components:
   * follows deployment plan to start the MPPDB instances and deploy the tenants onto them. The command of creating users, MPPDB send to OpenStack Trove API.
  3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
   * vault dashboard is created using the various components in Horizon, users should be able to see Vault Admin or Vault shows up at the left side on horizon. 
-
