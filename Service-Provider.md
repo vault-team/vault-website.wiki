@@ -215,74 +215,19 @@ Tenant can create and assign user to their parallel databases
 The basic attributes of the database users are shown in the table for tenant to manage. Tenant is able to delete a user in the MPPDBs with reference to the table information.
 
 # Query Execution
+## Schema Usage
 To decide which tables should the query executed in, database users need to define the schema by setting search path.  
-* Schema Usage
- * Default Schema:
+
+* Default Schema:
 If the database user has no definition on setting search path, their query will be executed in the default schema by default which is a schema created accompanying  by the parallel database creation.
 
- * User-defined Schema:
+* User-defined Schema:
 Database user can create and set their own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema the database user set from now on.
 
-## JDBC Application Example
+## JDBC Application
 
 Vault provides JDBC Driver to open a database connection, execute SQL query and return the results from the JDBC Application.
 
-According to the connection string provided in the JDBC application, Vault would route the request to the available MPPDB(s) for processing the query request.
-
-Example 1: Use this template example when you need to create the JDBC application interacting with Vault. 
- ```
-import java.sql.*;
-            
-public class Example() {
-  //JDBC driver name and database URL
-  static final String JDBC_DRIVER = "vault.jdbc.driver.VaultDriver";
-  static final String connectionString = "jdbc:vault://localhost:8080/db_srvr/1";
-  				
-  //Database credentials
-  static final String USER = "username";
-  static final String PASSWORD = "password";
-			
-  public static void main(String[] args){
-  Connection conn = null;
-  Statement stmt = null;
-  try{
-    //Register JDBC driver.
-   	Class.forName(JDBC_DRIVER);
-   	 					
-   	//Open a connection
-    System.out.println("Connecting to database...");
-    conn = DriverManager.getConnection(connectionString, USER, PASSWORD);
-      					
-    //Execute a query
-    System.out.println("Creating statement...");
-    stmt = conn.createStatement();
-    stmt.executeUpdate("CREATE TABLE Market(Date Date, Name varchar(64), PTID integer)");
-    stmt.execute("COPY Market From LOCAL '/Users/Vault/sample.txt' DELIMITER '\t'");
-    ResultSet rs = stmt.executeQuery("Select * FROM Market");
-    stmt.executeUpdate("DROP TABLE Market");					
-    } catch(SQLException se){
-      //Handle errors for JDBC
-      se.printStackTrace();
-   	}catch(Exception e){
-      //Handle errors for Class.forName
-      e.printStackTrace();
-   	}finally{
-      //finally block used to close resources
-      try{
-        if(stmt!=null)
-          stmt.close();
-      	}catch(SQLException se2){
-      	}// nothing we can do
-      	try{
-         if(conn!=null)
-           conn.close();
-      	}catch(SQLException se){
-           se.printStackTrace();
-      }//end finally try
-    }//end try
-  }//end main
-}//end Example
- ```
  1. Registering JDBC Driver
 The intalled driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
