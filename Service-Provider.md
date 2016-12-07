@@ -129,7 +129,7 @@ The Openstack user with the admin user role could use the Vault system directly 
 
 # Vault dashboard - Vault Admin tab
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="250">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="350">
 
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
@@ -226,7 +226,7 @@ Database user can create and set their own schema on search path by using `set s
 
 ## JDBC Application
 
-Vault provides JDBC Driver to open a database connection, execute SQL query and return the results from the JDBC Application.
+Vault provides JDBC Driver for database user to open a database connection, execute SQL query and return the results from the JDBC Application.
 
  1. Registering JDBC Driver
 The intalled driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
