@@ -214,7 +214,7 @@ Tenant can create and assign user to their parallel databases
 
 The basic attributes of the database users are shown in the table for tenant to manage. Tenant is able to delete a user in the MPPDBs with reference to the table information.
 
-## Query Execution
+# Query Execution
 To decide which tables should the query executed in, database users need to define the schema by setting search path.  
 * Schema Usage
  * Default Schema:
