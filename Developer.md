@@ -10,6 +10,9 @@ Vault is designed to provide a multi-tenant database within a Nova instance. Vau
 
 The OpenStack services interact with Vault are:
   * Keystone: make vault API available to all OpenStack users.
+
+
+
   * Nova: support the deployment and management of virtual
 machines.
   * Glance: provide image discovery, registration and delivery services to the compute service as needed.
@@ -20,9 +23,21 @@ machines.
 
 ## Vault-api
 
-## Vault-tam
+## Vault-analyzer
 
-## Vault-dm
+## Vault-advisor
+
+## Vault-master
+
+## Vault-dm-jqmanager
+
+## Vault-driver
+
+## Vault-connmanager
+
+## Vault-querymanager
+
+## Vault-qr-jqmanager
 
 
 
