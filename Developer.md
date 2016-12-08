@@ -71,8 +71,8 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The connection obtained from vault-connmanager, select statement will be executed
  * The non-select statement will be appended to the job queue
  * Check the status of SQL statement for polling the result set of the query
-* Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
+ * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
+
 ## Qr-jobqmanager
-  * The jobqmanager is used to determine the available non-select database job that avoid the conflict between the query router and deployment master
- * Entry point - deployment-master/deployment_master/job_queue_manager.py
-* Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
+ * The jobqmanager is used to determine the available non-select database job that avoid the conflict between the query router and deployment master
+ * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
