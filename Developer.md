@@ -39,15 +39,20 @@ The vault-api service provides a RESTful API that supports JSON to provision and
 ## Vault-Analyser
 The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
  * A service that collects query records from the Vault backend database and derive the query status of each tenant at each epoch
- * 
+ * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
+
 ## Vault-advisor
+ * A service that generate deployment plan based on the statistics provided by vault-analyser
+ * Entry point - deployment-master/deployment_master/deployment_advisor.py
 
 ## Vault-master
-
+ * The master is a service that determines which MPPDBs a tenant mppdb group should be deployed in order to minimising the number of tenants that need to be migrated.
+ * Entry point - deployment-master/deployment_master/logic.py
 ## Dm-jobqmanager
-
+ * The jobqmanager is used to determine the available migration job that avoid the conflict between the query router and deployment master
+ * Entry point - deployment-master/deployment_master/job_queue_manager.py
 ## Vault-driver
-
+ * The driver is a 
 ## Vault-connmanager
 
 ## Vault-querymanager
