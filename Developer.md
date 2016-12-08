@@ -29,7 +29,7 @@ machines.
 
 ## Vault-master
 
-## Vault-dm-jqmanager
+## Dm-jobqmanager
 
 ## Vault-driver
 
@@ -37,7 +37,7 @@ machines.
 
 ## Vault-querymanager
 
-## Vault-qr-jqmanager
+## Qr-jobqmanager
 
 
 
