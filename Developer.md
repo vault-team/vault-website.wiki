@@ -48,11 +48,14 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 ## Vault-master
  * The master is a service that determines which MPPDBs a tenant mppdb group should be deployed in order to minimising the number of tenants that need to be migrated.
  * Entry point - deployment-master/deployment_master/logic.py
+
 ## Dm-jobqmanager
  * The jobqmanager is used to determine the available migration job that avoid the conflict between the query router and deployment master
  * Entry point - deployment-master/deployment_master/job_queue_manager.py
+
 ## Vault-driver
  * The driver is a 
+
 ## Vault-connmanager
 
 ## Vault-querymanager
