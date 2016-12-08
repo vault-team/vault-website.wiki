@@ -54,7 +54,13 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * Entry point - deployment-master/deployment_master/job_queue_manager.py
 
 ## Vault-driver
- * The driver is a 
+ * The vault-driver enables a Java application to interact with a database.
+ * Entry point - thrifty-queryrouter/jdbc-driver
+ * The VaultDriver enables database user to open database connection and interact with it by sending SQL statement
+ * With the VaultDriver, it allows establishing the JDBC connection as VaultConnection
+ * After obtaining connection, the VaultStatement enables send SQL statement and receives data from database 
+ * The SQL statement that read data from database return the result set of the query as the representation of VaultResultSet
+
 
 ## Vault-connmanager
 
