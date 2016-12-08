@@ -24,15 +24,17 @@ Vault project consists of three main components:
   * follows deployment plan to deploy the tenants onto the existing or newly created MPPDB
   * sends MPPDB creation or database user creation requests to Trove through trove-api
  3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * The vault dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' would be shown up at the .
+  * The vault dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of dashboard.
 
 ## Vault-api
 The vault-api service provides a RESTful API that supports JSON to provision and manage the MPPDB.
  * A RESTful component
  * Entry point - deployment-master/service_management_api
- * Uses Flask-RESTful  for quickly building REST APIs
+ * Uses Flask-RESTful for quickly building REST APIs
  * The API class wires the REST paths to the appropriate function
- * Send request to get records from backend database or interact with Trove
+ * The URL is passed to the add_resource() method on the flask_restful.Api object
+ * Flask-RESTful provides a Resource base class to define the routing for HTTP methods(User resource with GET, POST, DELETE methods)
+ * Through vault-api, it sends requests to get records from backend database or interact with Trove
 
 ## Vault-Analyser
 The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
