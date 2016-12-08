@@ -9,22 +9,34 @@ Vault is designed to provide a multi-tenant database within a Nova instance. Vau
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
 The OpenStack services interact with Vault are:
-  * Keystone: make vault API available to all OpenStack users.
+  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API.
+  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand.
+  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances.
+  * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server.
+  * Cinder: provides volume attaching on virtual machines.
+  * Horizon: provides a web-based user interface to OpenStack services.
+  * Trove: allows cloud users and database administrators provision and manage multiple database instances as needed
 
-
-
-  * Nova: support the deployment and management of virtual
-machines.
-  * Glance: provide image discovery, registration and delivery services to the compute service as needed.
-  * Neutron: provide virtual network devices and services, such as Router, Firewall, DHCP Server.
-  * Cinder: provide volume attaching on virtual machines.
-  * Horizon: provide a web-based user interface to OpenStack services.
-  * Trove: allow cloud users and database administrators provision and manage multiple database instances as needed
+Vault project consists of three main components:
+ 1. Query Router: Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
+  * routes the query to the database within Nova instances through the JDBC API.
+ 2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
+  * follows deployment plan to start the MPPDB instances and deploy the tenants onto them. The command of creating users, MPPDB send to OpenStack Trove API.
+ 3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
+  * vault dashboard is created using the various components in Horizon, users should be able to see Vault Admin or Vault shows up at the left side on horizon. 
 
 ## Vault-api
+The vault-api service provides a RESTful API that supports JSON to provision and manage the MPPDB.
+ * A RESTful component
+ * Entry point - deployment-master/service_management_api/api
+ * Uses Flask-RESTful  for quickly building REST APIs
+ * The API class wires the REST paths to the appropriate function
+ * Send request to get records from backend database or interact with Trove
 
-## Vault-analyzer
-
+## Vault-Analyser
+The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
+ * A service that collects query records from the Vault backend database and derive the query status of each tenant at each epoch
+ * 
 ## Vault-advisor
 
 ## Vault-master
@@ -38,17 +50,3 @@ machines.
 ## Vault-querymanager
 
 ## Qr-jobqmanager
-
-
-
-
-
-
-
-Vault project consists of three main components:
- 1. Query Router: Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
-  * routes the query to the database within Nova instances through the JDBC API.
- 2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
-  * follows deployment plan to start the MPPDB instances and deploy the tenants onto them. The command of creating users, MPPDB send to OpenStack Trove API.
- 3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * vault dashboard is created using the various components in Horizon, users should be able to see Vault Admin or Vault shows up at the left side on horizon. 
