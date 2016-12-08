@@ -18,17 +18,18 @@ The OpenStack services interact with Vault are:
   * Trove: allows cloud users and database administrators provision and manage multiple database instances as needed
 
 Vault project consists of three main components:
- 1. Query Router: Every tenant group may has more than one parallel database in cluster. Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
-  * routes the query to the database within Nova instances through the JDBC API.
+ 1. Query Router: Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
+  * routes the query to the parallel database through the JDBC API
  2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
-  * follows deployment plan to start the MPPDB instances and deploy the tenants onto them. The command of creating users, MPPDB send to OpenStack Trove API.
+  * follows deployment plan to deploy the tenants onto the existing or newly created MPPDB
+  * sends MPPDB creation or database user creation requests to Trove through trove-api
  3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * vault dashboard is created using the various components in Horizon, users should be able to see Vault Admin or Vault shows up at the left side on horizon. 
+  * The vault dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' would be shown up at the .
 
 ## Vault-api
 The vault-api service provides a RESTful API that supports JSON to provision and manage the MPPDB.
  * A RESTful component
- * Entry point - deployment-master/service_management_api/api
+ * Entry point - deployment-master/service_management_api
  * Uses Flask-RESTful  for quickly building REST APIs
  * The API class wires the REST paths to the appropriate function
  * Send request to get records from backend database or interact with Trove
