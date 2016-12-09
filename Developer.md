@@ -41,6 +41,8 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * A service that collects query records from the Vault backend database and derive the query status of each tenant at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is active on this epoch. The query status is defined as 1 when the tenant_mppdb is inactive on this epoch.
+ * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of tenant_mppdb_list
+ * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active tenant mppdbs of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group should be consolidated
 
 ## Vault-advisor
  * A service that generate deployment plan based on the statistics provided by vault-analyser
