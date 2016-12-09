@@ -1,6 +1,10 @@
 # Introduction
 Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
+# Tenant MPPDB Driven Design
+
+## Tenant MPPDB 
+
 # Vault Architecture
 
 ## High Level description
@@ -89,3 +93,5 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The qr-jobqmanager is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of query router and deployment master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
+
+# Migration Model
