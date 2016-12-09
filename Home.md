@@ -12,7 +12,7 @@
     * [Query Execution](https://github.com/vault-team/vault-website/wiki/Service-Provider#query-execution)
     * [TroubleShooting](https://github.com/vault-team/vault-website/wiki/Service-Provider#troubleshooting)
 * Developer:
-    * [Abstract](https://github.com/vault-team/vault-website/wiki/Developer#abstract)
+    * [Introduction](https://github.com/vault-team/vault-website/wiki/Developer#introduction)
     * [Tenant MPPDB Driven Design](https://github.com/vault-team/vault-website/wiki/Developer#tenant-mppdb-driven-design)
     * [Vault Architecture](https://github.com/vault-team/vault-website/wiki/Developer#vault-architecture)
     * [Migration Model](https://github.com/vault-team/vault-website/wiki/Developer#migration-model)
