@@ -95,3 +95,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
 
 # Migration Model
+## Database Migration
+ * The MOVE and COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
+ * The database migration of tenant mppdb is completed if all MOVE actions of the tenant mppdb is finished. The changes_id is used to detect the completion of all MOVE actions of the tenant mppdb. The tenant_mppdb_group_id of tenant mppdb is updated if the changes_id of the MOVE action does not exist in the job queue
+
+## Database Replication
+ * The database replication of tenant mppdb group is completed if all COPY actions of the tenant mppdbs in the same group are finished
+ * The changes_id is used to detect the completion of all COPY actions of the tenant mppdb in the same group. The tenant_mppdb_group_id of the MPPDB will be updated if the changes_id of the COPY action does not exist in the job queue
