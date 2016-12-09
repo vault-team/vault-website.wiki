@@ -15,4 +15,4 @@
     * [Abstract](https://github.com/vault-team/vault-website/wiki/Developer#abstract)
     * [Tenant MPPDB Driven Design](https://github.com/vault-team/vault-website/wiki/Developer#tenant-mppdb-driven-design)
     * [Vault Architecture](https://github.com/vault-team/vault-website/wiki/Developer#vault-architecture)
-    * [Migration Model]()
+    * [Migration Model](https://github.com/vault-team/vault-website/wiki/Developer#migration-model)
