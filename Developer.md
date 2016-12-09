@@ -73,15 +73,17 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 
 ## Vault-connmanager
  * The mission of vault-connmanager is to find and connect to the available MPPDB in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the MPPDB in response to the disconnection request from the JDBC application
+ * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
  * Store and manage the connectionId of the connection created by different database users, therefore users do not need to create the connection for each of their SQL statement query
  * To decide which MPPDB should be connected, the number of query executing on the MPPDB in the group is compared to find out the workload of each MPPDB, the MPPDB with the lowest workload will be chosen for connection
- * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
 
 ## Vault-querymanager
- * The connection obtained from vault-connmanager, select statement will be executed
- * The non-select statement will be appended to the job queue
- * Check the status of SQL statement for polling the result set of the query
+ * The vault-querymanager is responsible for receiving and managing the different types of SQL statement sent from the database user
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
+ * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available MPPDB
+ * The SQL Select statement will be executed and recorded into the backend database
+ * The SQL non-Select statement will be appended to the job queue 
+ * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query
 
 ## Qr-jobqmanager
  * The jobqmanager is used to determine the available non-select database job that avoid the conflict between the query router and deployment master
