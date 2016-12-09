@@ -47,8 +47,8 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 ## Vault-advisor
  * A service that generate deployment plan based on the statistics provided by vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
- * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the anonymous form [<TenantMPPDB(tenant_mppdb_id,tenant_mppdb_group_id,request_node_quantity,flavor,tenant_id,tenant_mppdb_name,query_status_list,active_ratio,user_list)>]
- * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so the deployment plan could be formed [TennatMPPDBGroup(tenant_mppdb_group_id,group_size,formation_time,node_quantity,flavor,tenant_mppdb_list)]
+ * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
+ * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so each group of tenant_mppdb could be decided to deploy on which MPPDBs. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
  * The deployment plan is transferred to vault-master for the plan execution
 
 
