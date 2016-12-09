@@ -61,16 +61,15 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 ## Dm-jobqmanager
  * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of query router and deployment master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the dm-jobmanager
- * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the possibility of the action conflict between query router and deployment master, if there is no conflict with the migration action, the migration job will be executed. If the conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
+ * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the migration action, the migration job will be executed. If the conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Vault-driver
  * The vault-driver enables a Java application to interact with a database.
  * Entry point - thrifty-queryrouter/jdbc-driver
  * The VaultDriver enables database user to open database connection and interact with it by sending SQL statement
- * With the VaultDriver, it allows establishing the JDBC connection as VaultConnection
- * After obtaining connection, the VaultStatement enables send SQL statement and receives data from database 
+ * With the VaultDriver in src/main/java/vault/jdbc/driver/VaultDriver.java, the connect() method allows establishing the JDBC connection as VaultConnection
+ * After obtaining the connection, the VaultStatement enables sending SQL statement and receiving data from database 
  * The SQL statement that read data from database return the result set of the query as the representation of VaultResultSet
-
 
 ## Vault-connmanager
  * Find and connect to the available MPPDB
