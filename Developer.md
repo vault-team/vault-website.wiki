@@ -59,8 +59,9 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue
 
 ## Dm-jobqmanager
- * The jobqmanager is used to determine the available migration job that avoid the conflict between the query router and deployment master
- * Entry point - deployment-master/deployment_master/job_queue_manager.py
+ * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of query router and deployment master
+ * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the dm-jobmanager
+ * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the possibility of the action conflict between query router and deployment master, if there is no conflict with the migration action, the migration job will be executed. If the conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Vault-driver
  * The vault-driver enables a Java application to interact with a database.
