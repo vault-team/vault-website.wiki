@@ -54,9 +54,9 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 ## Vault-master
  * The master follows the deployment plan obtained from vault-advisor to start the MPPDB and deploy the tenants onto them
  * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
- * Comparing the existing_tenant_mppdb_group_list and newly_created_tenant_mppdb_group_list, the generate_migration_plan() method 
- * The MOVE and COPY action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the database inconsistency issue between the MOVE and COPY action.
- * The execute_migration_plan() method executes the migration plan that create MPPDB and append the COPY and MOVE action to job queue 
+ * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the MPPDB following the deployment plan
+ * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the database inconsistency issue between these two actions
+ * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue
 
 ## Dm-jobqmanager
  * The jobqmanager is used to determine the available migration job that avoid the conflict between the query router and deployment master
