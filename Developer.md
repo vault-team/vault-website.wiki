@@ -40,10 +40,12 @@ The vault-api service provides a RESTful API that supports JSON to provision and
 The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
  * A service that collects query records from the Vault backend database and derive the query status of each tenant at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
+ * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is active on this epoch. The query status is defined as 1 when the tenant_mppdb is inactive on this epoch.
 
 ## Vault-advisor
  * A service that generate deployment plan based on the statistics provided by vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
+
 
 ## Vault-master
  * The master is a service that determines which MPPDBs a tenant mppdb group should be deployed in order to minimising the number of tenants that need to be migrated.
