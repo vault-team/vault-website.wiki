@@ -98,7 +98,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 The migration model resolves the conflict between the migration actions or the conflict between the migration action from deployment master and database action from query router, therefore the model defines appropriate action execution order to ensure the database consistency.
  * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait fro the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
  * The SQL Select statement accesses and fetches the data from database with no database modification. The SQL Select statement will not be inserted into the job queue
- * The SQL non-Select statement 
+ * The SQL non-Select statement modify database which is possible to cause inconsistency of database. The SQL non-Select statement will be inserted into job queue and managed by Job Queue manager to avoid the conflict
+ * The Move action move the tenant mppdb database from the current MPPDB to another. No modification on the tenant mppdb data during executing Move action. Therefore, the Move action will be inserted into the job queue.
+ * The Copy action replicates the tenant mppdb data in the same group to the newly increased MPPDB. No modification of the tenant mppdb during the execution of the Copy action of that tenant mppdb. Therefore, the Copy action will be inserted into the job queue
+
 ## Database Migration
  * The MOVE and COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database migration of tenant mppdb is completed if all MOVE actions of the tenant mppdb is finished. The changes_id is used to detect the completion of all MOVE actions of the tenant mppdb. The tenant_mppdb_group_id of tenant mppdb is updated if the changes_id of the MOVE action does not exist in the job queue
