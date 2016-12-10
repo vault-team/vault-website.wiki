@@ -119,4 +119,9 @@ The migration model resolves the conflict between the migration actions or the c
  * The conflicting Copy action will be simulated as a Move action and the source_mppdb_id will also be modified as other conflicting Move actions' source_mppdb_id, so the execution order of the Copy and Move action has no certain rule 
 
 ## Conflict between migration action and database action
+ * A tenant mppdb's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the database inconsistency issue
+ * Hidden execution order is managed by the 'Pending' and 'Processing' modes
+ * Migration action and database action of the same tenant mppdb cannot be executed at the same time 
+ * 
 
+## Connection Shift
