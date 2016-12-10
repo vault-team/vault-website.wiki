@@ -121,7 +121,11 @@ The migration model resolves the conflict between the migration actions or the c
 ## Conflict between migration action and database action
  * A tenant mppdb's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the database inconsistency issue
  * Hidden execution order is managed by the 'Pending' and 'Processing' modes
- * Migration action and database action of the same tenant mppdb cannot be executed at the same time 
- * 
+ * Migration action and database action of the same tenant mppdb cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
+ * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to database inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source MPPDB should not be modified for the continuous database migration or replication of that tenant mppdb
+ * For executing the database action, JobQueue manager examines the existence of the migration action with pending or processing mode, the database action will be executed if it does not exist
 
 ## Connection Shift
+ * The database migration and replication is possible to induce the failure of selecting data from database, JobQueue manager need to find a new connection to the available MPPDB
+ * The connection is built to select data from tables, the database migration leads to the inexistent of tables in the database. The JobQueue manager need to find the connection to the new tenant mppdb group after the database migration
+ * The replication of the MPPDB leads to the absence of the tenant mppdb data while the tenant mppdb data is planned to be migrated to the another MPPDB. The JobQueue manager finds the MPPDB containing the data of that tenant mppdb in the same group for building up the connection
