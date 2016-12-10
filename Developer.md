@@ -95,6 +95,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
 
 # Migration Model
+The migration model resolves the conflict between the migration actions or the conflict between the migration action from deployment master and database action from query router, therefore the model defines appropriate action execution order to ensure the database consistency.
+ * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait fro the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
+ * The SQL Select statement accesses and fetches the data from database with no database modification. The SQL Select statement will not be inserted into the job queue
+ * The SQL non-Select statement 
 ## Database Migration
  * The MOVE and COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database migration of tenant mppdb is completed if all MOVE actions of the tenant mppdb is finished. The changes_id is used to detect the completion of all MOVE actions of the tenant mppdb. The tenant_mppdb_group_id of tenant mppdb is updated if the changes_id of the MOVE action does not exist in the job queue
