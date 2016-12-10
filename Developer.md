@@ -96,16 +96,17 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 
 # Migration Model
 The migration model resolves the conflict between the migration actions or the conflict between the migration action from deployment master and database action from query router, therefore the model defines appropriate action execution order to ensure the database consistency.
- * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait fro the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
+ * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
  * The SQL Select statement accesses and fetches the data from database with no database modification. The SQL Select statement will not be inserted into the job queue
  * The SQL non-Select statement modify database which is possible to cause inconsistency of database. The SQL non-Select statement will be inserted into job queue and managed by Job Queue manager to avoid the conflict
  * The Move action move the tenant mppdb database from the current MPPDB to another. No modification on the tenant mppdb data during executing Move action. Therefore, the Move action will be inserted into the job queue.
  * The Copy action replicates the tenant mppdb data in the same group to the newly increased MPPDB. No modification of the tenant mppdb during the execution of the Copy action of that tenant mppdb. Therefore, the Copy action will be inserted into the job queue
 
 ## Database Migration
- * The MOVE and COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
- * The database migration of tenant mppdb is completed if all MOVE actions of the tenant mppdb is finished. The changes_id is used to detect the completion of all MOVE actions of the tenant mppdb. The tenant_mppdb_group_id of tenant mppdb is updated if the changes_id of the MOVE action does not exist in the job queue
+ * The Move and Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
+ * The database migration of a tenant mppdb is completed if all Move actions of that tenant mppdb is finished. 
+ * The changes_id is a unique identifier which detects the completion of the database migration. If the changes_id of the finished Move action is detected to be the last remaining one, then the database migration of the tenant mppdb is completed.
 
 ## Database Replication
- * The database replication of tenant mppdb group is completed if all COPY actions of the tenant mppdbs in the same group are finished
- * The changes_id is used to detect the completion of all COPY actions of the tenant mppdb in the same group. The tenant_mppdb_group_id of the MPPDB will be updated if the changes_id of the COPY action does not exist in the job queue
+ * The database replication of a tenant mppdb group is completed if all Copy actions of that tenant mppdbs in the same group are finished
+ * The changes_id is used to detect the completion of the database replication. The tenant_mppdb_group_id of the MPPDB will be updated if the changes_id of the COPY action does not exist in the job queue
