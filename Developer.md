@@ -105,8 +105,10 @@ The migration model resolves the conflict between the migration actions or the c
 ## Database Migration
  * The Move and Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database migration of a tenant mppdb is completed if all Move actions of that tenant mppdb is finished. 
- * The changes_id is a unique identifier which detects the completion of the database migration. If the changes_id of the finished Move action is detected to be the last remaining one, then the database migration of the tenant mppdb is completed.
+ * The changes_id is a unique identifier which detects the completion of the database migration. If the changes_id of the finished Move action is detected to be the last remaining one, then the database migration of the tenant mppdb is completed
+ * After the database migration of the tenant mppdb is completed, the tenant_mppdb_group_id of that tenant mppdb will be updated 
 
 ## Database Replication
- * The database replication of a tenant mppdb group is completed if all Copy actions of that tenant mppdbs in the same group are finished
- * The changes_id is used to detect the completion of the database replication. The tenant_mppdb_group_id of the MPPDB will be updated if the changes_id of the COPY action does not exist in the job queue
+ * The database replication of a tenant mppdb group is completed if all Copy actions of the tenant mppdbs in the same group are finished
+ * The changes_id is used to detect the completion of the database replication. If the changes_id of the finished COPY action is detected to be the last remaining one, then the database replication of the tenant mppdb group is completed
+ * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly MPPDB will be updated
