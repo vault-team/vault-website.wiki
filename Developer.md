@@ -111,4 +111,12 @@ The migration model resolves the conflict between the migration actions or the c
 ## Database Replication
  * The database replication of a tenant mppdb group is completed if all Copy actions of the tenant mppdbs in the same group are finished
  * The changes_id is used to detect the completion of the database replication. If the changes_id of the finished COPY action is detected to be the last remaining one, then the database replication of the tenant mppdb group is completed
- * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly MPPDB will be updated
+ * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly created MPPDB will be updated
+
+## Conflict between database migration and database replication
+ * If a tenant mppdb has both Copy and Move action in the deployment plan, it is possible to induce the database inconsistency issue
+ * In order to minimise the frequency of action re-pending, the model design ensures the Copy action and Move action are not bound to the execution order dealing with the conflict between database migration and database replication
+ * The conflicting Copy action will be simulated as a Move action and the source_mppdb_id will also be modified as other conflicting Move actions' source_mppdb_id, so the execution order of the Copy and Move action has no certain rule 
+
+## Conflict between migration action and database action
+
