@@ -1,8 +1,17 @@
 # Introduction
 Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
-# Tenant MPPDB Driven Design
+# Tenant MPPDB Driven Design(TMDD)
 Tenant MPPDB allows tenant create multiple MPPDB in response to the request of creating MPPDB with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
+
+## Design Overview
+
+## Query Routing
+ * To balance the workload of the MPPDBs in the cluster, query router routes the query to the MPPDB with the lowest workload by counting the number of queries running in each of the MPPDB in the cluster
+ * The MPPDBs in the cluster is data consistent, the result set select from any available MPPDB in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to one of the MPPDB in the cluster to obtain the result set
+ * To remain the data consistency of the MPPDBs in the cluster, the SQL non-Select statement should be routed to all of the MPPDBs in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
+
+## SLA Guarantee
 
 # Vault Architecture
 
