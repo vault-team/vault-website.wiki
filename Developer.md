@@ -9,15 +9,15 @@ Tenant MPPDB allows tenant create multiple MPPDB in response to the request of c
  * The replication factor defined by the service provider which determines the total number of MPPDBs in the cluster. The replication of the MPPDB ensures high availability and load balancing
 
 ## Query Routing
- * The replication of the tenant mppdb data ensures load balancing, so multiple MPPDBs in the same cluster are provided for query routing
+ * The replication of the tenant mppdb data ensures load balancing, so multiple MPPDBs in the same cluster are available for query routing
  * Query router routes the query to the MPPDB(s) in which tenant mppdb is assigned to. To balance the workload of the MPPDBs in the cluster, query router routes the query to the MPPDB with the lowest workload by counting the number of queries running in each of the MPPDB in the cluster
- * The MPPDBs in the cluster is data consistent, the result set select from any available MPPDB in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to one of the MPPDB in the cluster to obtain the result set
+ * The MPPDBs in the cluster should be data consistent, the result set select from any available MPPDB in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to any one of the available MPPDB in the cluster to obtain the result set
  * To remain the data consistency of the MPPDBs in the cluster, the SQL non-Select statement should be routed to all of the MPPDBs in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
 
 ## SLA Guarantee
- * The TMDD ensures the performance SLA guarantee that the maximum number of concurrent active tenant mppdb should not exceed the replication factor, it ensures that each active tenant mppdb in the same group can use the database exclusively in the majority of time
- * In each consolidation period, the vault-master executes the deployment plan to consolidate the tenant mppdb into tenant mppdb group including the consolidated tenant mppdb and the unconsolidated created tenant mppdb, so the SLA guarantee of each tenant mppdb could also be met
- * Before the next regular consolidation period, the vault-monitor will examine the consolidated groups and re-consolidate the groups which violate the SLA guarantee, so the SLA guarantee could be recovered
+ * The TMDD ensures the performance SLA guarantee that the maximum number of concurrent active tenant mppdb should not exceed the replication factor all the time, it ensures that each active tenant mppdb in the same group can use the database exclusively in the majority of time
+ * In each consolidation period, the vault-master executes the deployment plan to consolidate the tenant mppdb into tenant mppdb group including the consolidated tenant mppdb and the unconsolidated tenant mppdb, so the SLA guarantee of each tenant mppdb could also be met after consolidation
+ * Before the next regular consolidation period, the vault-monitor will examine and re-consolidate the consolidated groups which violate the SLA guarantee, so the SLA guarantee of the tenant mppdbs in the group could be recovered
 
 # Vault Architecture
 ## High Level description
@@ -72,7 +72,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The master follows the deployment plan obtained from vault-advisor to start the MPPDB and deploy the tenants onto them
  * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
  * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the MPPDB following the deployment plan
- * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the database inconsistency issue between these two actions
+ * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
  * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ## Vault-monitor
@@ -114,10 +114,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
 
 # Migration Model
-The migration model resolves the conflict between the migration actions or the conflict between the migration action from deployment master and database action from query router, therefore the model defines appropriate action execution order to ensure the database consistency.
+The migration model resolves the conflict between the migration actions or the conflict between the migration action from deployment master and database action from query router, therefore the model defines appropriate action execution order to ensure the data consistency.
  * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
  * The SQL Select statement accesses and fetches the data from database with no database modification. The SQL Select statement will not be inserted into the job queue
- * The SQL non-Select statement modify database which is possible to cause inconsistency of database. The SQL non-Select statement will be inserted into job queue and managed by Job Queue manager to avoid the conflict
+ * The SQL non-Select statement modify database which is possible to cause data inconsistency issue. The SQL non-Select statement will be inserted into job queue and managed by Job Queue manager to avoid the conflict
  * The Move action move the tenant mppdb database from the current MPPDB to another. No modification on the tenant mppdb data during executing Move action. Therefore, the Move action will be inserted into the job queue.
  * The Copy action replicates the tenant mppdb data in the same group to the newly increased MPPDB. No modification of the tenant mppdb during the execution of the Copy action of that tenant mppdb. Therefore, the Copy action will be inserted into the job queue
 
@@ -133,18 +133,18 @@ The migration model resolves the conflict between the migration actions or the c
  * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly created MPPDB will be updated
 
 ## Conflict between database migration and database replication
- * If a tenant mppdb has both Copy and Move action in the deployment plan, it is possible to induce the database inconsistency issue
+ * If a tenant mppdb has both Copy and Move action in the deployment plan, it is possible to induce the data inconsistency issue
  * In order to minimise the frequency of action re-pending, the model design ensures the Copy action and Move action are not bound to the execution order dealing with the conflict between database migration and database replication
  * The conflicting Copy action will be simulated as a Move action and the source_mppdb_id will also be modified as other conflicting Move actions' source_mppdb_id, so the execution order of the Copy and Move action has no certain rule 
 
 ## Conflict between migration action and database action
- * A tenant mppdb's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the database inconsistency issue
+ * A tenant mppdb's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the data inconsistency issue
  * Hidden execution order is managed by the 'Pending' and 'Processing' modes
  * Migration action and database action of the same tenant mppdb cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
- * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to database inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source MPPDB should not be modified for the continuous database migration or replication of that tenant mppdb
+ * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to data inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source MPPDB should not be modified for the continuous database migration or replication of that tenant mppdb
  * For executing the database action, JobQueue manager examines the existence of the migration action with pending or processing mode. If there is no existence of the migration with pending or processing mode, the database action will be executed 
 
 ## Connection Shift
- * The database migration and replication is possible to induce the failure of selecting data from database, JobQueue manager need to find a new connection to the available MPPDB
- * The connection is built to select data from tables, the database migration leads to the inexistent of tables in the database. The JobQueue manager need to find the connection to the new tenant mppdb group after the database migration
- * The replication of the MPPDB leads to the absence of the tenant mppdb data while the tenant mppdb data is planned to be migrated to the another MPPDB. The JobQueue manager finds the MPPDB containing the data of that tenant mppdb in the same group for building up the connection
+ * The database migration or database replication is possible to induce the failure of selecting data from database, JobQueue manager need to find a new connection to the available MPPDB
+ * The connection is already built to select data from tables, the database migration leads to the absence of the tables in the database. The JobQueue manager need to find the connection to the MPPDB  new tenant mppdb group after the database migration
+ * The replication of the MPPDB may lead to the absence of the tenant mppdb data while the tenant mppdb data is planned to be migrated to the another MPPDB. The JobQueue manager finds the MPPDB containing the data of that tenant mppdb in the same group for building up the connection
