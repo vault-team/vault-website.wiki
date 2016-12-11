@@ -2,8 +2,7 @@
 Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
 # Tenant MPPDB Driven Design
-
-## Tenant MPPDB 
+Tenant MPPDB allows tenant create multiple MPPDB in response to the request of creating MPPDB with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
 
 # Vault Architecture
 
