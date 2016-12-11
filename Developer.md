@@ -14,6 +14,7 @@ Tenant MPPDB allows tenant create multiple MPPDB in response to the request of c
 
 ## SLA Guarantee
  * The TMDD ensures the performance SLA guarantee that the maximum number of concurrent active tenant mppdb should not exceed the replication factor, it ensures that each active tenant mppdb in the same group can use the database exclusively in the majority of time
+ * In each consolidation period, the vault-master executes the deployment plan to consolidate the tenant mppdb into tenant mppdb group including the existing tenant mppdb and the newly created tenant mppdb, so the SLA guarantee of each tenant mppdb could also be met
  * Before the next regular consolidation period, the vault-monitor will consolidate the tenant mppdb groups which violate the SLA guarantee, so the SLA guarantee could be recovered
 
 # Vault Architecture
