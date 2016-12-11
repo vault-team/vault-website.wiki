@@ -7,14 +7,15 @@ Tenant MPPDB allows tenant create multiple MPPDB in response to the request of c
 ## Design Overview
 
 ## Query Routing
- * To balance the workload of the MPPDBs in the cluster, query router routes the query to the MPPDB with the lowest workload by counting the number of queries running in each of the MPPDB in the cluster
+ * The replication of the tenant mppdb data ensures load balancing, so multiple MPPDBs in the same cluster are provided for query routing
+ * Query router routes the query to the MPPDB(s) in which tenant mppdb is assigned to. To balance the workload of the MPPDBs in the cluster, query router routes the query to the MPPDB with the lowest workload by counting the number of queries running in each of the MPPDB in the cluster
  * The MPPDBs in the cluster is data consistent, the result set select from any available MPPDB in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to one of the MPPDB in the cluster to obtain the result set
  * To remain the data consistency of the MPPDBs in the cluster, the SQL non-Select statement should be routed to all of the MPPDBs in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
 
 ## SLA Guarantee
+ * The TMDD ensures the performance SLA guarantee due to the consolidation , it ensures that each active tenant mppdb in the same group can use the  database exclusively in the majority of time
 
 # Vault Architecture
-
 ## High Level description
 Vault is designed to provide a multi-tenant database within a Nova instance. Vault interacts with other OpenStack services though their REST API to avoid the reimplementation of the existing functionality.
 
@@ -68,7 +69,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
  * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the MPPDB following the deployment plan
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the database inconsistency issue between these two actions
- * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue
+ * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ## Dm-jobqmanager
  * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of query router and deployment master
@@ -94,7 +95,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
  * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available MPPDB
  * The SQL Select statement will be executed and recorded into the backend database
- * The SQL non-Select statement will be appended to the job queue 
+ * The SQL non-Select statement will be appended to the job queue and will be executed by qr-jobqmanager
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query
 
 ## Qr-jobqmanager
