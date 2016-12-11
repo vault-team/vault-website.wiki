@@ -13,7 +13,8 @@ Tenant MPPDB allows tenant create multiple MPPDB in response to the request of c
  * To remain the data consistency of the MPPDBs in the cluster, the SQL non-Select statement should be routed to all of the MPPDBs in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
 
 ## SLA Guarantee
- * The TMDD ensures the performance SLA guarantee due to the consolidation , it ensures that each active tenant mppdb in the same group can use the  database exclusively in the majority of time
+ * The TMDD ensures the performance SLA guarantee that the maximum number of concurrent active tenant mppdb should not exceed the replication factor, it ensures that each active tenant mppdb in the same group can use the database exclusively in the majority of time
+ * Before the next regular consolidation period, the vault-monitor will consolidate the tenant mppdb groups which violate the SLA guarantee, so the SLA guarantee could be recovered
 
 # Vault Architecture
 ## High Level description
