@@ -5,6 +5,8 @@ Vault is an open-source system that provides MPPDB as a Service. It achieves a l
 Tenant MPPDB allows tenant create multiple MPPDB in response to the request of creating MPPDB with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
 
 ## Design Overview
+ * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a MPPDB, each group of MPPDBs form a cluster and each tenant mppdb group will be assigned to a cluster.
+ * The replication factor defined by the service provider which determines the total number of MPPDBs in the cluster. The replication of the MPPDB ensures high availability and load balancing
 
 ## Query Routing
  * The replication of the tenant mppdb data ensures load balancing, so multiple MPPDBs in the same cluster are provided for query routing
@@ -73,6 +75,12 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the database inconsistency issue between these two actions
  * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
+## Vault-monitor
+ * The vault-monitor monitors the violation of the consolidated tenant mppdb group. If the SLA guarantee of the tenant mppdbs in the group is violated, vault-monitor perform consolidation on that group before the next consolidation period
+ * Entry point - deployment-master/deployment_master/service_level_monitor.py
+ * The find_unsatisfied_tenant_mppdb_groups() method finds out the consolidated tenant mppdb group that violate the SLA guarantee
+ * After obtaining the tenant mppdb group, the fix_unsatisfied_tenant_mppdb_group() method removes tenant mppdbs from that group until the SLA guarantee of all tenant mppdbs in the group is recovered
+
 ## Dm-jobqmanager
  * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of query router and deployment master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the dm-jobmanager
@@ -134,7 +142,7 @@ The migration model resolves the conflict between the migration actions or the c
  * Hidden execution order is managed by the 'Pending' and 'Processing' modes
  * Migration action and database action of the same tenant mppdb cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
  * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to database inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source MPPDB should not be modified for the continuous database migration or replication of that tenant mppdb
- * For executing the database action, JobQueue manager examines the existence of the migration action with pending or processing mode, the database action will be executed if it does not exist
+ * For executing the database action, JobQueue manager examines the existence of the migration action with pending or processing mode. If there is no existence of the migration with pending or processing mode, the database action will be executed 
 
 ## Connection Shift
  * The database migration and replication is possible to induce the failure of selecting data from database, JobQueue manager need to find a new connection to the available MPPDB
