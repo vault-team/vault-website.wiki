@@ -76,10 +76,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ## Vault-monitor
- * The vault-monitor monitors the violation of the consolidated tenant mppdb group. If the SLA guarantee of the tenant mppdbs in the group is violated, vault-monitor perform consolidation on that group before the next consolidation period
+ * The vault-monitor monitors the violation of the consolidated tenant mppdb group. If the SLA guarantee of the tenant mppdbs in the group is violated, vault-monitor performs re-consolidation on that group before the next consolidation period
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
- * The find_unsatisfied_tenant_mppdb_groups() method finds out the consolidated tenant mppdb group that violate the SLA guarantee
- * After obtaining the tenant mppdb group, the fix_unsatisfied_tenant_mppdb_group() method removes tenant mppdbs from that group until the SLA guarantee of all tenant mppdbs in the group is recovered
+ * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated tenant mppdb groups that the tenant mppdbs in that group violate the SLA guarantee
+ * After obtaining the SLA guarantee-violated tenant mppdb group list, the fix_unsatisfied_tenant_mppdb_group() method removes tenant mppdbs from the group until the SLA guarantee of all tenant mppdbs in the group is recovered.
 
 ## Dm-jobqmanager
  * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of query router and deployment master
