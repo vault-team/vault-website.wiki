@@ -51,7 +51,7 @@ The vault-api service provides a RESTful API that supports JSON to provision and
  * The API class wires the REST paths to the appropriate function
  * The URL is passed to the add_resource() method on the flask_restful.Api object
  * Flask-RESTful provides a Resource base class to define the routing for HTTP methods(User resource with GET, POST, DELETE methods)
- * Through vault-api, it sends requests to get records from backend database or interact with Trove
+ * Through vault-api, it sends requests to get records from Vault backend database or interact with Trove
 
 ## Vault-analyser
 The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
@@ -104,7 +104,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The vault-querymanager is responsible for receiving and managing the different types of SQL statement sent from the database user
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
  * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available MPPDB
- * The SQL Select statement will be executed and recorded into the backend database
+ * The SQL Select statement will be executed and recorded into the Vault backend database
  * The SQL non-Select statement will be appended to the job queue and will be executed by qr-jobqmanager
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query
 
