@@ -26,13 +26,13 @@ Vault is designed to provide a multi-tenant database within a Nova instance. Vau
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
 The OpenStack services interact with Vault are:
-  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API.
-  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand.
-  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances.
-  * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server.
-  * Cinder: provides volume attaching on virtual machines.
-  * Horizon: provides a web-based user interface to OpenStack services.
-  * Trove: allows cloud users and database administrators provision and manage multiple database instances as needed
+  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
+  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand
+  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances
+  * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
+  * Cinder: provides additional volume attaching on virtual machines. The volume could be attached or detached from virtual machine on demand. Cinder manages the lifecycle of the volume from volume creation, volume attachment on virtual machines to release the volume from the virtual machine
+  * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
+  * Trove: allows OpenStack user provision and manage multiple database instances as needed where database instance is the virtual machine containing the database. OpenStack user creates the database instance through Trove by specifying the attributes such as database type, database version and son on. Besides, Trove can manage and perform the operations on the database in the database instance
 
 Vault project consists of three main components:
  1. Query Router: Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
