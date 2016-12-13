@@ -139,7 +139,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
 3. Tenant Groups: View the list of all tenant groups details.
 4. Tenant Group Status: 
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
- * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the tenant can meet their SLA.
+ * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
 
 ## Viewing Tenant
 A list of tenant is displayed for tenant management. 
@@ -170,9 +170,9 @@ A list of tenant Group is displayed for tenant Group management
 
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
-* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 and 13:21:35, if the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
+* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
-* SLA Guarantee area chart: reflects the percentage of time the tenant can meet their SLA. For example, if the value of RT-TTP is 100 which means the SLA could be reached all the time.
+* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances so the SLA could be reached all the time.
 
 * Tenants deployed: displays the list of tenants which belong to the same group.
 
