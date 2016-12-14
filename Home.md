@@ -1,5 +1,5 @@
 # Vault Wiki
-
+Vault is an open-source implementation of parallel database as a service.
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Service Provider:
     * [Prerequisite](https://github.com/vault-team/vault-website/wiki/Service-Provider#prerequisite)
