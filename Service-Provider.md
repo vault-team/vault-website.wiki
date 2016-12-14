@@ -1,3 +1,10 @@
+How different from other system provide database as a service?
+- shared process,...
+What components includes in Vault?
+- query router, deployment master, dashboard(description)
+What service can you provide for tenant?
+
+
 # Prerequisite
 ## OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document.   
