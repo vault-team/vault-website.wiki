@@ -1,7 +1,8 @@
 # Vault Wiki
-* Vault is an open-source implementation of parallel database as a service
-* Vault adopts the shared-process approach for the purpose of sharing of database installation and process among tenants
-* Vault guarantees the performance SLA to ensure that all tenants can obtain the query results as if they are executing their queries on dedicated machines
+* Abstract 
+ * Vault is an open-source implementation of parallel database as a service
+ * Vault adopts the shared-process approach for the purpose of sharing of database installation and process among tenants
+ * Vault guarantees the performance SLA to ensure that all tenants can obtain the query results as if they are executing their queries on dedicated machines
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Service Provider:
