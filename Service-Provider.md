@@ -1,6 +1,6 @@
 # What service can you provide for tenant?
 
-# How can Service Provider download and install Vault?
+# How can service provider download and install Vault?
 
 # Prerequisite
 ## OpenStack Kilo
