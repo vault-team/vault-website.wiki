@@ -38,18 +38,16 @@ Vault backend database is responsible for storing the information of the tenant 
 
 ### Load Vault database schema 
 After the installation of the MySQL database system, the vault database should be prepared to support the Vault system running. 
- 1. Create the Vault database
+ 1. Create the Vault database  
 `mysql> CREATE DATABASE vault;`
- 2. Create vault user:
+ 2. Create vault user  
 `mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'vault';`
- 3. Grant privileges for accessing the Vault database as
+ 3. Grant privileges for accessing the Vault database as  
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
- 4. Flush privilesge
+ 4. Flush privilege  
 `mysql> FLUSH PRIVILEGES;`
- 5. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:
-```bash
-$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
-```
+ 5. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:  
+`$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql`
 
 ## Query Router Configuration
 In the previous section of "Vault packages download", the query router is not ready for use. Service provider need to undergo the following step to prepare the query router.
@@ -127,10 +125,8 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 6. Add the following line into the template:         
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-7. Reload the web server by executing command
-```
-service apache2 restart
-```
+7. Reload the web server by executing command  
+`service apache2 restart`
 
 ## Start Vault System
 
