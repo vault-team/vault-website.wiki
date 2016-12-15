@@ -3,7 +3,7 @@
 # Quick Installation Guide
 ## Prerequisite
 ### OpenStack Kilo
-Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. OpenStack Kilo is the 11th release of the open source software for building public, private cloud. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
+Before installing Vault, a OpenStack cluster should be prepared that service provider should set up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. The Vault system is supported by Ubuntu 14.04 server, therefore OpenStack cluster should be installed with OpenStack Kilo through Ubuntu 14.04. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
 Service provider need to create a vault project and a vault role in the OpenStack environment for using the Vault system. Therefore, a vault project named 'vault' and a vault role named 'vault' should be created in the OpenStack environment, you can refer to the OpenStack official document.                       
@@ -23,46 +23,31 @@ In addition, service provider should create a key-pair file through Nova and inj
 [http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html]
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
-
-
-
-
-
-
-
-
-
-
-
-# Prerequisite
-## OpenStack Kilo
-Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. The openstack cluster should be installed with neutron. For the details of OpenStack installation, you can refer to the OpenStack official document.   
-[http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
-
-Since the user with role 'admin' or 'vault' can use Vault only, service provider need to create a vault project and a 'vault' role for the Vault system.                         
-[http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
-(http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html) 
-
-## OpenStack Trove Kilo
-Vault depends on OpenStack Trove to create parallel database instances. The following link shows you how to install Trove in the existing OpenStack environment.
-[http://docs.openstack.org/developer/trove/dev/manual_install.html]
-(http://docs.openstack.org/developer/trove/dev/manual_install.html)
-
-The service provider need to prepare Trove Vertica Image for launching the parallel database instances. A key-pair file should also be prepared and inject into the instance, after that you should keep the key-pair file securely. For the details of Trove Image creation, you can refer to the OpenStack official document.
-[http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
-
-Please ensure that you are able to create the parallel database instance successfully before using the parallel database a service.
-
-## MySQL
-Install MySQL / MariaDB with version >= 5.6
-
-# Installation Steps
-## Download Vault Binary Package
-Vault package can be download:
+## Vault packages download
+Vault package can be downloaded on the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
-## Unpack the Binary Package
-Unzip the Zip file. It will be extracted into a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
+
+Unzip the Zip file `vault_latest.zip` and it will be extracted as a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
+
+## Vault backend database Installation
+Install MySQL / MariaDB with version >= 5.6 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+[https://help.ubuntu.com/14.04/serverguide/mysql.html]
+(https://help.ubuntu.com/14.04/serverguide/mysql.html)
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Installation Steps
 
 ## Load Vault database schema 
 1. Create the Vault database
