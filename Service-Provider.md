@@ -44,7 +44,7 @@ After the installation of the MySQL database system, the vault database should b
 `mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'vault';`
  3. Grant privileges for accessing the Vault database as
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
- 4.
+ 4. Flush privilesge
 `mysql> FLUSH PRIVILEGES;`
  5. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:
 ```bash
