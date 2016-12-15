@@ -28,37 +28,30 @@ Vault package can be downloaded on the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-Unzip the Zip file `vault_latest.zip` and it will be extracted as a directory "vault". Put the directory into a convenient location. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
+Unzip the Zip file `vault_latest.zip` and it will be extracted as a directory "vault". Put the directory into a convenient location in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
 
 ## Vault backend database Installation
-Install MySQL / MariaDB with version >= 5.6 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+### MySQL Installation
+Vault backend database is responsible for storing the information of the tenant and cluster. Service provider need to install MySQL with version >= 5.6 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
-
-
-
-
-
-
-
-
-
-
-
-
-# Installation Steps
-
-## Load Vault database schema 
-1. Create the Vault database
-2. Create the user for Vault database
-3. Import the database schema
+### Load Vault database schema 
+After the installation of the MySQL database system, the vault database should be prepared to support the Vault system running. 
+ 1. Create the Vault database
+`mysql> CREATE DATABASE vault;`
+ 2. Create vault user:
+`mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'vault';`
+ 3. Grant privileges for accessing the Vault database as
+`mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
+`mysql> FLUSH PRIVILEGES;`
+ 4. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:
 ```bash
-$ mysql -u DB_USER_NAME -p DB_NAME < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
+$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
 ```
 
 ## Query Router Configuration
-Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
+The Query Router is prepared after service provider put the vault directory into a convenient location `$VAULT_HOME` in the OpenStack cluster as mentioned in the previous section of "Vault packages download". The configuration of the query router must be modified before running Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
                         
 Parameter Name | Description                       
 ------------ | -------------   
@@ -70,6 +63,16 @@ BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
 BACKEND_DB_USERNAME | Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
+
+
+
+
+
+
+
+
+
+# Installation Steps
 
 ## Deployment Master Configuration
 1. Put the key-pair file into a convenient location
