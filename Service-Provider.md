@@ -132,6 +132,12 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 service apache2 restart
 ```
 
+## Start Vault System
+
+ 1. The deployment master is started by the command:
+`$VAULT_HOME/deployment_master/bin/daemon.sh start`
+ 2. The query router is started by the command:
+`$VAULT_HOME/query_router/bin/daemon.sh start`
 
 
 
@@ -141,12 +147,6 @@ service apache2 restart
 
 
 
-
-# Installation Steps
-
-## Start Vault
-1.  Start deployment master by `$VAULT_HOME/deployment_master/bin/daemon.sh start`
-2.  Start query router by `$VAULT_HOME/query_router/bin/daemon.sh start`
 
 ## Log in to the dashboard
 The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
