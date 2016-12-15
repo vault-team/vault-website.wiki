@@ -1,6 +1,15 @@
 # What service can you provide for tenant?
 
 # Quick Installation Guide
+## Prerequisite
+### OpenStack Kilo
+Before installing Vault, a OpenStack cluster should be prepared. Vault is based on OpenStack **Kilo**. OpenStack Kilo is the 11th release of the open source software for building public, private cloud. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
+[http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
+
+
+
+
+
 
 
 
