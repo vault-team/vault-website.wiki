@@ -130,9 +130,9 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 
 ## Start Vault System
 
- 1. The deployment master is started by the command:
+ 1. The deployment master is started by the command:  
 `$VAULT_HOME/deployment_master/bin/daemon.sh start`
- 2. The query router is started by the command:
+ 2. The query router is started by the command:  
 `$VAULT_HOME/query_router/bin/daemon.sh start`
 
 
