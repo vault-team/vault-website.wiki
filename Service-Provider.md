@@ -52,7 +52,9 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 ## Query Router Configuration
-The Query Router is prepared after service provider put the vault directory into a convenient location `$VAULT_HOME` in the OpenStack cluster as mentioned in the previous section of "Vault packages download". The configuration of the query router must be modified before running Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
+In the previous section of "Vault packages download", the query router is not ready for use. Service provider need to undergo the following step to prepare the query router.
+
+The configuration of the query router must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
                         
 Parameter Name | Description                       
 ------------ | -------------   
@@ -64,21 +66,12 @@ BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
 BACKEND_DB_USERNAME | Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
-
-
-
-
-
-
-
-
-
-# Installation Steps
-
 ## Deployment Master Configuration
-1. Put the key-pair file into a convenient location
+In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
-2. Modify configurations in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
+1. The key-pair file is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
+
+2. The configuration of the deployment master must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
 Parameter Name | Description                       
 ------------ | -------------   
@@ -99,6 +92,8 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the clu
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## Dashboard Configuration
+In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
+
 1. Remove the openstack-dashboard-ubuntu-theme package:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon             
@@ -136,6 +131,18 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 ```
 service apache2 restart
 ```
+
+
+
+
+
+
+
+
+
+
+
+# Installation Steps
 
 ## Start Vault
 1.  Start deployment master by `$VAULT_HOME/deployment_master/bin/daemon.sh start`
