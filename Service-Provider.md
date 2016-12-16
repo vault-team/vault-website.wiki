@@ -135,14 +135,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
  2. The query router is started by the command:  
 `$VAULT_HOME/query_router/bin/daemon.sh start`
 
-
-
-
-
-
-
-
-
+# How Service Provider manage the Vault System?
 
 ## Log in to the dashboard
 The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
@@ -206,7 +199,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 
 * Unconsolidated tenants: displays the list of tenants which need to be consolidated.
 
-# How can Tenant use Vault system?
+# How Tenant use the Vault system?
 ## Tenant Registration and Login
 Tenant is necessary to register before using the Vault service. With the host name or public IP address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
 
