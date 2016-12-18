@@ -1,4 +1,9 @@
 # What service can you provide for tenant?
+## Parallel Database as a service
+
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
+
+Allow tenant create parallel database with different node quantity and flavor.
 
 # Quick Installation Guide
 ## Prerequisite
@@ -127,6 +132,9 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 
 7. Reload the web server by executing command  
 `service apache2 restart`
+
+## TroubleShooting
+(Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
 
 ## Start Vault System
 
@@ -268,7 +276,3 @@ Several query execution method could be used from Statement object:
   * execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query.
   * executeQuery: returns ResultSet object returned from the query.
   * executeUpdate: Returns an integer which is the records quantity affected by the query.
-
-# TroubleShooting
-## Log location
-(Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
