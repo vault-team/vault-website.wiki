@@ -69,13 +69,13 @@ The configuration of the query router must be configured before running the Vaul
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
-LISTEN_HOST = 0.0.0.0 | Specifies the ip address of the host where query router runs on
-LISTEN_PORT = 8080 | Specifies the port which query router listens on                         
-BACKEND_DB_HOST = 127.0.0.1| Specifies the ip address of the host which containing the back-end database                  
-BACKEND_DB_PORT = 3306 | Specifies the port number of the host which containing the back-end database
-BACKEND_DB_SCHEMA = vault | Specifies the schema of the back-end database
-BACKEND_DB_USERNAME = vault | Specifies the user name of the back-end database
-BACKEND_DB_PASSWORD = vault | Specifies the password of the back-end database
+LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the ip address of the host where query router runs on
+LISTEN_PORT = 8080 | (IntOpt) Specifies the port which query router listens on                         
+BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the ip address of the host which containing the back-end database                  
+BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the back-end database
+BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end database
 
 ## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
@@ -86,21 +86,21 @@ In the previous section of "Vault packages download", the deployment master is n
 
 Configuration option = Default value | Description                       
 ------------ | -------------   
-BACKEND_DB_HOST = 127.0.0.1 | Specifies the ip address of the host which containing the back-end database
-BACKEND_DB_PORT = 3306 | Specifies the port number of the host which containing the back-end database
-BACKEND_DB_SCHEMA = vault | Specifies the schema of the back-end database
-BACKEND_DB_USERNAME = vault | Specifies the user name of the back-end database
-BACKEND_DB_PASSWORD = vault | Specifies the password of the back-end database
-OPENSTACK_USERNAME = 'admin' | The user name in OpenStack
-OPENSTACK_PASSWORD = 'admin' | The password of the user in OpenStack
-OPENSTACK_PROJECT_ID = 'admin' | The name of the project you choose
-OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0' | The authentication URL of Identity v2 API
-OPENSTACK_CLUSTER_NAME = 'vertica-cluster' | The name of the cluster you will create
-OPENSTACK_CLUSTER_DATASTORE = 'vertica' | The name of the datastore your trove image located at
-OPENSTACK_CLUSTER_DATASTORE_VERSION = 'vertica_7.1.2' | The version of the datastore your trove image located at
-OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1 | Specifies the volume size of the cluster you will create
-OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | Specifies the availability zone of the cluster you will create
-DM_INSTANCE_KEY_FILE_PATH_GUEST = | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
+BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) Specifies the ip address of the host which containing the back-end database
+BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the back-end database
+BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end database
+OPENSTACK_USERNAME = 'admin' | (StrOpt) The user name in OpenStack
+OPENSTACK_PASSWORD = 'admin' | (StrOpt) The password of the user in OpenStack
+OPENSTACK_PROJECT_ID = 'admin' | (StrOpt) The name of the project you choose
+OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
+OPENSTACK_CLUSTER_NAME = 'vertica-cluster' | (StrOpt) The name of the cluster you will create
+OPENSTACK_CLUSTER_DATASTORE = 'vertica' | (StrOpt) The name of the datastore your trove image located at
+OPENSTACK_CLUSTER_DATASTORE_VERSION = 'vertica_7.1.2' | (StrOpt) The version of the datastore your trove image located at
+OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1 | (IntOpt) Specifies the volume size of the cluster you will create
+OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availability zone of the cluster you will create
+DM_INSTANCE_KEY_FILE_PATH_GUEST = | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
