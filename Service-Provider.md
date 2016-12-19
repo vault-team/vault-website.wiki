@@ -3,7 +3,7 @@
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
 
-Easy to allow tenant create parallel database with different node quantity and flavor
+Easy to allow tenant create parallel database with three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
 # Quick Installation Guide
 Before the Vault system installation, service provider need to make sure that they have fulfilled the prerequisites. Apart from the Prerequisite section, there are 6 Vault system installation steps that must be proceeded.
