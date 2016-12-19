@@ -6,7 +6,7 @@
 Easy to allow tenant create parallel database with different node quantity and flavor
 
 # Quick Installation Guide
-## Prerequisite
+## 0. Prerequisite
 ### OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared that service provider should set up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. The Vault system is supported by Ubuntu 14.04 server, therefore OpenStack cluster should be installed with OpenStack Kilo through Ubuntu 14.04. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
@@ -28,14 +28,14 @@ In addition, service provider should create a key-pair file through Nova and inj
 [http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html]
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
-## Vault packages download
+## 1. Vault packages download
 Vault package can be downloaded on the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
 Unzip the Zip file `vault_latest.zip` and it will be extracted as a directory "vault". Put the directory into a convenient location in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
 
-## Vault backend database Installation
+## 2. Vault backend database Installation
 ### MySQL Installation
 Vault backend database is responsible for storing the information of the tenant and cluster. Service provider need to install MySQL with version >= 5.6 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
@@ -54,7 +54,7 @@ After the installation of the MySQL database system, the vault database should b
  5. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:  
 `$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql`
 
-## Query Router Configuration
+## 3. Query Router Configuration
 In the previous section of "Vault packages download", the query router is not ready for use. Service provider need to undergo the following step to prepare the query router.
 
 The configuration of the query router must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
@@ -69,7 +69,7 @@ BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
 BACKEND_DB_USERNAME | Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD | Specifies the password of the back-end database
 
-## Deployment Master Configuration
+## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
 1. The key-pair file is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
@@ -94,7 +94,7 @@ OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you 
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
 DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
-## Dashboard Configuration
+## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
 
 1. Remove the openstack-dashboard-ubuntu-theme package:           
@@ -131,17 +131,16 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
 7. Reload the web server by executing command  
-`service apache2 restart`
+`service apache2 restart` 
 
-## TroubleShooting
-(Optional) To ensure the query router run normally,  check log file in `log/qr.log` 
-
-## Start Vault System
+## 6. Start Vault System
 
  1. The deployment master is started by the command:  
 `$VAULT_HOME/deployment_master/bin/daemon.sh start`
  2. The query router is started by the command:  
 `$VAULT_HOME/query_router/bin/daemon.sh start`
+
+(Optional) To ensure the query router run normally,  check log file in `log/qr.log`
 
 # How Service Provider manage the Vault System?
 
