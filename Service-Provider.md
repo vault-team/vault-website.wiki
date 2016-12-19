@@ -1,9 +1,9 @@
 # What service can you provide for tenant?
-## Parallel Database as a service
+## Offer parallel database as a service to your tenant
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
 
-Allow tenant create parallel database with different node quantity and flavor.
+Easy to allow tenant create parallel database with different node quantity and flavor
 
 # Quick Installation Guide
 ## Prerequisite
