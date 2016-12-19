@@ -213,7 +213,7 @@ Tenant is necessary to register before using the Vault service. With the host na
 
 Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the dashboard.
 
-# Vault dashboard - Vault tab
+## Vault dashboard - Vault tab
 
 From the Vault tab, tenant can view and manage the parallel databases. Tenant can access the following categories:
  * Parallel Database Application: View, create and delete Parallel databases
@@ -243,8 +243,8 @@ Tenant can create and assign user to their parallel databases.
 
 The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a user in the MPPDBs.
 
-# Query Execution
-## Schema Usage
+## Query Execution
+### Schema Usage
 To decide which tables should the query executed in, database users need to define the schema by setting search path.  
 
 * Default Schema:
@@ -253,7 +253,7 @@ If the database user has no definition on setting search path, their query will 
 * User-defined Schema:
 Database user can create and set their own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema the database user set from now on.
 
-## JDBC Application
+### JDBC Application
 
 Vault provides JDBC Driver for database user to open a database connection, execute SQL query and return the results from the JDBC Application.
 
