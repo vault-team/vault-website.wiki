@@ -1,7 +1,7 @@
 # What service can you provide for tenant?
 ## Offer parallel database as a service to your tenant
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="555" height="356">
 
 Easy to allow tenant create parallel database instance with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
@@ -159,7 +159,7 @@ The Openstack user with the admin user role could use the Vault system directly 
 
 # Vault dashboard - Vault Admin tab
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="636" height="350">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="580" height="300">
 
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
@@ -222,13 +222,13 @@ From the Vault tab, tenant can view and manage the parallel databases. Tenant ca
 
 ## Launch Parallel databases
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="396">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="366">
 
 Tenant can create parallel database through providing tenant name, node quantity and flavor. Then, the parallel database will start to be created in the cloud and the connection information will be returned.
 
 ## Manage Parallel Databases
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="586" height="396">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="605" height="316">
 
 The basic attributes of the parallel database are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a specific parallel database in the cloud.
 
@@ -240,7 +240,7 @@ Tenant can create and assign user to their parallel databases.
 
 ## Manage Database Users
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="626" height="382">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="656" height="342">
 
 The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a user in the MPPDBs.
 
