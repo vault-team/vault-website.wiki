@@ -67,15 +67,15 @@ In the previous section of "Vault packages download", the query router is not re
 
 The configuration of the query router must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
                         
-Parameter Name | Description                       
+Configuration option = Default value | Description                       
 ------------ | -------------   
-LISTEN_HOST | Specifies the ip address of the host where query router runs on
-LISTEN_PORT | Specifies the port which query router listens on                         
-BACKEND_DB_HOST| Specifies the ip address of the host which containing the back-end database                  
-BACKEND_DB_PORT | Specifies the port number of the host which containing the back-end database
-BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
-BACKEND_DB_USERNAME | Specifies the user name of the back-end database
-BACKEND_DB_PASSWORD | Specifies the password of the back-end database
+LISTEN_HOST = 0.0.0.0 | Specifies the ip address of the host where query router runs on
+LISTEN_PORT = 8080 | Specifies the port which query router listens on                         
+BACKEND_DB_HOST = 127.0.0.1| Specifies the ip address of the host which containing the back-end database                  
+BACKEND_DB_PORT = 3306 | Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA = vault | Specifies the schema of the back-end database
+BACKEND_DB_USERNAME = vault | Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD = vault | Specifies the password of the back-end database
 
 ## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
@@ -84,23 +84,23 @@ In the previous section of "Vault packages download", the deployment master is n
 
 2. The configuration of the deployment master must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
-Parameter Name | Description                       
+Configuration option = Default value | Description                       
 ------------ | -------------   
-BACKEND_DB_HOST | Specifies the ip address of the host which containing the back-end database
-BACKEND_DB_PORT | Specifies the port number of the host which containing the back-end database
-BACKEND_DB_SCHEMA | Specifies the schema of the back-end database
-BACKEND_DB_USERNAME | Specifies the user name of the back-end database
-BACKEND_DB_PASSWORD | Specifies the password of the back-end database
-OPENSTACK_USERNAME | The user name in OpenStack
-OPENSTACK_PASSWORD | The password of the user in OpenStack
-OPENSTACK_PROJECT_ID | The name of the project you choose
-OPENSTACK_AUTH_URL | The authentication URL of Identity v2 API
-OPENSTACK_CLUSTER_NAME | The name of the cluster you will create
-OPENSTACK_CLUSTER_DATASTORE | The name of the datastore your trove image located at
-OPENSTACK_CLUSTER_DATASTORE_VERSION | The version of the datastore your trove image located at
-OPENSTACK_CLUSTER_VOLUME_SIZE_GB | Specifies the volume size of the cluster you will create
-OPENSTACK_CLUSTER_AVAILABILITY_ZONE | Specifies the availability zone of the cluster you will create
-DM_INSTANCE_KEY_FILE_PATH_GUEST | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
+BACKEND_DB_HOST = 127.0.0.1 | Specifies the ip address of the host which containing the back-end database
+BACKEND_DB_PORT = 3306 | Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA = vault | Specifies the schema of the back-end database
+BACKEND_DB_USERNAME = vault | Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD = vault | Specifies the password of the back-end database
+OPENSTACK_USERNAME = 'admin' | The user name in OpenStack
+OPENSTACK_PASSWORD = 'admin' | The password of the user in OpenStack
+OPENSTACK_PROJECT_ID = 'admin' | The name of the project you choose
+OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0' | The authentication URL of Identity v2 API
+OPENSTACK_CLUSTER_NAME = 'vertica-cluster' | The name of the cluster you will create
+OPENSTACK_CLUSTER_DATASTORE = 'vertica' | The name of the datastore your trove image located at
+OPENSTACK_CLUSTER_DATASTORE_VERSION = 'vertica_7.1.2' | The version of the datastore your trove image located at
+OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1 | Specifies the volume size of the cluster you will create
+OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | Specifies the availability zone of the cluster you will create
+DM_INSTANCE_KEY_FILE_PATH_GUEST = | Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
@@ -123,15 +123,15 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 
 4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py`.
 
- Parameter Name | Description                       
+Configuration option = Default value | Description                       
  ------------ | ------------- 
- VAULT_DM_REST_URL | Specifies the Vault REST API URL
- OPENSTACK_USERNAME | The user name in OpenStack
- OPENSTACK_PASSWORD | The password of the user in OpenStack
- PROJECT_ID | The name of the project you choose
- AUTH_URL | The authentication URL of Identity v2 API
- VAULT_PROJECT_ID | The id of the Vault project
- VAULT_ROLE_ID | the role id of the Vault project
+ VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API URL
+ OPENSTACK_USERNAME = 'admin' | (StrOpt) The user name in OpenStack
+ OPENSTACK_PASSWORD = 'admin' | (StrOpt) The password of the user in OpenStack
+ PROJECT_ID = 'admin' | (StrOpt) The name of the project you choose
+ AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
+ VAULT_PROJECT_ID =  | (StrOpt) The id of the Vault project
+ VAULT_ROLE_ID =  | (StrOpt) The role id of the Vault project
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
       
