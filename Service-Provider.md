@@ -1,15 +1,15 @@
-# What service can you provide for tenant?
+# What services can you provide for tenant?
 ## Offer parallel database as a service to your tenant
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="626" height="382">
 
-Easy to allow tenant create parallel database instance with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
+Allow tenant to create parallel database instance easily with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
 ## Allow tenant to create database user within the parallel database instance
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
-Flexibility is provided for tenant to create database user in their parallel database instances in order to allow database users access the parallel database through the JDBC application.
+Flexibility is provided for tenant to create database user in their parallel database instances on demand in order to allow database users access the parallel database through the JDBC application.
 
 # Quick Installation Guide
 Before the Vault system installation, service provider need to make sure that they have fulfilled the requirements in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that must be proceeded.
