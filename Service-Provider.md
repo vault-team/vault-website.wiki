@@ -6,6 +6,8 @@
 Easy to allow tenant create parallel database with different node quantity and flavor
 
 # Quick Installation Guide
+Before the Vault system installation, service provider need to make sure that they have fulfilled the prerequisites. Apart from the Prerequisite section, there are 6 Vault system installation steps that must be proceeded.
+
 ## 0. Prerequisite
 ### OpenStack Kilo
 Before installing Vault, a OpenStack cluster should be prepared that service provider should set up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. The Vault system is supported by Ubuntu 14.04 server, therefore OpenStack cluster should be installed with OpenStack Kilo through Ubuntu 14.04. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
