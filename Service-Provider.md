@@ -163,7 +163,7 @@ The Openstack user with the admin user role could use the Vault system directly 
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
-# Vault dashboard - Vault Admin tab
+## Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="580" height="300">
 
