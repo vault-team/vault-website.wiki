@@ -82,7 +82,7 @@ BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end da
 ## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
-1. The key-pair file is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
+1. The key-pair file **KEY_FILE** is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
 
 2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
@@ -98,11 +98,11 @@ OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the user in OpenS
 OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project you choose
 OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of Identity v2 API
 OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster you will create
-__*OPENSTACK_CLUSTER_DATASTORE =__   | (StrOpt) The name of the datastore your trove image located at
-__*OPENSTACK_CLUSTER_DATASTORE_VERSION =__ | (StrOpt) The version of the datastore your trove image located at
+__*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your trove image located at
+__*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your trove image located at
 OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) Specifies the volume size of the cluster you will create
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availability zone of the cluster you will create
-__*DM_INSTANCE_KEY_FILE_PATH_GUEST =__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
+__*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
@@ -132,8 +132,8 @@ Configuration option = Default value | Description
  OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
  PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
- __*VAULT_PROJECT_ID =__  | (StrOpt) The id of the Vault project
- __*VAULT_ROLE_ID__ =  | (StrOpt) The role id of the Vault role
+ __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
+ __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
       
