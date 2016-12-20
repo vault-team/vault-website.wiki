@@ -109,18 +109,18 @@ In the previous section of "Vault packages download", the dashboard is not ready
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
-2. Identify the directory of Openstack Horizon (**HORIZON_HOME**) in the OpenStack cluster            
+2. Identify the directory of Openstack Horizon (**$HORIZON_HOME**) in the OpenStack cluster            
  * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute **ALL** commands
  ```bash
-ln -s $VAULT_HOME/dashboard/_50_vault.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
-ln -s $VAULT_HOME/dashboard/_55_vault_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
-ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/dashboard/_50_vault.py $HORIZON_HOME/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/dashboard/_55_vault_admin.py $HORIZON_HOME/openstack_dashboard/enabled/;
+ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault $HORIZON_HOME/openstack_dashboard/dashboards/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
-ln -snf $VAULT_HOME/dashboard/openstack_dashboard/urls.py ${HORIZON_HOME}/openstack_dashboard/;
-ln -s $VAULT_HOME/dashboard/vault_theme/_styles.scss ${HORIZON_HOME}/openstack_dashboard/static/dashboard/css;
-ln -s $VAULT_HOME/dashboard/vault_theme/vault.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
-ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
+ln -snf $VAULT_HOME/dashboard/openstack_dashboard/urls.py $HORIZON_HOME/openstack_dashboard/;
+ln -s $VAULT_HOME/dashboard/vault_theme/_styles.scss $HORIZON_HOME/openstack_dashboard/static/dashboard/css;
+ln -s $VAULT_HOME/dashboard/vault_theme/vault.png $HORIZON_HOME/openstack_dashboard/static/dashboard/img;
+ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_dashboard/static/dashboard/img;
  ```
 
 4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
