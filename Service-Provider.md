@@ -222,8 +222,8 @@ Using the credentials given in registration page, the url `http://IP_ADDRESS/hor
 
 ## Vault dashboard - Vault tab
 
-From the Vault tab, tenant can view and manage the parallel databases. Tenant can access the following categories:
- * Parallel Database Application: View, create and delete Parallel databases
+From the Vault tab, tenant can view and manage the parallel database instances. Tenant can access the following categories:
+ * Parallel Database Application: View, create and delete Parallel database instances
  * Users: View, create and delete users in Parallel database 
 
 ## Launch Parallel database instances
@@ -255,7 +255,7 @@ The basic attributes of the database users are shown in the table for tenant to 
 Database users have the option to define the schema by setting search path to decide which schema the query should be executed in.
 
 * Default Schema:
-If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created accompanying by the parallel database creation.
+If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created automatically accompanying by the parallel database instance creation.
 
 * User-defined Schema:
 Database user can create and set their own schema on search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
