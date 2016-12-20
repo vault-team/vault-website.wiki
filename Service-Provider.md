@@ -12,11 +12,11 @@ Allow tenant to create parallel database instance easily with only three basic a
 Flexibility is provided for tenant to create/delete database user in their parallel database instances on demand in order to allow database users use the parallel database.
 
 # Quick Installation Guide
-Before the Vault system installation, service provider need to make sure that they have fulfilled the preparations and requirements stated in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
+Service provider need to make sure that they have fulfilled the preparations and requirements stated in Prerequisite section before the Vault system installation. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
 
 ## 0. Prerequisite
 ### OpenStack Kilo
-Before installing Vault, a OpenStack cluster should be prepared that service provider should set up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. The Vault system is supported by Ubuntu 14.04 server, therefore OpenStack cluster should be installed with OpenStack Kilo through Ubuntu 14.04. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
+Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. The OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. In addition, the OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
 Service provider need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, you can refer to the OpenStack official document.                       
