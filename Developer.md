@@ -2,11 +2,11 @@
 Vault is an open-source system that provides parallel database as a Service. It achieves a lower total cost of ownership by consolidating thousands of tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
 # Tenant MPPDB Driven Design(TMDD)
-Tenant MPPDB allows tenant create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
+Tenant MPPDB allows tenant create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity which is located between the Tenant layer and parallel database instance layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
 
 ## Design Overview
  * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a parallel database, each group of parallel databases form a cluster and each tenant mppdb group will be assigned to a cluster.
- * The replication factor defined by the service provider which determines the total number of MPPDBs in the cluster. The replication of the MPPDB ensures high availability and load balancing
+ * The replication factor defined by the service provider which determines the total number of parallel database instances in the cluster. The replication of the parallel database instance ensures high availability and load balancing
 
 ## Query Routing
  * The replication of the tenant mppdb data ensures load balancing, so multiple parallel database instances in the same cluster are available for query routing
@@ -65,15 +65,15 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * A service that generate deployment plan based on the statistics provided by vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
  * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
- * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so each group of tenant_mppdb could be decided to deploy on which MPPDBs. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
+ * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so each group of tenant_mppdb could be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
  * The deployment plan is transferred to vault-master for the plan execution
 
 ## Vault-master
- * The master follows the deployment plan obtained from vault-advisor to start the MPPDB and deploy the tenants onto them
+ * The master follows the deployment plan obtained from vault-advisor to start the parallel database instance and deploy the tenants onto them
  * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
- * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the MPPDB following the deployment plan
+ * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the parallel database instance following the deployment plan
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
- * The execute_migration_plan() method executes the migration plan to create MPPDBs and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
+ * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ## Vault-monitor
  * The vault-monitor monitors the violation of the consolidated tenant mppdb group. If the SLA guarantee of the tenant mppdbs in the group is violated, vault-monitor performs re-consolidation on that group before the next consolidation period
@@ -95,15 +95,15 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The SQL statement that read data from database return the result set of the query as the representation of VaultResultSet
 
 ## Vault-connmanager
- * The mission of vault-connmanager is to find and connect to the available MPPDB in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the MPPDB in response to the disconnection request from the JDBC application
+ * The mission of vault-connmanager is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
  * Store and manage the connectionId of the connection created by different database users, therefore users do not need to create the connection for each of their SQL statement query
- * To decide which parallel database instance should be connected, the number of query executing on the MPPDB in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
+ * To decide which parallel database instance should be connected, the number of query executing on the parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
 ## Vault-querymanager
  * The vault-querymanager is responsible for receiving and managing the different types of SQL statement sent from the database user
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
- * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available MPPDB
+ * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available parallel database instance
  * The SQL Select statement will be executed and recorded into the Vault backend database
  * The SQL non-Select statement will be appended to the job queue and will be executed by qr-jobqmanager
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query
@@ -118,8 +118,8 @@ The migration model resolves the conflict between the migration actions or the c
  * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by Jobqueue manager for examining conflict. 
  * The SQL Select statement accesses and fetches the data from database with no database modification. The SQL Select statement will not be inserted into the job queue
  * The SQL non-Select statement modify database which is possible to cause data inconsistency issue. The SQL non-Select statement will be inserted into job queue and managed by Job Queue manager to avoid the conflict
- * The Move action move the tenant mppdb database from the current MPPDB to another. No modification on the tenant mppdb data during executing Move action. Therefore, the Move action will be inserted into the job queue.
- * The Copy action replicates the tenant mppdb data in the same group to the newly increased MPPDB. No modification of the tenant mppdb during the execution of the Copy action of that tenant mppdb. Therefore, the Copy action will be inserted into the job queue
+ * The Move action move the tenant mppdb database from the current parallel database instance to another. No modification on the tenant mppdb data during executing Move action. Therefore, the Move action will be inserted into the job queue.
+ * The Copy action replicates the tenant mppdb data in the same group to the newly created parallel database instance. No modification of the tenant mppdb during the execution of the Copy action of that tenant mppdb. Therefore, the Copy action will be inserted into the job queue
 
 ## Database Migration
  * The Move and Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
@@ -130,7 +130,7 @@ The migration model resolves the conflict between the migration actions or the c
 ## Database Replication
  * The database replication of a tenant mppdb group is completed if all Copy actions of the tenant mppdbs in the same group are finished
  * The changes_id is used to detect the completion of the database replication. If the changes_id of the finished COPY action is detected to be the last remaining one, then the database replication of the tenant mppdb group is completed
- * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly created MPPDB will be updated
+ * After the database replication of the tenant mppdb group is completed, the tenant_mppdb_group_id of the newly created parallel database instance will be updated
 
 ## Conflict between database migration and database replication
  * If a tenant mppdb has both Copy and Move action in the deployment plan, it is possible to induce the data inconsistency issue
@@ -147,4 +147,4 @@ The migration model resolves the conflict between the migration actions or the c
 ## Connection Shift
  * The database migration or database replication is possible to induce the failure of selecting data from database, so JobQueue manager need to find a new connection to the available parallel database instance
  * The connection is already built to select data from tables, the database migration leads to the absence of the tables in the database. The JobQueue manager need to find the connection to the parallel database instance in the another cluster after the database migration
- * The database replication may lead to the absence of the tenant mppdb data in the newly created MPPDB since the database of that tenant mppdb is planned to be migrated to the another cluster, the database of that tenant mppdb will not be replicated but the database of that tenant mppdb is still within the cluster before the database migration of that tenant mppdb. The JobQueue manager finds the parallel database instance containing that tenant mppdb data in the same group for the connection
+ * The database replication may lead to the absence of the tenant mppdb data in the newly created parallel database instance since the database of that tenant mppdb is planned to be migrated to the another cluster, the database of that tenant mppdb will not be replicated but the database of that tenant mppdb is still within the cluster before the database migration of that tenant mppdb. The JobQueue manager finds the parallel database instance containing that tenant mppdb data in the same group for the connection
