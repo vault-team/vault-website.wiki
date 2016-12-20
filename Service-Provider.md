@@ -12,7 +12,7 @@ Allow tenant to create parallel database instance easily with only three basic a
 Flexibility is provided for tenant to create/delete database user in their parallel database instances on demand in order to allow database users use the parallel database.
 
 # Quick Installation Guide
-Before the Vault system installation, service provider need to make sure that they have fulfilled the requirements in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
+Before the Vault system installation, service provider need to make sure that they have fulfilled the preparations and requirements stated in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
 
 ## 0. Prerequisite
 ### OpenStack Kilo
