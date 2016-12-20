@@ -82,7 +82,7 @@ In the previous section of "Vault packages download", the deployment master is n
 
 1. The key-pair file is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
 
-2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options start with * is necessary to be modified in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
+2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
@@ -95,7 +95,7 @@ OPENSTACK_USERNAME = 'admin'  | (StrOpt) The user name in OpenStack
 OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The password of the user in OpenStack
 OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The name of the project you choose
 OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of Identity v2 API
-OPENSTACK_CLUSTER_NAME = 'vertica-clustqr'  | (StrOpt) The name of the cluster you will create
+OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster you will create
 __*OPENSTACK_CLUSTER_DATASTORE =__   | (StrOpt) The name of the datastore your trove image located at
 __*OPENSTACK_CLUSTER_DATASTORE_VERSION =__ | (StrOpt) The version of the datastore your trove image located at
 OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) Specifies the volume size of the cluster you will create
@@ -121,7 +121,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault.png ${HORIZON_HOME}/openstack_dash
 ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
  ```
 
-4. Change the configuration variables in `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py`.
+4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py`.
 
 Configuration option = Default value | Description                       
  ------------ | ------------- 
@@ -130,8 +130,8 @@ Configuration option = Default value | Description
  OPENSTACK_PASSWORD = 'admin' | (StrOpt) The password of the user in OpenStack
  PROJECT_ID = 'admin' | (StrOpt) The name of the project you choose
  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
- VAULT_PROJECT_ID =  | (StrOpt) The id of the Vault project
- VAULT_ROLE_ID =  | (StrOpt) The role id of the Vault project
+ __*VAULT_PROJECT_ID =__  | (StrOpt) The id of the Vault project
+ __*VAULT_ROLE_ID__ =  | (StrOpt) The role id of the Vault project
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
       
