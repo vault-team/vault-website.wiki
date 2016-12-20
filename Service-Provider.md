@@ -107,11 +107,11 @@ __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/KEY_FILE'__ | (StrOpt) Specifie
 ## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
 
-1. Remove the openstack-dashboard-ubuntu-theme package:           
+1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
-2. Identify the directory of Openstack Horizon             
+2. Identify the directory of Openstack Horizon (**HORIZON_HOME**) in the OpenStack cluster            
  * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
-3. Link the Vault Dashboard code to Horizon. Execute commands
+3. Link the Vault Dashboard code to Horizon. Execute **ALL** commands
  ```bash
 ln -s $VAULT_HOME/dashboard/_50_vault.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/_55_vault_admin.py ${HORIZON_HOME}/openstack_dashboard/enabled/;
@@ -125,22 +125,20 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 
 4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
 
-Configuration option = Default value | Description                       
- ------------ | ------------- 
- VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API URL
- OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in OpenStack
- OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
- PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
- AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
- __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
- __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
+ Configuration option = Default value | Description                       
+  ------------ | ------------- 
+  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API URL
+  OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in OpenStack
+  OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
+  PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
+  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
+  __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
+  __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
 
-5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
-      
-6. Add the following line into the template:         
+5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` and add the following line into the template:       
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-7. Reload the web server by executing command  
+6. Reload the web server by executing command  
 `service apache2 restart` 
 
 ## 6. Start Vault System
