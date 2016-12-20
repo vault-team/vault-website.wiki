@@ -110,7 +110,7 @@ In the previous section of "Vault packages download", the dashboard is not ready
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of Openstack Horizon (**$HORIZON_HOME**) in the OpenStack cluster            
- * For official OpenStack installation in Ubuntu, the default path should be `/usr/share/openstack-dashboard`           
+ * For official OpenStack installation in Ubuntu, the default path of $HORIZON_HOME should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute **ALL** commands
  ```bash
 ln -s $VAULT_HOME/dashboard/_50_vault.py $HORIZON_HOME/openstack_dashboard/enabled/;
