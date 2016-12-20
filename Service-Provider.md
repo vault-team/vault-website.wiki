@@ -16,7 +16,7 @@ Service provider need to make sure that they have fulfilled the preparations and
 
 ## 0. Prerequisite
 ### OpenStack Kilo
-Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. The OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. In addition, the OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
+Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault system need to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. In addition, the OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
 Service provider need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, you can refer to the OpenStack official document.                       
@@ -24,20 +24,20 @@ Service provider need to create a Vault project and a Vault role in the OpenStac
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
 ### OpenStack Trove Kilo
-Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is a open source project for providing a scalable and reliable cloud database as a service in the OpenStack Kilo environment. The following link shows you how to install Trove in the existing OpenStack environment.
+Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is an open source project for providing a scalable and reliable cloud database as a service in the OpenStack Kilo environment. The following link shows you how to install Trove in the existing OpenStack Kilo environment.
 [http://docs.openstack.org/developer/trove/dev/manual_install.html]
 (http://docs.openstack.org/developer/trove/dev/manual_install.html)
 
 ### Trove Vertica Image
-The service provider need to prepare Trove Vertica Image for launching the parallel database instances. When Trove receives the request of database instance creation, it will boot the database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica Image. For the details of Trove Image creation, you can refer to the OpenStack official document.
+The service provider need to prepare Trove Vertica Image with the Vertica database license for launching the parallel database instances. When Trove receives the request of database instance creation, it will boot the database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica Image. For the details of Trove Image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
-In addition, service provider should create a key-pair file through Nova and inject the key-pair file into the database instance during launching a Nova instance for preparing Trove Vertica Image which provides SSH access to the parallel database instances. Service provider should reserve the key-pair file securely for the Vault system installation (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
+In addition, the key-pair file provides SSH access to the parallel database instances. Therefore, service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during launching the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica Image. Service provider should reserve the key-pair file securely for use during installing Vault system (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
 [http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html]
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
 ## 1. Vault packages download
-Vault package can be downloaded on the link:
+Vault package can be downloaded in the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
@@ -59,7 +59,7 @@ After the installation of the MySQL database system, the Vault database should b
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
  4. Flush privilege  
 `mysql> FLUSH PRIVILEGES;`
- 5. The Vault database schema is already prepared in the Vault package for importing into the Vault database. To import the database schema by:  
+ 5. The Vault database schema is already prepared in the Vault package for importing into the Vault database. To import the database schema, the following command can directly import the Vault database schema from the Vault package into the Vault database:  
 ```
 $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
 ```
@@ -67,7 +67,7 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ## 3. Query Router Configuration
 In the previous section of "Vault packages download", the query router may not ready for use. Service provider may need to undergo the following step to prepare the query router. The configuration of the query router should be well configured before running the Vault system.
 
-It is **OPTIONAL** for modifying the configurations in query router since the default settings is ready for query router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` as you need. 
+It is **OPTIONAL** for modifying the configurations in query router since the default settings is ready for query router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. 
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
@@ -82,9 +82,9 @@ BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end da
 ## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
-1. The key-pair file **KEY_FILE** is generated in the previous section of "Trove Vertica Image". Service provider put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
+1. The key-pair file **KEY_FILE** is generated in the previous section of "Trove Vertica Image". Service provider put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
+2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
@@ -123,7 +123,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault.png ${HORIZON_HOME}/openstack_dash
 ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack_dashboard/static/dashboard/img;
  ```
 
-4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py`.
+4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
 
 Configuration option = Default value | Description                       
  ------------ | ------------- 
