@@ -1,18 +1,18 @@
 # Introduction
-Vault is an open-source system that provides MPPDB as a Service. It achieves a lower total cost of ownership by consolidating thousands of MPPDB tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
+Vault is an open-source system that provides parallel database as a Service. It achieves a lower total cost of ownership by consolidating thousands of tenants on to a shared hardware infrastructure, with a performance SLA that guarantees the tenants can obtain the query results as if they are executing their queries on dedicated machines. 
 
 # Tenant MPPDB Driven Design(TMDD)
-Tenant MPPDB allows tenant create multiple MPPDB in response to the request of creating MPPDB with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
+Tenant MPPDB allows tenant create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity which is located between the Tenant layer and MPPDB layer. The Tenant MPPDB Driven Design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
 
 ## Design Overview
- * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a MPPDB, each group of MPPDBs form a cluster and each tenant mppdb group will be assigned to a cluster.
+ * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a parallel database, each group of parallel databases form a cluster and each tenant mppdb group will be assigned to a cluster.
  * The replication factor defined by the service provider which determines the total number of MPPDBs in the cluster. The replication of the MPPDB ensures high availability and load balancing
 
 ## Query Routing
- * The replication of the tenant mppdb data ensures load balancing, so multiple MPPDBs in the same cluster are available for query routing
- * Query router routes the query to the MPPDB(s) in which tenant mppdb is assigned to. To balance the workload of the MPPDBs in the cluster, query router routes the query to the MPPDB with the lowest workload by counting the number of queries running in each of the MPPDB in the cluster
- * The MPPDBs in the cluster should be data consistent, the result set select from any available MPPDB in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to any one of the available MPPDB in the cluster to obtain the result set
- * To remain the data consistency of the MPPDBs in the cluster, the SQL non-Select statement should be routed to all of the MPPDBs in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
+ * The replication of the tenant mppdb data ensures load balancing, so multiple parallel database instances in the same cluster are available for query routing
+ * Query router routes the query to the parallel database instance(s) in which tenant mppdb is assigned to. To balance the workload of the parallel database instances in the cluster, query router routes the query to the parallel database instance with the lowest workload by counting the number of queries running in each of the parallel database instances in the cluster
+ * The parallel database instances in the cluster should be data consistent, the result set select from any available parallel database instance in the same cluster should be the same. Therefore, the query router will route the SQL Select statement to any one of the available parallel database instances in the cluster to obtain the result set
+ * To remain the data consistency of the parallel database instances in the cluster, the SQL non-Select statement should be routed to all of the parallel database instances in the same cluster for modifying the database with the same course of actions. Therefore, the query router will identify the SQL statement category to decide the routing method
 
 ## SLA Guarantee
  * The TMDD ensures the performance SLA guarantee that the maximum number of concurrent active tenant mppdb should not exceed the replication factor all the time, it ensures that each active tenant mppdb in the same group can use the database exclusively in the majority of time
@@ -35,16 +35,16 @@ The OpenStack services interact with Vault are:
   * Trove: allows OpenStack user provision and manage multiple database instances as needed where database instance is the virtual machine containing the database. OpenStack user creates the database instance through Trove by specifying the attributes such as database type, database version and son on. Besides, Trove can manage and perform the operations on the database in the database instance
 
 Vault project consists of three main components:
- 1. Query Router: Query router routes the tenants’ query to the available MPPDB instance in order to balance the workload of the MPPDB instances.
+ 1. Query Router: Query router routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
   * routes the query to the parallel database through the JDBC API
- 2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the MPPDB instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
-  * follows deployment plan to deploy the tenants onto the existing or newly created MPPDB
-  * sends MPPDB creation or database user creation requests to Trove through trove-api
+ 2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the parallel database instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
+  * follows deployment plan to deploy the tenants onto the existing or newly created parallel database instances
+  * sends parallel database instance creation or database user creation requests to Trove through trove-api
  3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
   * The vault dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of dashboard.
 
 ## Vault-api
-The vault-api service provides a RESTful API that supports JSON to provision and manage the MPPDB.
+The vault-api service provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * A RESTful component
  * Entry point - deployment-master/service_management_api
  * Uses Flask-RESTful for quickly building REST APIs
@@ -98,7 +98,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The mission of vault-connmanager is to find and connect to the available MPPDB in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the MPPDB in response to the disconnection request from the JDBC application
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
  * Store and manage the connectionId of the connection created by different database users, therefore users do not need to create the connection for each of their SQL statement query
- * To decide which MPPDB should be connected, the number of query executing on the MPPDB in the group is compared to find out the workload of each MPPDB, the MPPDB with the lowest workload will be chosen for connection
+ * To decide which parallel database instance should be connected, the number of query executing on the MPPDB in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
 ## Vault-querymanager
  * The vault-querymanager is responsible for receiving and managing the different types of SQL statement sent from the database user
@@ -141,10 +141,10 @@ The migration model resolves the conflict between the migration actions or the c
  * A tenant mppdb's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the data inconsistency issue
  * Hidden execution order is managed by the 'Pending' and 'Processing' modes
  * Migration action and database action of the same tenant mppdb cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
- * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to data inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source MPPDB should not be modified for the continuous database migration or replication of that tenant mppdb
+ * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to data inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source parallel database instance should not be modified for the continuous database migration or replication of that tenant mppdb
  * For executing the database action, JobQueue manager examines the existence of the migration action with 'Pending' or 'Processing' mode. If there is no existence of the migration with 'Pending' or 'Processing' mode, the database action will be executed 
 
 ## Connection Shift
- * The database migration or database replication is possible to induce the failure of selecting data from database, so JobQueue manager need to find a new connection to the available MPPDB
- * The connection is already built to select data from tables, the database migration leads to the absence of the tables in the database. The JobQueue manager need to find the connection to the MPPDB in the another cluster after the database migration
- * The database replication may lead to the absence of the tenant mppdb data in the newly created MPPDB since the database of that tenant mppdb is planned to be migrated to the another cluster, the database of that tenant mppdb will not be replicated but the database of that tenant mppdb is still within the cluster before the database migration of that tenant mppdb. The JobQueue manager finds the MPPDB containing that tenant mppdb data in the same group for the connection
+ * The database migration or database replication is possible to induce the failure of selecting data from database, so JobQueue manager need to find a new connection to the available parallel database instance
+ * The connection is already built to select data from tables, the database migration leads to the absence of the tables in the database. The JobQueue manager need to find the connection to the parallel database instance in the another cluster after the database migration
+ * The database replication may lead to the absence of the tenant mppdb data in the newly created MPPDB since the database of that tenant mppdb is planned to be migrated to the another cluster, the database of that tenant mppdb will not be replicated but the database of that tenant mppdb is still within the cluster before the database migration of that tenant mppdb. The JobQueue manager finds the parallel database instance containing that tenant mppdb data in the same group for the connection
