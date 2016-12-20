@@ -19,7 +19,7 @@ Before the Vault system installation, service provider need to make sure that th
 Before installing Vault, a OpenStack cluster should be prepared that service provider should set up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. The Vault system is supported by Ubuntu 14.04 server, therefore OpenStack cluster should be installed with OpenStack Kilo through Ubuntu 14.04. The OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-Service provider need to create a vault project and a vault role in the OpenStack environment for using the Vault system. Therefore, a vault project named 'vault' and a vault role named 'vault' should be created in the OpenStack environment, you can refer to the OpenStack official document.                       
+Service provider need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, you can refer to the OpenStack official document.                       
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
@@ -41,7 +41,7 @@ Vault package can be downloaded on the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-Unzip the Zip file `vault_latest.zip` and it will be extracted as a directory "vault". Put the directory into a convenient location in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**
+Unzip the Zip file `vault_latest.zip` and it will be extracted as a file folder "vault". Put the file folder into a convenient location in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', the $VAULT_HOME will be '/home/dbg/vault'.
 
 ## 2. Vault backend database Installation
 ### MySQL Installation
@@ -50,17 +50,19 @@ Vault backend database is responsible for storing the information of the tenant 
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
 ### Load Vault database schema 
-After the installation of the MySQL database system, the vault database should be prepared to support the data storage during Vault system running. 
+After the installation of the MySQL database system, the Vault database should be prepared to support the data storage during Vault system running. 
  1. Create the Vault database  
 `mysql> CREATE DATABASE vault;`
- 2. Create vault user  
+ 2. Create Vault user  
 `mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'vault';`
  3. Grant privileges for accessing the Vault database as  
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
  4. Flush privilege  
 `mysql> FLUSH PRIVILEGES;`
- 5. The vault database schema is already prepared in the vault package for importing into the vault database. To import the database schema by:  
-`$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql`
+ 5. The Vault database schema is already prepared in the Vault package for importing into the Vault database. To import the database schema by:  
+```
+$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
+```
 
 ## 3. Query Router Configuration
 In the previous section of "Vault packages download", the query router may not ready for use. Service provider may need to undergo the following step to prepare the query router. The configuration of the query router should be well configured before running the Vault system.
