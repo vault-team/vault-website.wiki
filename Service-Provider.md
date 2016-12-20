@@ -5,7 +5,7 @@
 
 Allow tenant to create parallel database instance easily with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
-## Allow tenant to create database user within parallel database instance
+## Allow tenant to create database user in parallel database
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
