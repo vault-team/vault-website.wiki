@@ -138,7 +138,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` in the OpenStack cluster and add the following line into the template:       
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-6. Restart the web server by executing command in the OpenStack cluster
+6. Restart the web server by executing command in the OpenStack cluster  
 `service apache2 restart` 
 
 ## 6. Start Vault System
@@ -153,13 +153,13 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 # How Service Provider manage the Vault System?
 
 ## Log in to the dashboard
-The Openstack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
+The OpenStack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
 
-1. Your user name and password should be the credentials you given in OpenStack.
+1. Your admin user name and password should be the credentials you given in OpenStack.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the dashboard page.            
 `http://IP_ADDRESS/horizon`
-4. Put your user name and password on the login page and click Sign In
+4. Put your admin user name and password on the login page and click Sign In
  * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
