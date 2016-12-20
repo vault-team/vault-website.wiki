@@ -181,7 +181,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
 A list of tenant is displayed for tenant management. 
 * ID: the tenant unique ID for identifying themselves.
 * Name: the tenant name.
-* Node Quantity: represents the number of nodes in parallel database that the tenant requested during parallel database creation.
+* Node Quantity: represents the number of nodes in parallel database instance that the tenant requested during parallel database instance creation.
 * Tenant Group ID: the ID represents which group the tenant is allocated to. 
 
 ## Viewing Tenant Activity
@@ -193,11 +193,11 @@ All tenant activities are displayed as area charts. Each tenant activity will be
 The tenant activity will be displayed within a specific time period. Given that one of the tenant activity checking period is between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
 ## Viewing Tenant Group
-A list of tenant Group is displayed for tenant Group management
+A list of tenant group is displayed for tenant group management
 * Group: represents the tenant group ID.
-* Node Quantity: represents the number nodes in parallel database within the group.
+* Node Quantity: represents the number nodes in parallel database instance within the group.
 * SLA: a tick if the SLA is reached. 
-* Consolidation Effectiveness: the effectiveness of the grouping after consolidation which implies how many nodes are saved after consolidation.
+* Consolidation Effectiveness: the effectiveness of grouping after consolidation which implies how many nodes are saved after consolidation.
 * Composition: represents which tenants are involved in the group.
 
 ## Viewing Tenant Group Activity
@@ -208,7 +208,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 
 * Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
-* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances so the SLA could be reached all the time.
+* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the tenant group so the SLA could be reached all the time.
 
 * Tenants deployed: displays the list of tenants which belong to the same group.
 
@@ -226,17 +226,17 @@ From the Vault tab, tenant can view and manage the parallel databases. Tenant ca
  * Parallel Database Application: View, create and delete Parallel databases
  * Users: View, create and delete users in Parallel database 
 
-## Launch Parallel databases
+## Launch Parallel database instances
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="366">
 
-Tenant can create parallel database through providing tenant name, node quantity and flavor. Then, the parallel database will start to be created in the cloud and the connection information will be returned.
+Tenant can create parallel database instance by providing tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in the cloud and the connection information will be returned.
 
-## Manage Parallel Databases
+## Manage Parallel Database instances
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="605" height="316">
 
-The basic attributes of the parallel database are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a specific parallel database in the cloud.
+The basic attributes of the parallel database instances are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to remove a specific parallel database instance from the cloud.
 
 ## Create Database User
 
@@ -248,21 +248,21 @@ Tenant can create and assign user to their parallel databases.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="656" height="342">
 
-The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to delete a user in the MPPDBs.
+The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to remove users from the parallel database.
 
 ## Query Execution
 ### Schema Usage
-To decide which tables should the query executed in, database users need to define the schema by setting search path.  
+Database users have the option to define the schema by setting search path to decide which schema the query should be executed in.
 
 * Default Schema:
 If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created accompanying by the parallel database creation.
 
 * User-defined Schema:
-Database user can create and set their own schema on search path by using `set search_path to SCHEMA`. The query will be executed under the schema the database user set from now on.
+Database user can create and set their own schema on search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
 
 ### JDBC Application
 
-Vault provides JDBC Driver for database user to open a database connection, execute SQL query and return the results from the JDBC Application.
+Vault provides JDBC Driver for database users to open a database connection, execute SQL query and return the results from the JDBC Application.
 
  1. Registering JDBC Driver
 The installed driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
