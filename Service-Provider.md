@@ -116,7 +116,7 @@ In the previous section of "Vault packages download", the dashboard is not ready
 ln -s $VAULT_HOME/dashboard/_50_vault.py $HORIZON_HOME/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/_55_vault_admin.py $HORIZON_HOME/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault $HORIZON_HOME/openstack_dashboard/dashboards/;
-ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault_admin ${HORIZON_HOME}/openstack_dashboard/dashboards/;
+ln -s $VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault_admin $HORIZON_HOME/openstack_dashboard/dashboards/;
 ln -snf $VAULT_HOME/dashboard/openstack_dashboard/urls.py $HORIZON_HOME/openstack_dashboard/;
 ln -s $VAULT_HOME/dashboard/vault_theme/_styles.scss $HORIZON_HOME/openstack_dashboard/static/dashboard/css;
 ln -s $VAULT_HOME/dashboard/vault_theme/vault.png $HORIZON_HOME/openstack_dashboard/static/dashboard/img;
