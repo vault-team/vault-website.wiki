@@ -1,15 +1,15 @@
 # What services can you provide for tenant?
-## Offer parallel database as a service to your tenant
+## Offer parallel database instances to your tenant
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="626" height="382">
 
 Allow tenant to create parallel database instance easily with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
-## Allow tenant to create database user within the parallel database instance
+## Allow tenant to create database user within parallel database instance
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
-Flexibility is provided for tenant to create database user in their parallel database instances on demand in order to allow database users access the parallel database through the JDBC application.
+Flexibility is provided for tenant to create/delete database user in their parallel database instances on demand in order to allow database users use the parallel database.
 
 # Quick Installation Guide
 Before the Vault system installation, service provider need to make sure that they have fulfilled the requirements in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
@@ -50,7 +50,7 @@ Vault backend database is responsible for storing the information of the tenant 
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
 ### Load Vault database schema 
-After the installation of the MySQL database system, the vault database should be prepared to support the Vault system running. 
+After the installation of the MySQL database system, the vault database should be prepared to support the data storage during Vault system running. 
  1. Create the Vault database  
 `mysql> CREATE DATABASE vault;`
  2. Create vault user  
@@ -91,9 +91,9 @@ BACKEND_DB_PORT = 3306   | (IntOpt) Specifies the port number of the host which 
 BACKEND_DB_SCHEMA = vault   | (StrOpt) Specifies the schema of the back-end database
 BACKEND_DB_USERNAME = vault  | (StrOpt) Specifies the user name of the back-end database
 BACKEND_DB_PASSWORD = vault  | (StrOpt) Specifies the password of the back-end database
-OPENSTACK_USERNAME = 'admin'  | (StrOpt) The user name in OpenStack
-OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The password of the user in OpenStack
-OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The name of the project you choose
+OPENSTACK_USERNAME = 'admin'  | (StrOpt) The admin user name in OpenStack
+OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the user in OpenStack
+OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project you choose
 OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of Identity v2 API
 OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster you will create
 __*OPENSTACK_CLUSTER_DATASTORE =__   | (StrOpt) The name of the datastore your trove image located at
@@ -126,12 +126,12 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png ${HORIZON_HOME}/openstack
 Configuration option = Default value | Description                       
  ------------ | ------------- 
  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API URL
- OPENSTACK_USERNAME = 'admin' | (StrOpt) The user name in OpenStack
- OPENSTACK_PASSWORD = 'admin' | (StrOpt) The password of the user in OpenStack
- PROJECT_ID = 'admin' | (StrOpt) The name of the project you choose
+ OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in OpenStack
+ OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
+ PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
  __*VAULT_PROJECT_ID =__  | (StrOpt) The id of the Vault project
- __*VAULT_ROLE_ID__ =  | (StrOpt) The role id of the Vault project
+ __*VAULT_ROLE_ID__ =  | (StrOpt) The role id of the Vault role
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` 
       
