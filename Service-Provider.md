@@ -82,7 +82,7 @@ BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end da
 ## 4. Deployment Master Configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
-1. The key-pair file **KEY_FILE** is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
+1. The key-pair file **KEY_FILE** is generated in the previous section of "Trove Vertica Image". Service provider put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
 
 2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
