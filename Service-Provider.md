@@ -135,10 +135,10 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
   __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
   __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
 
-5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` and add the following line into the template:       
+5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` in the OpenStack cluster and add the following line into the template:       
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-6. Reload the web server by executing command  
+6. Restart the web server by executing command in the OpenStack cluster
 `service apache2 restart` 
 
 ## 6. Start Vault System
