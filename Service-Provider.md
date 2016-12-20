@@ -12,7 +12,7 @@ Allow tenant to create parallel database instance easily with only three basic a
 Flexibility is provided for tenant to create database user in their parallel database instances on demand in order to allow database users access the parallel database through the JDBC application.
 
 # Quick Installation Guide
-Before the Vault system installation, service provider need to make sure that they have fulfilled the requirements in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that must be proceeded.
+Before the Vault system installation, service provider need to make sure that they have fulfilled the requirements in Prerequisite section. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
 
 ## 0. Prerequisite
 ### OpenStack Kilo
@@ -63,9 +63,9 @@ After the installation of the MySQL database system, the vault database should b
 `$ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql`
 
 ## 3. Query Router Configuration
-In the previous section of "Vault packages download", the query router is not ready for use. Service provider need to undergo the following step to prepare the query router.
+In the previous section of "Vault packages download", the query router may not ready for use. Service provider may need to undergo the following step to prepare the query router. The configuration of the query router should be well configured before running the Vault system.
 
-The configuration of the query router must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf`  
+It is **OPTIONAL** for modifying the configurations in query router since the default settings is ready for query router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` as you need. 
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
@@ -82,25 +82,25 @@ In the previous section of "Vault packages download", the deployment master is n
 
 1. The key-pair file is generated in the previous section of "Trove Vertica Image". Service provide put the key-pair file generated in the "Trove Vertica Image" section into `$VAULT_HOME/deployment_master/common/util`
 
-2. The configuration of the deployment master must be configured before running the Vault system. Modify configurations in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
+2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options start with * is necessary to be modified in `$VAULT_HOME/deployment_master/conf/deployment_master.conf`
 
-Configuration option = Default value | Description                       
------------- | -------------   
+Configuration option = Default value  | Description                       
+---------------------------   | ------------------------------   
 BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) Specifies the ip address of the host which containing the back-end database
-BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the back-end database
-BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the back-end database
-BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the back-end database
-BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the back-end database
-OPENSTACK_USERNAME = 'admin' | (StrOpt) The user name in OpenStack
-OPENSTACK_PASSWORD = 'admin' | (StrOpt) The password of the user in OpenStack
-OPENSTACK_PROJECT_ID = 'admin' | (StrOpt) The name of the project you choose
-OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
-OPENSTACK_CLUSTER_NAME = 'vertica-cluster' | (StrOpt) The name of the cluster you will create
-OPENSTACK_CLUSTER_DATASTORE = 'vertica' | (StrOpt) The name of the datastore your trove image located at
-OPENSTACK_CLUSTER_DATASTORE_VERSION = 'vertica_7.1.2' | (StrOpt) The version of the datastore your trove image located at
-OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1 | (IntOpt) Specifies the volume size of the cluster you will create
+BACKEND_DB_PORT = 3306   | (IntOpt) Specifies the port number of the host which containing the back-end database
+BACKEND_DB_SCHEMA = vault   | (StrOpt) Specifies the schema of the back-end database
+BACKEND_DB_USERNAME = vault  | (StrOpt) Specifies the user name of the back-end database
+BACKEND_DB_PASSWORD = vault  | (StrOpt) Specifies the password of the back-end database
+OPENSTACK_USERNAME = 'admin'  | (StrOpt) The user name in OpenStack
+OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The password of the user in OpenStack
+OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The name of the project you choose
+OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of Identity v2 API
+OPENSTACK_CLUSTER_NAME = 'vertica-clustqr'  | (StrOpt) The name of the cluster you will create
+__*OPENSTACK_CLUSTER_DATASTORE =__   | (StrOpt) The name of the datastore your trove image located at
+__*OPENSTACK_CLUSTER_DATASTORE_VERSION =__ | (StrOpt) The version of the datastore your trove image located at
+OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) Specifies the volume size of the cluster you will create
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availability zone of the cluster you will create
-DM_INSTANCE_KEY_FILE_PATH_GUEST = | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
+__*DM_INSTANCE_KEY_FILE_PATH_GUEST =__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 ## 5. Dashboard Configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
