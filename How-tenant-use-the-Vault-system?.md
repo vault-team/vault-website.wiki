@@ -47,10 +47,10 @@ Database user can create and set their own schema on search path by the `set sea
 
 Vault provides JDBC driver for database users to open a database connection, execute SQL query and return the results from the JDBC application.
 
- 1. Registering JDBC driver
+ 1. Registering JDBC driver  
 The installed driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
- 2. Creating connection
+ 2. Creating connection  
 
  <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
