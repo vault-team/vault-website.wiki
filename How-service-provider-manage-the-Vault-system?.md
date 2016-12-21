@@ -23,14 +23,14 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
 
-# Viewing Tenant
+# Viewing tenant
 A list of tenant is displayed for tenant management. 
-* ID: the tenant unique ID for identifying themselves.
+* ID: the tenant unique id for identifying themselves.
 * Name: the tenant name.
 * Node Quantity: represents the number of nodes in parallel database instance that the tenant requested during parallel database instance creation.
-* Tenant Group ID: the ID represents which group the tenant is allocated to. 
+* Tenant Group ID: the id represents which group the tenant is allocated to. 
 
-# Viewing Tenant Activity
+# Viewing tenant activity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_status.png" width="635" height="290">
 
@@ -38,15 +38,15 @@ All tenant activities are displayed as area charts. Each tenant activity will be
 
 The tenant activity will be displayed within a specific time period. Given that one of the tenant activity checking period is between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
-# Viewing Tenant Group
+# Viewing tenant group
 A list of tenant group is displayed for tenant group management
-* Group: represents the tenant group ID.
+* Group: represents the tenant group id.
 * Node Quantity: represents the number nodes in parallel database instance within the group.
-* SLA: a tick if the SLA is reached. 
+* SLA: a tick if the service level agreement is reached. 
 * Consolidation Effectiveness: the effectiveness of grouping after consolidation which implies how many nodes are saved after consolidation.
 * Composition: represents which tenants are involved in the group.
 
-# Viewing Tenant Group Activity
+# Viewing tenant group activity
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_group_status.png" width="558" height="483">
 
