@@ -50,7 +50,7 @@ Vault provides JDBC driver for database users to open a database connection, exe
  1. Registering JDBC driver
 The installed driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
 
- 2. Creating connection object
+ 2. Creating connection
 
  <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
