@@ -5,11 +5,11 @@
 
 Allow tenant to create parallel database instance easily with only three basic attributes, tenant name, node quantity and flavor. Based on different tenant needs, tenant is able to create parallel database instances with different node quantity and flavor.
 
-## Allow tenant to create database user in parallel database
+## Allow tenant to use parallel database
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
-Flexibility is provided for tenant to create/delete database user in their parallel database instances on demand in order to allow database users use the parallel database.
+ DriverManager.getConnection() method is used to create connection object, the connectionString can be found in  Dashboard as above.
 
 # Quick Installation Guide
 Service provider need to make sure that they have fulfilled the preparations and requirements stated in Prerequisite section before the Vault system installation. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
