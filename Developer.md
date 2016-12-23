@@ -144,6 +144,7 @@ The migration model resolves the conflict between the migration actions or the c
  * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same tenant mppdb leads to data inconsistency issue. If tenant mppdb's database is migrated or replicated but not finished yet, the database of the source parallel database instance should not be modified for the continuous database migration or replication of that tenant mppdb
  * For executing the database action, JobQueue manager examines the existence of the migration action with 'Pending' or 'Processing' mode. If there is no existence of the migration with 'Pending' or 'Processing' mode, the database action will be executed 
 
+
 ## Connection Shift
  * The database migration or database replication is possible to induce the failure of selecting data from database, so JobQueue manager need to find a new connection to the available parallel database instance
  * The connection is already built to select data from tables, the database migration leads to the absence of the tables in the database. The JobQueue manager need to find the connection to the parallel database instance in the another cluster after the database migration
