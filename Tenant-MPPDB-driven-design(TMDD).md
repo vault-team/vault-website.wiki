@@ -1,4 +1,4 @@
-Tenant MPPDB allows tenant create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity which is located between the tenant layer and parallel database instance layer. The Tenant MPPDB driven design ensures that the tenant mppdb will be consolidated with a low active tenant mppdb ratio.
+Tenant MPPDB is a layer located between the tenant layer and parallel database instance layer. It allows each tenant to create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity and flavor. The Tenant MPPDB driven design ensures that the Tenant MPPDB will be consolidated with a low active Tenant MPPDB ratio.
 
 # Design overview
  * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a parallel database, each group of parallel databases form a cluster and each tenant mppdb group will be assigned to a cluster.
