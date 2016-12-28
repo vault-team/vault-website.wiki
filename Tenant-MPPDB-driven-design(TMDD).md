@@ -1,6 +1,7 @@
 Tenant MPPDB is a layer located between the tenant layer and parallel database instance layer. It allows each tenant to create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity and flavor. The Tenant MPPDB driven design ensures that the Tenant MPPDB will be consolidated with a low active Tenant MPPDB ratio.
 
 # Design overview
+ * OpenStack user is exposed to the Tenant layer and parallel database layer but Tenant MPPDB layer is invisible to the OpenStack user. Therefore, OpenStack user can create tenant and parallel database without the knowledge of Tenant MPPDB layer.
  * Tenant MPPDBs will be consolidated into different tenant mppdb group according to their requested node quantity and flavor. Each group of nodes form a parallel database, each group of parallel databases form a cluster and each tenant mppdb group will be assigned to a cluster.
  * The replication factor defined by the service provider which determines the total number of parallel database instances in the cluster. The replication of the parallel database instance ensures high availability and load balancing
 
