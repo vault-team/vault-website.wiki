@@ -9,7 +9,6 @@ Vault is an open-source implementation of parallel database as a service and ado
     * [How tenant use the Vault system?](https://github.com/vault-team/vault-website/wiki/How-tenant-use-the-Vault-system%3F)
     
 * Developer:
-    * [Introduction](https://github.com/vault-team/vault-website/wiki/Developer#introduction)
     * [Tenant MPPDB driven design](https://github.com/vault-team/vault-website/wiki/Developer#tenant-mppdb-driven-design)
     * [Vault architecture](https://github.com/vault-team/vault-website/wiki/Developer#vault-architecture)
     * [Migration model](https://github.com/vault-team/vault-website/wiki/Developer#migration-model)
