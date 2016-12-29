@@ -2,7 +2,17 @@ Service provider need to make sure that they have fulfilled the preparations and
 
 # 0. Prerequisite
 ## OpenStack Kilo
-Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault system need to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. In addition, the OpenStack cluster should be installed with Neutron to provide virtual network devices and services in the cloud such as router, firewall and so on. For the details of OpenStack installation, you can refer to the OpenStack official document.   
+Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault system need to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
+
+There are 6 core services should be installed in the OpenStack cluster.
+* Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
+  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand
+  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances
+  * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
+  * Cinder: provides additional volume attaching on virtual machines. The volume could be attached or detached from virtual machine on demand. Cinder manages the lifecycle of the volume from volume creation, volume attachment on virtual machines to release the volume from the virtual machine
+  * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
+
+For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
 During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service provider also need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
