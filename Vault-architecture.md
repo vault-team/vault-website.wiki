@@ -7,19 +7,19 @@ The OpenStack services interact with Vault are:
   * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
   * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand
   * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances
-  * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
+  * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
   * Cinder: provides additional volume attaching on virtual machines. The volume could be attached or detached from virtual machine on demand. Cinder manages the lifecycle of the volume from volume creation, volume attachment on virtual machines to release the volume from the virtual machine
   * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
   * Trove: allows OpenStack user provision and manage multiple database instances as needed where database instance is the virtual machine containing the database. OpenStack user creates the database instance through Trove by specifying the attributes such as database type, database version and son on. Besides, Trove can manage and perform the operations on the database in the database instance
 
 Vault project consists of three main components:
- 1. Query Router: Query router routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
-  * routes the query to the parallel database through the JDBC API
- 2. Deployment Master: The deployment master takes the responsibility for allocating the tenants to the parallel database instances. Consolidation process will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
+ 1. Query Router: routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
+  * routes the query to the parallel database instance through the JDBC API
+ 2. Deployment Master: takes the responsibility for allocating the tenants to the parallel database instances. Consolidation will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
   * follows deployment plan to deploy the tenants onto the existing or newly created parallel database instances
   * sends parallel database instance creation or database user creation requests to Trove through trove-api
  3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * The vault dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of dashboard.
+  * The Vault Dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of the dashboard.
 
 # Vault-api
 The vault-api service provides a RESTful API that supports JSON to provision and manage the parallel database instance.
@@ -28,7 +28,7 @@ The vault-api service provides a RESTful API that supports JSON to provision and
  * Uses Flask-RESTful for quickly building REST APIs
  * The API class wires the REST paths to the appropriate function
  * The URL is passed to the add_resource() method on the flask_restful.Api object
- * Flask-RESTful provides a Resource base class to define the routing for HTTP methods(User resource with GET, POST, DELETE methods)
+ * Flask-RESTful provides a Resource base class to define the routing for HTTP methods(User resource with get, post, delete methods)
  * Through vault-api, it sends requests to get records from Vault backend database or interact with Trove
 
 # Vault-analyser
