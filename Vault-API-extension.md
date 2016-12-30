@@ -272,22 +272,28 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs/\<string:tenant_id\>/mppdb | Get the information of flavor
+  GET | /v1.0/tenantmppdbs/<string:tenant_id>/mppdb | Get Tenant MPPDB List
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_id | path | int | The id of the OpenStack user
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  tenant_id | body| int | The id of the OpenStack user
+  request_node_quantity | body| int | The node quantity of the parallel database instance requested
+  tenant_mppdb_name | body| int | The name of the Tenant MPPDB
+  tenant_mppdb_id | body| int | The id of the Tenant MPPDB
+  flavor | body| int | The name of the flavor
+  tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
+
   2.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/mppdbs/\<int:tenant_mppdb_group_id\>/mppdb | Get the information of flavor
+  POST | /v1.0/mppdbs/\<int:tenant_mppdb_group_id\>/mppdb | 
 
   ### Request
   Name | In | Type | Description                       
