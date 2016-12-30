@@ -152,81 +152,99 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants | Get the information of flavor
+  GET | /v1.0/tenants | Show the tenant list
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  Nil | Nil | Nil | Nil
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  username | body| string | The name of the OpenStack user
+  enabled | body| boolean | The enabled status of the OpenStack user
+  email | body| string | The email address of the OpenStack user
+  name | body| string | The user name of the OpenStack user
+  id | body| string | The id of the OpenStack user
  
  2.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants/\<string:tenant_name\> | Get the information of flavor
+  GET | /v1.0/tenants/\<string:tenant_name\> | Get the information of a specific OpenStack user
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_name | path | string | The name of the OpenStack user
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  tenant_name | body| string | The name of the OpenStack user
+  tenant_id | body| string | The id of the OpenStack user
+  enabled | body| string | The enabled status of the OpenStack user
+  email | body| string | The email of the OpenStack user
+  name | body| string | The tenant name of the OpenStack user
  
 # Tenant MPPDB templates
  1.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs | Get the information of flavor
+  GET | /v1.0/tenantmppdbs | Get the information of Tenant MPPDB
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  Nil | Nil | Nil | Nil
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
- 
+  tenant_id | body| int | The id of the OpenStack user
+  request_node_quantity | body| int | The node quantity requested by the OpenStack user
+  tenant_mppdb_name | body| string | The name of the Tenant MPPDB
+  tenant_mppdb_id | body| int | The id of the Tenant MPPDB
+  flavor | body| string | The name of the flavor
+  tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
  2.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs_in_same_group/\<int:tenant_mppdb_group_id\> | Get the information of flavor
+  GET | /v1.0/tenantmppdbs_in_same_group/\<int:tenant_mppdb_group_id\> | Show Tenant MPPDB List in the same tenant mppdb group 
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_mppdb_group_id | path | int | The id of the Tenant MPPDB group
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  tenant_id | body| int | The id of the OpenStack user
+  request_node_quantity | body| int | The node quantity requested by the OpenStack user
+  tenant_mppdb_name | body| string | The name of the Tenant MPPDB
+  tenant_mppdb_id | body| int | The id of the Tenant MPPDB
+  flavor | body| string | The name of the flavor
+  tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
+
  3.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs/\<int:tenant_mppdb_id\> | Get the information of flavor
+  GET | /v1.0/tenantmppdbs/\<int:tenant_mppdb_id\> | Get the information of a specific Tenant MPPDB
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_mppdb_id | path | int | The id of the Tenant MPPDB
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on 
+  tenant_id | body| int | The id of the OpenStack user
  4.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -236,12 +254,18 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  Nil | Nil | Nil | Nil
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  mppdb_list | body| list | The list of the parallel database instances belong to the Tenant MPPDB group
+  group_size | body| int | The size of the Tenant MPPDB group
+  formation_time | body| string | The formation time of the Tenant MPPDB group
+  node_quantity | body| int | The node quantity of the parallel database instance
+  flavor | body| string | The name of the flavor
+  tenant_mppdb_members_list | body| list | The list of the Tenant MPPDB belong to the Tenant MPPDB group
+  tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
 
 # MPPDB templates
  1.  
