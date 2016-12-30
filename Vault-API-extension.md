@@ -293,15 +293,35 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  POST | /v1.0/mppdbs/\<int:tenant_mppdb_group_id\>/mppdb | 
+  POST | /v1.0/mppdbs/\<int:tenant_mppdb_group_id\>/mppdb | Create parallel database instance
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  request_node_quantity | body| int | The node quantity requested by the OpenStack user
+  tenant_mppdb_group_id | path| int | The id of the Tenant MPPDB group
+  flavor | body| string | The name of the flavor
+  tenant_mppdb_name | body| string | The name of the Tenant MPPDB
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
- 
+  Nil | Nil | Nil | Nil
+  3.
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs/<int:tenant_mppdb_id> | Get the information of a specific Tenant MPPDB
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_id | path | int | The id of the Tenant MPPDB
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  mppdb_ip | body | string | The ip address of the parallel database instance
+  mppdb_password | body | string | The password of the parallel database instance
+  mppdb_id | body | string | The id of the parallel database instance
+  tenant_mppdb_group_id | body | int | The id of the Tenant MPPDB group
