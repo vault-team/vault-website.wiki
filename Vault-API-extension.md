@@ -267,6 +267,97 @@ API extensions is the standard way of introducing new functionality to the Vault
   tenant_mppdb_members_list | body| list | The list of the Tenant MPPDB belong to the Tenant MPPDB group
   tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
 
+ 5.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  DELETE | /v1.0/tenantmppdbs/<int:tenant_mppdb_id>/mppdb | Delete the specific Tenant MPPDB in all parallel database instances 
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_id | path | int | The id of the Tenant MPPDB
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  Nil | Nil | Nil | Nil
+
+ 6.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs/<int:tenant_mppdb_id>/activities | Get the Tenant MPPDB Activity with the format
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_id | path | int | The id of the Tenant MPPDB
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_id | body | int | The id of the Tenant MPPDB
+  value | body | float | The status of the Tenant MPPDB where 0 represents inactive and 1 represents active
+  time | body | string | The timestamp of the activity
+
+ 7.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbgroups/<int:tenant_mppdb_group_id>/activities | Get the Tenant MPPDB Group Activity with the format
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_group_id | path | int | The id of the Tenant MPPDB group
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  time | body | int | The id of the Tenant MPPDB
+  value | body | float | The status of the Tenant MPPDB where 0 represents inactive and 1 represents active
+  tenant_mppdb_group_id | body | string | The timestamp of the activity
+
+ 8.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbgroups/<int:tenant_mppdb_group_id>/servicelevel | Get the Tenant MPPDB Group's Service Level 
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  tenant_mppdb_group_id | path | int | The id of the Tenant MPPDB group
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  time | body | int | The id of the Tenant MPPDB
+  value | body | float | The service level of the group
+  tenant_mppdb_group_id | body | string | The timestamp of the activity
+
+ 9.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs/unconsolidated_tenantmppdb | Get the list of unconsolidated Tenant MPPDB
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  Nil | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  tenant_id | body | int | The id of the Tenant MPPDB
+  requested_node_quantity | body | float | The service level of the group
+  tenant_mppdb_name | body | string | The timestamp of the activity
+  tenant_mppdb_id | body | string | The timestamp of the activity
+  flavor | body | string | The timestamp of the activity
+  tenant_mppdb_group_id | body | string | The timestamp of the activity
+
 # MPPDB templates
  1.  
   ### Method description
