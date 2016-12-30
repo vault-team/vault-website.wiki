@@ -116,7 +116,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ------------ | ------------- | ------------- | -------------  
   flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
  
-4.  
+ 4.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
@@ -131,3 +131,132 @@ API extensions is the standard way of introducing new functionality to the Vault
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
   flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+
+# Tenant templates
+ 1.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenants | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+ 
+ 2.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenants/<string:tenant_name> | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+ 
+# Tenant MPPDB templates
+ 1.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+ 
+ 2.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs_in_same_group/<int:tenant_mppdb_group_id> | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+ 3.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs/<int:tenant_mppdb_id> | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on 
+ 4.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbgroups | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+
+# MPPDB templates
+ 1.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/tenantmppdbs/<string:tenant_id>/mppdb | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  2.  
+  ### Method description
+  HTTP methods | URN | Description                       
+  ------------ | ------------- | -------------  
+  GET | /v1.0/mppdbs/<int:tenant_mppdb_group_id>/mppdb | Get the information of flavor
+
+  ### Request
+  Name | In | Type | Description                       
+  ------------ | ------------- | ------------- | -------------  
+  flavor_name | Nil | Nil | Nil
+
+  ### Response parameters
+  Name | In | Type | Description
+  ------------ | ------------- | ------------- | -------------  
+  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+ 
