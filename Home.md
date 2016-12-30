@@ -10,5 +10,5 @@ Vault is an open-source implementation of parallel database as a service and ado
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [API Extensions]
-    * [Sample Configuration File]
+    * [Vault API Extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extension)
+    * [Sample configuration file](https://github.com/vault-team/vault-website/wiki/Sample-configuration-file)
