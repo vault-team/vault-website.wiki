@@ -380,7 +380,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   flavor | body| int | The name of the flavor
   tenant_mppdb_group_id | body| int | The id of the Tenant MPPDB group
 
-  2.  
+ 2.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
