@@ -63,6 +63,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   flavor_name | path | string | The name of the flavor
 
   ### Response parameters
+  Name | In | Type | Description 
   ------------ | ------------- | ------------- | -------------  
   vcpus | body | int | Show the number of virtual CPU
   disk | body | int | Show the volume of the disk
@@ -99,47 +100,52 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  tenant_id | Nil | Nil | Nil
-  tenant_mppdb_id | Nil | Nil | Nil
-  user_name | Nil | Nil | Nil
-  password | Nil | Nil | Nil
+  tenant_id | path | int | The tenant id of the database user
+  tenant_mppdb_id | body | int | The Tenant MPPDB id of the database user
+  user_name | body | string | The name of the database user
+  password | body | string | The password of the database user
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  user_name | body| string | The name of the database user
+  user_role | body| string | The role of the database user
+  password | body| string | The password of the database user
+  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
  
  3.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/users/<int:user_id> | Get the information of flavor
+  GET | /v1.0/users/<int:user_id> | Get the information of user
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  user_id | path | string | The id of the database user
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
+  user_id | body| int | The user id of the database user
+  user_name | body| string | The name of the database user
  
  4.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  DELETE | /v1.0/users/<int:user_id> | Get the information of flavor
+  DELETE | /v1.0/users/<int:user_id> | Delete the database user from the specified parallel database
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  user_id | path | string | The id of the database user
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  Nil | Nil | Nil | Nil
 
 # Tenant templates
  1.  
