@@ -38,20 +38,20 @@ KEY_DASHBOARD_SLA_GUARANTEE_GRAPH_INTERVAL_IN_SECOND = 'DASHBOARD_SLA_GUARANTEE_
 KEY_DASHBOARD_TENANT_MPPDB_ACTIVITY_GRAPH_INTERVAL_IN_SECOND = 'DASHBOARD_TENANT_MPPDB_ACTIVITY_GRAPH_INTERVAL_IN_SECOND'  
 KEY_DASHBOARD_UPDATE_GRAPH_DATA_CHECK_INTERVAL_IN_SECOND = 'DASHBOARD_UPDATE_GRAPH_DATA_CHECK_INTERVAL_IN_SECOND'  
 
-# Dashboard sample configuration
-# specifies the Vault REST API URL
+# Dashboard sample configuration  
+\# specifies the Vault REST API URL  
 VAULT_DM_REST_URL = "http://0.0.0.0:8788"  
-# the user name in OpenStack  
+\# the user name in OpenStack  
 OPENSTACK_USERNAME = 'admin'  
-# the password of the user in OpenStack  
+\# the password of the user in OpenStack  
 OPENSTACK_PASSWORD = 'admin'  
-# the name of the project you choose  
+\# the name of the project you choose  
 PROJECT_ID = 'admin'  
-# the authentication URL of Identity v2 API  
+\# the authentication URL of Identity v2 API    
 AUTH_URL = 'http://0.0.0.0:5000/v2.0'  
-# The id of the Vault project  
+\# The id of the Vault project  
 VAULT_PROJECT_ID = 'PROJECT_ID'  
-# the role id of the Vault project  
+\# the role id of the Vault project  
 VAULT_ROLE_ID = 'ROLE_ID'  
 
 # Query router sample configuration  
