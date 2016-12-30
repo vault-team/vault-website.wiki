@@ -5,7 +5,7 @@ API extensions is the standard way of introducing new functionality to the Vault
  ### Method description
  HTTP methods | URN | Description                       
  ------------ | ------------- | -------------  
- GET | /v1.0/queryrouter_uri | Get Query Router URI
+ GET | /v1.0/queryrouter_uri | Show details for the query router in the OpenStack cluster
 
  ### Request
  Name | In | Type | Description                       
@@ -15,14 +15,14 @@ API extensions is the standard way of introducing new functionality to the Vault
  ### Response parameters
  Name | In | Type | Description
  ------------ | ------------- | ------------- | -------------  
- QUERY_ROUTER_URI | body| string | The URI of the query router
+ Nil | body| string | The URI of the query router in the OpenStack cluster
 
 # Deployment master templates
  1.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/replication_factor | Get replication factor
+  GET | /v1.0/replication_factor | Show details for the deployment master in the OpenStack cluster
 
   ### Request
   Name | In | Type | Description                       
@@ -32,7 +32,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  REPLICATON_FACTOR | body| int | The replication factor of the cluster
+  Nil | body| int | The replication factor of the cluster
  
  2.  
   ### Method description
@@ -48,7 +48,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  SERVICE_LEVEL_AGREEMENT | body| int | The service level agreement of the cluster
+  Nil | body| float | The service level agreement determined by the service provider
 
 # Flavor templates
  1.  
@@ -58,42 +58,51 @@ API extensions is the standard way of introducing new functionality to the Vault
   GET | /v1.0/flavor/<string:flavor_name> | Get the information of flavor
 
   ### Request
-  Name | In | Type | Description                       
-  ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  Name | In | Type | Description 
+  ------------ | ------------- | ------------- | -------------                     
+  flavor_name | path | string | The name of the flavor
 
   ### Response parameters
-  Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
- 
+  vcpus | body | int | Show the number of virtual CPU
+  disk | body | int | Show the volume of the disk
+  ephemeral | body | int | Show the volume of the ephemeral disk
+  ram | body | int | Show the volume of the ram
+  swap | body | int | Show the volume of swap disk
+
 # User templates
  1.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants/<string:tenant_id>/users | Get the information of flavor
+  GET | /v1.0/tenants/<string:tenant_id>/users | Get the information of users
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_id | path | int | The id of tenant
 
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  flavor_obj | body| Flavor Object | The information of the flavor object including disk, ram, vcpus and so on
+  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
+  user_id | body| int | The id of the database user in Vault
+  user_name | body| string | The name of the database user in Vault
+
  
  2.  
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants/<string:tenant_id>/users | Get the information of flavor
+  POST | /v1.0/tenants/<string:tenant_id>/users | Create the database user in the specified parallel database instance
 
   ### Request
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
-  flavor_name | Nil | Nil | Nil
+  tenant_id | Nil | Nil | Nil
+  tenant_mppdb_id | Nil | Nil | Nil
+  user_name | Nil | Nil | Nil
+  password | Nil | Nil | Nil
 
   ### Response parameters
   Name | In | Type | Description
