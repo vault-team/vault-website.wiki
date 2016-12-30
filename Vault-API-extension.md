@@ -55,7 +55,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/flavor/<string:flavor_name> | Get the information of flavor
+  GET | /v1.0/flavor/\<string:flavor_name\> | Get the information of flavor
 
   ### Request
   Name | In | Type | Description 
@@ -76,7 +76,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants/<string:tenant_id>/users | Get the information of users
+  GET | /v1.0/tenants/\<string:tenant_id\>/users | Get the information of users
 
   ### Request
   Name | In | Type | Description                       
@@ -95,7 +95,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  POST | /v1.0/tenants/<string:tenant_id>/users | Create the database user in the specified parallel database instance
+  POST | /v1.0/tenants/\<string:tenant_id\>/users | Create the database user in the specified parallel database instance
 
   ### Request
   Name | In | Type | Description                       
@@ -117,7 +117,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/users/<int:user_id> | Get the information of user
+  GET | /v1.0/users/\<int:user_id\> | Get the information of user
 
   ### Request
   Name | In | Type | Description                       
@@ -135,7 +135,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  DELETE | /v1.0/users/<int:user_id> | Delete the database user from the specified parallel database
+  DELETE | /v1.0/users/\<int:user_id\> | Delete the database user from the specified parallel database
 
   ### Request
   Name | In | Type | Description                       
@@ -168,7 +168,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenants/<string:tenant_name> | Get the information of flavor
+  GET | /v1.0/tenants/\<string:tenant_name\> | Get the information of flavor
 
   ### Request
   Name | In | Type | Description                       
@@ -201,7 +201,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs_in_same_group/<int:tenant_mppdb_group_id> | Get the information of flavor
+  GET | /v1.0/tenantmppdbs_in_same_group/\<int:tenant_mppdb_group_id\> | Get the information of flavor
 
   ### Request
   Name | In | Type | Description                       
@@ -216,7 +216,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs/<int:tenant_mppdb_id> | Get the information of flavor
+  GET | /v1.0/tenantmppdbs/\<int:tenant_mppdb_id\> | Get the information of flavor
 
   ### Request
   Name | In | Type | Description                       
@@ -248,7 +248,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbs/<string:tenant_id>/mppdb | Get the information of flavor
+  GET | /v1.0/tenantmppdbs/\<string:tenant_id\>/mppdb | Get the information of flavor
 
   ### Request
   Name | In | Type | Description                       
@@ -263,7 +263,7 @@ API extensions is the standard way of introducing new functionality to the Vault
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/mppdbs/<int:tenant_mppdb_group_id>/mppdb | Get the information of flavor
+  GET | /v1.0/mppdbs/\<int:tenant_mppdb_group_id\>/mppdb | Get the information of flavor
 
   ### Request
   Name | In | Type | Description                       
