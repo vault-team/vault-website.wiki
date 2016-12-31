@@ -74,8 +74,12 @@ BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which co
 BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the backend database
 BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the backend database
 BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the backend database
-
-# 4. Deployment Master configuration
+# 4. Deployment Master prerequisite installation
+Some python libraries are required for Deployment Master. Run: 
+```
+pip install -r $VAULT_HOME/deployment_master/requirements.txt
+```
+# 5. Deployment Master configuration
 In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider put the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
@@ -100,7 +104,7 @@ OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) Specifies the volume size of t
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availability zone of the cluster you will create
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
-# 5. Dashboard configuration
+# 6. Dashboard configuration
 In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
@@ -137,7 +141,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 6. Restart the web server by executing command in the OpenStack cluster  
 `service apache2 restart` 
 
-# 6. Start Vault system
+# 7. Start Vault system
 
  1. The deployment master is started by the command:  
 `$VAULT_HOME/deployment_master/bin/daemon.sh start`
