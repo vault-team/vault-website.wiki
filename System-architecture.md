@@ -40,7 +40,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is inactive on this epoch. The query status is defined as 1 when the tenant_mppdb is active on this epoch.
  * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of tenant_mppdb_list
- * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active tenant mppdbs of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group need to be consolidated
+ * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group need to be consolidated
 
 ## Vault-advisor
  * Located in deployment master
@@ -60,10 +60,10 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 
 ## Vault-monitor
  * Located in deployment master
- * The vault-monitor monitors the violation of the consolidated tenant mppdb group. If the SLA guarantee of the tenant mppdbs in the group is violated, vault-monitor performs re-consolidation on that group before the next consolidation period
+ * The vault-monitor monitors the violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, vault-monitor performs re-consolidation on that group before the next consolidation period
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
- * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated tenant mppdb groups that the tenant mppdbs in that group violate the SLA guarantee
- * After obtaining the SLA guarantee-violated tenant mppdb group list, the fix_unsatisfied_tenant_mppdb_group() method removes tenant mppdbs from the group until the SLA guarantee of all tenant mppdbs in the group is recovered.
+ * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated Tenant MPPDB groups that the Tenant MPPDBs in that group violate the SLA guarantee
+ * After obtaining the SLA guarantee-violated Tenant MPPDB group list, the fix_unsatisfied_tenant_mppdb_group() method removes Tenant MPPDBs from the group until the SLA guarantee of all Tenant MPPDBs in the group is recovered.
 
 ## Dm-jobqmanager
  * Located in deployment master
