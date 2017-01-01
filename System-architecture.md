@@ -106,4 +106,5 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * Located in dashboard
  * The Vault-dashboard provides a web-based user interface to Vault services
  * Entry point - dashboard/openstack_dashboard/dashboards
- * 
+ * The resources support the services provided by Vault tab in dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so the OpenStack user with 'vault' role is able to access the Vault tab services
+ * The resources support the services provided by Vault Admin tab in dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so the OpenStack user with 'admin' role is able to access the Vault Admin tab services
