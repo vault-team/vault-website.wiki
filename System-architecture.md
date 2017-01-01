@@ -1,4 +1,4 @@
-# High Level architecture
+# High level architecture
 Vault is designed to provide a multi-tenant database within a Nova instance. Vault interacts with other OpenStack services though their REST API to avoid the reimplementation of the existing functionality.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
@@ -101,3 +101,9 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The qr-jobqmanager is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of query router and deployment master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between query router and deployment master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
+
+## Vault-dashboard
+ * Located in dashboard
+ * The Vault-dashboard provides a web-based user interface to Vault services
+ * Entry point - dashboard/openstack_dashboard/dashboards
+ * 
