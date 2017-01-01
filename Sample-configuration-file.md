@@ -1,3 +1,5 @@
+The sample Vault configuration is shown as below. They are well-prepared in the Vault package when this documentation is built. The Vault configuration is divided into three parts which are deployment master configuration, query router configuration and dashboard configuration. 
+
 # Deployment master sample configuration
 
 KEY_BACKEND_DB_HOST = 'BACKEND_DB_HOST'  
