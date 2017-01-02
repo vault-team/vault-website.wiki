@@ -22,7 +22,7 @@ Vault project consists of three main components:
   * The Vault Dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of the dashboard.
 
 # Vault component-based architecture
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="600" height="415">
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="700" height="515">
 ## Vault-api
 The vault-api service provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * Located in deployment master 
