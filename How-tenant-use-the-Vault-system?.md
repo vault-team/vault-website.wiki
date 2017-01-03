@@ -1,9 +1,9 @@
 # Tenant registration and login
 Tenant is necessary to register before using the Vault service. With the host name or public ip address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
 
-Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the dashboard.
+Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the Dashboard.
 
-# Vault dashboard - Vault tab
+# Vault Dashboard - Vault tab
 
 From the Vault tab, tenant can view and manage the parallel database instances. Tenant can access the following categories:
  * Parallel Database Application: View, create and delete parallel database instances
@@ -54,10 +54,10 @@ The installed driver must be registered with the program. One of the most common
 
  <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
 
- DriverManager.getConnection() method is used to create Connection object, the JDBC connection string can be found in dashboard as above.
+ DriverManager.getConnection() method is used to create Connection object, the JDBC connection string can be found in Dashboard as above.
 
  3. Creating statements                  
-The statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
+The Statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
 
  4. Executing queries                 
 Several query execution method could be used from Statement object:
