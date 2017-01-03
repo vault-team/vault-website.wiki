@@ -1,10 +1,10 @@
 The migration model resolves the conflict between the migration actions or the conflict between the migration action from Deployment Master and database action from Query Router, therefore the model defines appropriate action execution order to ensure the data consistency.
  * The Vault backend database stores the information of tenant and parallel database instance, it also acts as a job queue for managing the jobs of the migration action and database action
- * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job queue managers (dm-jobqmanager or qr-jobqmanager) for examining conflict. 
+ * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job queue managers (dm-jobqmanager or qr-jobqmanager) for examining job conflict and starting the job execution after passing the examination. 
  * The SQL Select statement accesses and fetches the data from database with no database modification, so the SQL Select statement will not be inserted into the job queue
- * The SQL non-Select statement modify database which would cause data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the conflict
- * The Move action moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The Move action will be inserted into the job queue.
- * The Copy action replicates the data of the parallel database of the Tenant MPPDB in the same group to the newly created parallel database instance. The Copy action will be inserted into the job queue
+ * The SQL non-Select statement modifies database which would cause data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the job conflict
+ * The Move action moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The Move action will be inserted into the job queue to avoid the job conflict
+ * The Copy action replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance. The Copy action will be inserted into the job queue to avoid the job conflict
 
 # Database Migration
  * The Move and Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
@@ -19,15 +19,15 @@ The migration model resolves the conflict between the migration actions or the c
 
 # Conflict between database migration and database replication
  * If a Tenant MPPDB has both Copy and Move action in the deployment plan, it is possible to induce the data inconsistency issue
- * In order to minimise the frequency of action re-pending, the model design ensures the Copy action and Move action are not bound to the execution order dealing with the conflict between database migration and database replication
- * The conflicting Copy action will be simulated as a Move action and the source_mppdb_id will also be modified as other conflicting Move actions' source_mppdb_id, so the execution order of the Copy and Move action has no certain rule 
+ * In order to minimising the frequency of action re-pending, the model design ensures the Copy action and Move action are not bound to the execution order when dealing with the conflict between database migration and database replication
+ * The conflicting Copy action will be simulated as a Move action(replace the job attribute "action" from Copy to Move in the job queue) and the source_mppdb_id will also be modified as the source_mppdb_id of the conflicting Move actions, so the job conflict is not existed and the execution order of the Copy and Move action has no certain rule 
 
 # Conflict between migration action and database action
- * A Tenant MPPDB's database action(i.e. SQL non-Select statement) conflict with the migration action to induce the data inconsistency issue
- * Hidden execution order is managed by the 'Pending' and 'Processing' modes
+ * A Tenant MPPDB's database action(i.e. SQL non-Select statement) conflicts with the migration action to induce the data inconsistency issue
+ * Hidden execution order is managed by the job queue manager with the 'Pending' and 'Processing' job progress modes
  * Migration action and database action of the same Tenant MPPDB cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
- * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same Tenant MPPDB leads to data inconsistency issue. If Tenant MPPDB's database is migrated or replicated but not finished yet, the database of the source parallel database instance should not be modified for the continuous database migration or replication of that Tenant MPPDB
- * For executing the database action, job queue manager examines the existence of the migration action with 'Pending' or 'Processing' mode. If there is no existence of the migration with 'Pending' or 'Processing' mode, the database action will be executed 
+ * The execution order {COPY-UPDATE-COPY} and {MOVE-UPDATE-MOVE} of the same Tenant MPPDB leads to data inconsistency issue. If Tenant MPPDB's database is migrated or replicated but not finished yet, the source parallel database should not be modified in order to allow the continuous database migration or replication of that Tenant MPPDB
+ * For executing the database action, job queue manager examines the existence of the migration action with both of the job progress modes, 'Pending' or 'Processing' mode. If there is no existence of the migration with 'Pending' or 'Processing' mode, the database action could be executed 
 
 # Connection Shift
  * The database migration or database replication is possible to induce the failure of selecting data from database, so job queue manager need to find a new connection to the available parallel database instance
