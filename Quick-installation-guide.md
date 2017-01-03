@@ -8,7 +8,7 @@ There are 6 core services should be installed in the OpenStack cluster.
  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand
  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances
- * Neutron: provides virtual network devices and services, such as Router, Firewall, DHCP Server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
+ * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivity for the virtual machine
  * Cinder: provides additional volume attaching on virtual machines. The volume could be attached or detached from virtual machine on demand. Cinder manages the lifecycle of the volume from volume creation, volume attachment on virtual machines to release the volume from the virtual machine
  * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
 
@@ -61,14 +61,14 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-In the previous section of "Vault packages download", the query router may not ready for use. Service provider may need to undergo the following step to prepare the query router. The configuration of the query router should be well configured before running the Vault system.
+In the previous section of "Vault packages download", the Query Router may not ready for use. Service provider may need to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
 
-It is **OPTIONAL** for modifying the configurations in query router since the default settings is ready for query router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. 
+It is **OPTIONAL** for modifying the configurations in Query Router since the default settings is ready for Query Router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. 
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
-LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the ip address of the host where query router runs on
-LISTEN_PORT = 8080 | (IntOpt) Specifies the port which query router listens on                         
+LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the ip address of the host where Query Router runs on
+LISTEN_PORT = 8080 | (IntOpt) Specifies the port which Query Router listens on                         
 BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the ip address of the host which containing the backend database                  
 BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the backend database
 BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the backend database
@@ -80,11 +80,11 @@ Some python libraries are required for Deployment Master. Run:
 pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
 # 5. Deployment Master configuration
-In the previous section of "Vault packages download", the deployment master is not ready for use. Service provider need to undergo the following steps to prepare the deployment master
+In the previous section of "Vault packages download", the Deployment Master is not ready for use. Service provider need to undergo the following steps to prepare the Deployment Master
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider put the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the deployment master must be configured before running the Vault system. The default settings is ready for deployment master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
+2. The configuration of the Deployment Master must be configured before running the Vault system. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
@@ -96,7 +96,7 @@ BACKEND_DB_PASSWORD = vault  | (StrOpt) Specifies the password of the backend da
 OPENSTACK_USERNAME = 'admin'  | (StrOpt) The admin user name in OpenStack
 OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the user in OpenStack
 OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project you choose
-OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of Identity v2 API
+OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of identity v2 API
 OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster you will create
 __*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your trove image located at
 __*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your trove image located at
@@ -127,11 +127,11 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 
  Configuration option = Default value | Description                       
   ------------ | ------------- 
-  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API URL
+  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API url
   OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in OpenStack
   OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
   PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
-  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of Identity v2 API
+  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of identity v2 API
   __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
   __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
 
@@ -143,9 +143,9 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 
 # 7. Start Vault system
 
- 1. The deployment master is started by the command:  
+ 1. The Deployment Master is started by the command:  
 `$VAULT_HOME/deployment_master/bin/daemon.sh start`
- 2. The query router is started by the command:  
+ 2. The Query Router is started by the command:  
 `$VAULT_HOME/query_router/bin/daemon.sh start`
 
-(Optional) To ensure the query router run normally,  check log file in `log/qr.log`
+(Optional) To ensure the Query Router run normally,  check log file in `log/qr.log`
