@@ -105,7 +105,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availabili
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 # 6. Dashboard configuration
-In the previous section of "Vault packages download", the dashboard is not ready for use. Service provider need to undergo the following steps to prepare the dashboard
+In the previous section of "Vault packages download", the Dashboard is not ready for use. Service provider need to undergo the following steps to prepare the Dashboard
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
@@ -123,7 +123,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault.png $HORIZON_HOME/openstack_dashbo
 ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_dashboard/static/dashboard/img;
  ```
 
-4. The default settings is ready for dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
+4. The default settings is ready for Dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
 
  Configuration option = Default value | Description                       
   ------------ | ------------- 
