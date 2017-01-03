@@ -16,5 +16,5 @@ Tenant MPPDB is a layer located between the tenant layer and parallel database i
 
 ## SLA guarantee
  * TMDD ensures the performance SLA guarantee that the maximum number of concurrent active Tenant MPPDB should not exceed the replication factor all the time, it ensures that each active Tenant MPPDB in the same group can use the database exclusively in the majority of time
- * In each consolidation period, the vault-master executes the deployment plan to consolidate the Tenant MPPDB into Tenant MPPDB group including the consolidated Tenant MPPDB and the unconsolidated Tenant MPPDB, so the SLA guarantee of each Tenant MPPDB could also be met after consolidation
  * Before the next regular consolidation period, the vault-monitor will examine and re-consolidate the consolidated groups which violate the SLA guarantee, so the SLA guarantee of the Tenant MPPDBs in the group could be recovered
+ * In each consolidation period, the vault-master executes the deployment plan to consolidate the Tenant MPPDB into Tenant MPPDB group including the consolidated Tenant MPPDB and the unconsolidated Tenant MPPDB, so the SLA guarantee of each Tenant MPPDB could also be met after consolidation
