@@ -1,12 +1,12 @@
-# Log in to the dashboard
+# Log in to the Dashboard
 The OpenStack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
 
 1. Your admin user name and password should be the credentials you given in OpenStack.
 2. Open a web browser 
-3. Enter the host name or IP address in the address bar to access the dashboard page.            
+3. Enter the host name or IP address in the address bar to access the Dashboard page.            
 `http://IP_ADDRESS/horizon`
 4. Put your admin user name and password on the login page and click Sign In
- * The visible tabs and functions in the dashboard depend on the access permission of the user you logged in.
+ * The visible tabs and functions in the Dashboard depend on the access permission of the user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
 # Vault dashboard - Vault Admin tab
@@ -15,7 +15,7 @@ The OpenStack user with the admin user role could use the Vault system directly 
 
 From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
 
-1. Tenants: View the list of all Tenant details.
+1. Tenants: View the list of all tenant details.
 2. Tenant Status:
  * Tenant Activity: View the area charts which displays the tenant activity in a specific period.
 3. Tenant Groups: View the list of all tenant groups details.
@@ -54,7 +54,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 
 * Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
-* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the tenant group so the SLA could be reached all the time.
+* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the tenant group so the SLA guarantee could be reached all the time.
 
 * Tenants deployed: displays the list of tenants which belong to the same group.
 
