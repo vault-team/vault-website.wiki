@@ -1,18 +1,19 @@
 The migration model resolves the conflict between the migration actions or the conflict between the migration action from Deployment Master and database action from Query Router, therefore the model defines appropriate action execution order to ensure the data consistency.
  * The Vault backend database stores the information of tenant and parallel database instance, it also acts as a job queue for managing the jobs of the migration action and database action
- * Two modes are introduced to define the progress of different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job queue managers (dm-jobqmanager or qr-jobqmanager) for examining job conflict and starting the job execution after passing the examination. 
- * The SQL Select statement accesses and fetches the data from database with no database modification, so the SQL Select statement will not be inserted into the job queue
- * The SQL non-Select statement modifies database which would cause data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the job conflict
- * The Move action moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The Move action will be inserted into the job queue to avoid the job conflict
- * The Copy action replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance. The Copy action will be inserted into the job queue to avoid the job conflict
+ * Two modes are introduced to define different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job queue managers (dm-jobqmanager or qr-jobqmanager) for examining job conflict and starting the job execution after passing the conflict examination. 
+ * The SQL Select statement accesses and fetches the data from parallel database with no database modification, so the SQL Select statement will not be inserted into the job queue
+ * The SQL non-Select statement is a database action received from Query Router which modifies database which is possible to cause the data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the job conflict
+ * The Move action is a migration action from Deployment Master which moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The Move action will be inserted into the job queue to avoid the job conflict
+ * The Copy action is a migration action from Deployment Master which replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance. The Copy action will be inserted into the job queue to avoid the job conflict
 
 # Database Migration
- * The Move and Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
+ * The Move action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database migration of a Tenant MPPDB is completed if all Move actions of that Tenant MPPDB is finished. 
  * The changes_id is a unique identifier which detects the completion of the database migration. If the changes_id of the finished Move action is detected to be the last remaining one, then the database migration of the Tenant MPPDB is completed
  * After the database migration of the Tenant MPPDB is completed, the tenant_mppdb_group_id of that Tenant MPPDB will be updated 
 
 # Database Replication
+ * The Copy action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database replication of a Tenant MPPDB group is completed if all Copy actions of the Tenant MPPDBs in the same group are finished
  * The changes_id is used to detect the completion of the database replication. If the changes_id of the finished COPY action is detected to be the last remaining one, then the database replication of the Tenant MPPDB group is completed
  * After the database replication of the Tenant MPPDB group is completed, the tenant_mppdb_group_id of the newly created parallel database instance will be updated
