@@ -1,5 +1,5 @@
 # Tenant MPPDB driven design(TMDD)
-Tenant MPPDB is a layer located between the tenant layer and parallel database instance layer. It allows each tenant to create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity and flavor. The Tenant MPPDB driven design ensures that the Tenant MPPDB will be consolidated with a low active Tenant MPPDB ratio.
+In Vault, Tenant MPPDB driven design is adopted within the Deployment Master. Tenant MPPDB is a layer located between the tenant layer and parallel database instance layer. It allows each tenant to create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity and flavor. The Tenant MPPDB driven design ensures that the Tenant MPPDB will be consolidated with a low active Tenant MPPDB ratio.
 
 ## Design overview
  * Tenant MPPDBs on the Tenant MPPDB layer will be consolidated into different Tenant MPPDB groups according to their requested node quantity, flavor and Tenant MPPDB activity log. Each Tenant MPPDB group will be assigned to a cluster where cluster is a group of parallel database instances.
