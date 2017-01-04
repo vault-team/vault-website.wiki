@@ -6,14 +6,14 @@ The migration model resolves the conflict between the migration actions or the c
  * The MOVE action is a migration action from Deployment Master which moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The MOVE action will be inserted into the job queue to avoid the action conflict
  * The COPY action is a migration action from Deployment Master which replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance. The COPY action will be inserted into the job queue to avoid the action conflict
 
-# Database Transfer
+# Database transfer
  * Database transfer moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another which involves the migration action - **MOVE** action
  * The MOVE action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database transfer of a Tenant MPPDB is completed if all MOVE actions of that Tenant MPPDB is finished
  * The changes_id is a unique identifier which detects the completion of the database transfer. If the changes_id of the finished MOVE action is detected to be the last remaining one, then the database transfer of the Tenant MPPDB is completed
  * After the database transfer of the Tenant MPPDB is completed, the tenant_mppdb_group_id of that Tenant MPPDB in the Vault backend database will be updated 
 
-# Database Replication
+# Database replication
  * Database replication replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance which involves the migration action - **COPY** action
  * The COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database replication of a Tenant MPPDB group is completed if all COPY actions of the Tenant MPPDB(s) in the same Tenant MPPDB group are finished
