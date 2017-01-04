@@ -1,4 +1,8 @@
-API extensions is the standard way of introducing new functionality to the Vault project, it allows plugins to determine if they wish to support the functionality or not.
+# API guide
+This section introduces a reference for the Vault API which describes common features available to OpenStack user with role 'vault' or 'admin' throughout all Vault APIs.
+
+# General information
+The Vault API is a RESTful web service that usually defines a uniform resource identifier (URI) to provide a set of HTTP methods. Service provider can use the existing resource or create a new resource to provide Vault services. There are 7 categories of those HTTP methods for supporting the Vault services.
 
 # Query router templates
  1.  
