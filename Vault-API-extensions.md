@@ -2,7 +2,7 @@ This section introduces a reference for the Vault API which describes common fea
 
 The Vault API is a RESTful web service that usually defines a uniform resource identifier (URI) to provide a set of HTTP methods. Service provider can use the existing resource or create a new resource to provide Vault services. There are 7 categories of those HTTP methods for supporting the Vault services.
 
-# Query router templates
+# Query router
  1.  
  ### Method description
  HTTP methods | URN | Description                       
@@ -19,7 +19,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
  ------------ | ------------- | ------------- | -------------  
  Nil | body| string | The URI of the query router in the OpenStack cluster
 
-# Deployment master templates
+# Deployment master
  1.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -52,7 +52,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   ------------ | ------------- | ------------- | -------------  
   Nil | body| float | The service level agreement determined by the service provider
 
-# Flavor templates
+# Flavor
  1.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -73,7 +73,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   ram | body | int | Show the volume of the ram
   swap | body | int | Show the volume of swap disk
 
-# User templates
+# User
  1.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -149,7 +149,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   ------------ | ------------- | ------------- | -------------  
   Nil | Nil | Nil | Nil
 
-# Tenant templates
+# Tenant
  1.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -190,7 +190,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   email | body| string | The email of the OpenStack user
   name | body| string | The tenant name of the OpenStack user
  
-# Tenant MPPDB templates
+# Tenant MPPDB
  1.  
   ### Method description
   HTTP methods | URN | Description                       
@@ -325,7 +325,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   ### Method description
   HTTP methods | URN | Description                       
   ------------ | ------------- | -------------  
-  GET | /v1.0/tenantmppdbgroups/<int:tenant_mppdb_group_id>/servicelevel | Get the Tenant MPPDB Group's Service Level 
+  GET | /v1.0/tenantmppdbgroups/<int:tenant_mppdb_group_id>/servicelevel | Get the Tenant MPPDB group's service level 
 
   ### Request
   Name | In | Type | Description                       
@@ -360,7 +360,7 @@ The Vault API is a RESTful web service that usually defines a uniform resource i
   flavor | body | string | The timestamp of the activity
   tenant_mppdb_group_id | body | string | The timestamp of the activity
 
-# MPPDB templates
+# MPPDB 
  1.  
   ### Method description
   HTTP methods | URN | Description                       
