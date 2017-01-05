@@ -15,5 +15,5 @@ Vault is an open-source implementation of parallel database as a service and ado
         * [Vault migration model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
         * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
     * Query Router:
-        * [Routing model](https://github.com/vault-team/vault-website/wiki/Routing-method)
+        * [Routing rule model](https://github.com/vault-team/vault-website/wiki/Routing-rule-model)
         
