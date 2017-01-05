@@ -1,10 +1,10 @@
-Query Router registers with the Vertica JDBC driver for interacting with the database server in the parallel database instance. The Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements then receiving results. Vault driver (vault-driver) is one of the component in Query Router which is a JDBC driver implementation for interacting with the Query Router from the database user's JDBC application. The Vault driver is located at "query-router/jdbc-driver".
+Query Router registers with the Vertica JDBC driver for interacting with the database server in the parallel database instance. The Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements then receiving results. Vault driver (vault-driver) is one of the component in Query Router located at "query-router/jdbc-driver" which is a JDBC driver implementation to allow interacting with between the Query Router and the database user's JDBC application.
 
 # Vault driver structure
 ## Using the Vault driver manager class
  * Entry point - src/main/java/vault/jdbc/driver/VaultDriver.java
  * The method DriverManager.connect() establishes a database connection
- * The prefix of the connection string would be , the "jdbc:vault://" will be used to further connection
+ * The prefix of the connection string is checked, the prefix of "jdbc:vault://" will be used to process the further connection request only
  * The method returns a Connection object which represents a connection with the Vertica database
 
 ## Using the Vault connection
