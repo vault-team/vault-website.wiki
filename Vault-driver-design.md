@@ -29,6 +29,9 @@ Query Router registers with the Vertica JDBC driver for interacting with the dat
  * ResultSetMetaData object can be used to get information about the types and properties of the columns in a ResultSet object
  * The metadata of the ResultSet object could be retrieved using the getter method of the appropriate type, for example, retrieving the number of column in the ResultSet object, the getColumnCount method should be used to get the value
 
+# Data Transfer
+csv file...
+
 # Query Execution Workflow
  1. Registering JDBC driver  
 The installed driver must be registered with the program. One of the most common method for registering driver is using forName() method. In our example, Class.forName("vault.jdbc.driver.VaultDriver") is used to register the Vault driver.
