@@ -15,8 +15,18 @@ Several query execution method could be used from Statement object:
   * executeQuery: returns ResultSet object returned from the query.
   * executeUpdate: returns an integer which is the records quantity affected by the query.
 
-# Using the Vault Driver Manager Class
+# Using the Vault driver manager class
  * Entry point - src/main/java/vault/jdbc/driver/VaultDriver.java
  * The method DriverManager.getConnection establishes a database connection
  * The prefix of the connection string would be , the "jdbc:vault://" will be used to further connection
  * The method returns a Connection object which represents a connection with the Vertica database
+
+# Using the Vault connection
+
+# Using the Vault statement
+
+# Using the Vault resultset
+
+# Using the Vault database metadata
+
+# Using the Vault resultset metadata
