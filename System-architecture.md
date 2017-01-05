@@ -75,7 +75,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 ## Vault-driver
  * Located in Query Router
  * The vault-driver enables a Java application to interact with a database.
- * Entry point - thrifty-queryrouter/jdbc-driver
+ * Entry point - query-router/jdbc-driver
  * The VaultDriver enables database user to open database connection and interact with it by sending SQL statement
  * With the VaultDriver in src/main/java/vault/jdbc/driver/VaultDriver.java, the connect() method allows establishing the JDBC connection as VaultConnection
  * After obtaining the connection, the VaultStatement enables sending SQL statement and receiving data from database 
