@@ -50,7 +50,8 @@ After the installation of the MySQL database system, the Vault database should b
  1. Create the Vault database  
 `mysql> CREATE DATABASE vault;`
  2. Create Vault user  
-`mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'VAULT_DBPASS';`
+`mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'VAULT_DBPASS';`  
+Replace VAULT_DBPASS with a suitable password.
  3. Grant privileges for accessing the Vault database as  
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
  4. Flush privilege  
