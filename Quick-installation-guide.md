@@ -40,8 +40,8 @@ Vault package can be downloaded in the link:
 Unzip the zip file `vault_latest.zip` and it will be extracted as a file folder "vault". Vault should be installed on the controller node in the OpenStack environment, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', the $VAULT_HOME will be '/home/dbg/vault'.
 
 # 2. Vault backend database creation
-## MySQL installation
-Vault backend database is responsible for storing the information of the tenant and cluster. The MySQL database system should be installed when preparing the OpenStack cluster before, the service provider need to ensure that they have installed MySQL with version >= 5.6 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+## Database system installation
+Vault backend database is responsible for storing the information of the tenant and cluster. The MySQL database system should be installed when preparing the OpenStack cluster before, the service provider need to ensure that they have installed MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
