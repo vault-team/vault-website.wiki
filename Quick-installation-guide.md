@@ -78,7 +78,7 @@ BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the backend dat
 # 4. Deployment Master prerequisite installation
 Some python libraries are required for Deployment Master. Run: 
 ```
-pip install -r $VAULT_HOME/deployment_master/requirements.txt
+# pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
 # 5. Deployment Master configuration
 In the previous section of "Vault packages download", the Deployment Master is not ready for use. Service provider need to undergo the following steps to prepare the Deployment Master
