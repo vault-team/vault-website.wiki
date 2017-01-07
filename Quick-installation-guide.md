@@ -62,9 +62,9 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-In the previous section of "Vault packages download", the Query Router may not ready for use. Service provider may need to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
+In the previous section of "Vault packages download", the Query Router is not ready for use. Service provider need to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
 
-It is **OPTIONAL** for modifying the configurations in Query Router since the default settings is ready for Query Router listening on the localhost in the OpenStack cluster. But you are still allow to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. 
+Service provider need to undergo the following steps to prepare the Query Router. You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
@@ -74,7 +74,7 @@ BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the ip address of the host which
 BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the backend database
 BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the backend database
 BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the backend database
-BACKEND_DB_PASSWORD = vault | (StrOpt) Specifies the password of the backend database
+__*BACKEND_DB_PASSWORD = vault__ | (StrOpt) Specifies the password of the backend database
 # 4. Deployment Master prerequisite installation
 Some python libraries are required for Deployment Master. Run: 
 ```
