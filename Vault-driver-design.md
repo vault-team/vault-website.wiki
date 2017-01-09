@@ -1,36 +1,33 @@
-Query Router registers with the Vertica JDBC driver for interacting with the database server in the parallel database instance. The Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements then receiving results. Vault driver (vault-driver) is one of the component in Query Router located at "query-router/jdbc-driver" which is a JDBC driver implementation to allow interacting with between the Query Router and the database user's JDBC application.
+Query Router registers with the Vertica JDBC driver for interacting with the Vertica database server in the parallel database instance. The Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements then receiving results. Vault driver (vault-driver) is one of the component in Query Router located at "query-router/jdbc-driver" which is a JDBC driver implementation to allow interacting between the Query Router and the database user's JDBC application.
 
 # Vault driver structure
 ## Using the Vault driver manager class
  * Entry point - src/main/java/vault/jdbc/driver/VaultDriver.java
  * The method DriverManager.connect() establishes a database connection
- * The prefix of the connection string is checked, the prefix of "jdbc:vault://" will be used to process the further connection request only
- * The method returns a Connection object which represents a connection with the Vertica database
+ * The prefix of the connection string is checked, only the prefix "jdbc:vault://" of the connection string will be used for the further connection request
+ * The method returns a Connection object which represents a connection connected to the Vertica database
 
 ## Using the Vault connection
  * Entry point - src/main/java/vault/jdbc/driver/VaultConnection.java
- * The method Connection.createStatement() is used to request the Statement object using the Connection object
- * To execute a SQL statement using the Statement object
+ * The method Connection.createStatement() returns a Statement object which is obtained from the Connection object 
 
 ## Using the Vault statement
  * Entry point - src/main/java/vault/jdbc/driver/VaultStatement.java
- * execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query.
- * executeQuery: returns ResultSet object returned from the query.
- * executeUpdate: returns an integer which is the records quantity affected by the query.
+ * To execute a SQL statement and return the results as it produces using the Statement object
+ * execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query
+ * executeQuery: returns ResultSet object returned from the query
+ * executeUpdate: returns an integer which is the records quantity affected by the query
 
 ## Using the Vault resultset
  * Entry point - src/main/java/vault/jdbc/driver/VaultResultSet.java
  * ResultSet object can be created through the Statement object
  * A table of data representing a database result set
- * The vault in each column could be retrieved using the getter method of the appropriate type, for example, retrieving the integer vault in the column, the getInt method should be used to get the value
+ * The value in each column could be retrieved using the getter method of the appropriate type, for example, retrieving the integer value in the column, the getInt method should be used to get the value
  
 ## Using the Vault resultset metadata
  * Entry point - src/main/java/vault/jdbc/driver/VaultResultSetMetaData.java
  * ResultSetMetaData object can be used to get information about the types and properties of the columns in a ResultSet object
- * The metadata of the ResultSet object could be retrieved using the getter method of the appropriate type, for example, retrieving the number of column in the ResultSet object, the getColumnCount method should be used to get the value
-
-# Data Transfer
-csv file...
+ * The metadata of the ResultSet object could be retrieved using the getter method of the appropriate type, for example, retrieving the number of columns in the ResultSet object, the getColumnCount() method should be used to get the value of the number of columns
 
 # Query Execution Workflow
  1. Registering JDBC driver  
