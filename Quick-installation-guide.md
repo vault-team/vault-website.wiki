@@ -1,8 +1,8 @@
-A service provider needs to make sure that they have fulfilled the preparations and requirements stated in **Prerequisite** section before the Vault system installation. Apart from the Prerequisite section, there are 6 Vault system installation steps that should be proceeded.
+A service provider needs to make sure that they have fulfilled the preparations and requirements stated in **Prerequisite** section before the Vault installation. Apart from the Prerequisite section, there are 6 Vault installation steps that should be proceeded.
 
 # 0. Prerequisite
 ## OpenStack Kilo
-Before the Vault system installation, service provider should prepare a cluster with ubuntu server where Vault system is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault system needs to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
+Before the Vault installation, service provider should prepare a cluster with ubuntu server where Vault is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault needs to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
 
 There are 6 core services should be installed in the OpenStack cluster.
  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
@@ -15,7 +15,7 @@ There are 6 core services should be installed in the OpenStack cluster.
 For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service provider also needs to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
+During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service provider also needs to create a Vault project and a Vault role in the OpenStack environment for using the Vault. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
@@ -28,7 +28,7 @@ Vault depends on OpenStack Trove Kilo to create parallel database instances. Tro
 Service provider needs to prepare Trove Vertica image with the Vertica database license for launching the parallel database instances. When Trove receives the request of database instance creation, it will boot the database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica image. For the details of Trove image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
-In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. Therefore, service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during creating the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. The service provider should reserve the key-pair file securely for use during installing Vault system (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
+In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. Therefore, service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during creating the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. The service provider should reserve the key-pair file securely for use during installing Vault (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
 [http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html]
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
@@ -46,7 +46,7 @@ Vault backend database is responsible for storing the information of the tenant 
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
 ## Load Vault database schema 
-After the installation of the MySQL database system, the Vault database should be prepared to support the data storage during Vault system running. 
+After the installation of the MySQL database system, the Vault database should be prepared to support the data storage during Vault running. 
  1. Create the Vault database  
 `mysql> CREATE DATABASE vault;`
  2. Create Vault user  
@@ -85,7 +85,7 @@ Deployment Master takes the responsibility for allocating tenants onto the paral
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider puts the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the Deployment Master must be configured before running the Vault system. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
+2. The configuration of the Deployment Master must be configured before running the Vault. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
@@ -139,7 +139,7 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` in the OpenStack cluster and add the following line into the template:       
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-# 7. Start Vault system
+# 7. Start Vault
 
  1. The Deployment Master is started by the command:  
 `# $VAULT_HOME/deployment_master/bin/daemon.sh start`
