@@ -9,4 +9,4 @@ Two possible categories of the query can be received from the database user whic
 # Routing rule for non-Select SQL statement
  * The non-Select SQL statement updates the table in the parallel database which induce the database modification
  * To maintain the data consistency of the parallel database instances within the cluster, the non-Select SQL statement of the query should be routed to all parallel database instances within the same cluster
-  * The connection manager detects all parallel database instances in the same cluster, so the query is routed to these parallel database instances through the connections held by connection manager
+ * The connection manager detects all parallel database instances in the same cluster, so the query is routed to these parallel database instances through the connections held by connection manager
