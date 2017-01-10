@@ -1,6 +1,6 @@
-Tenant MPPDBs in the same Tenant MPPDB group are assigned to the same cluster and share the same parallel database so the rewrite rule is necessary to allow tenants use the parallel database exclusively. The schema provides a way for logically tables grouping that different Tenant MPPDBs of the tenant has their own schema(s) for managing tables within their own schema(s) to protect from their data accessed by other Tenant MPPDBs of tenant.
+Tenant MPPDBs in the same Tenant MPPDB group are assigned to the same cluster and share the same parallel database. For ensuring the data isolation of different Tenant MPPDB in the same parallel database, the schema provides a way for logically tables grouping that different Tenant MPPDBs of the tenant has their own schema(s) for managing tables within their own schema(s) in the same parallel database to protect from their data accessed by other Tenant MPPDBs of tenant. Besides, the schema(s) is/are created in the same parallel database, so rewrite rule is necessary to allow tenants use the parallel database exclusively.
 
-# Routing rule
+# Rewrite rule
 Each Tenant MPPDB of the tenant has their own schema(s) which is denoted by their Tenant MPPDB id. By applying the rewrite rule, tenants can use the parallel database exclusively that the Tenant MPPDB of the tenant in the same Tenant MPPDB group can create the same schema name on the same parallel database. With the Tenant MPPDB id given in the connection string from the database user's JDBC application, Vault rewrites the SQL statement containing the schema name by appending the Tenant MPPDB id to the head of the schema name. 
 
 # SQL statement rewritten implementation
