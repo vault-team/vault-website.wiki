@@ -15,7 +15,7 @@ There are 6 core services should be installed in the OpenStack cluster.
 For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service providers also need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
+During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service providers also need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service providers. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
@@ -28,7 +28,7 @@ Vault depends on OpenStack Trove Kilo to create parallel database instances. Tro
 Service providers need to prepare Trove Vertica image with the Vertica database license for launching the parallel database instances. When Trove receives the request of database instance creation, it will boot the database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica image. For the details of Trove image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
-In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. Therefore, service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during launching the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. Service provider should reserve the key-pair file securely for use during installing Vault system (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
+In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. Therefore, service providers should create a key-pair file through Nova and inject the key-pair file into the Nova instance during launching the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. Service providers should reserve the key-pair file securely for use during installing Vault system (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
 [http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html]
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
@@ -37,11 +37,11 @@ Vault package can be downloaded in the link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-Unzip the zip file `vault_latest.zip` and it will be extracted as a file folder "vault". Vault should be installed on the controller node in the OpenStack environment, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', the $VAULT_HOME will be '/home/dbg/vault'.
+Unzip the zip file `vault_latest.zip` and it will be extracted as a file folder "vault". Vault should be installed on the controller node in the OpenStack environment, so service providers should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', the $VAULT_HOME will be '/home/dbg/vault'.
 
 # 2. Vault backend database creation
 ## Database system installation
-Vault backend database is responsible for storing the information of the tenant and cluster. The MySQL database system should be installed when preparing the OpenStack cluster before, the service provider need to ensure that they have installed MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+Vault backend database is responsible for storing the information of the tenant and cluster. The MySQL database system should be installed when preparing the OpenStack cluster before, the service providers need to ensure that they have installed MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
@@ -62,9 +62,9 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-In the previous section of "Vault packages download", the Query Router is not ready for use. Service provider need to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
+In the previous section of "Vault packages download", the Query Router is not ready for use. Service providers need to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
 
-Service provider need to undergo the following steps to prepare the Query Router. You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
+Service providers need to undergo the following steps to prepare the Query Router. You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
@@ -81,9 +81,9 @@ Some python libraries are required for Deployment Master. Run:
 # pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
 # 5. Deployment Master configuration
-In the previous section of "Vault packages download", the Deployment Master is not ready for use. Service provider need to undergo the following steps to prepare the Deployment Master
+In the previous section of "Vault packages download", the Deployment Master is not ready for use. Service providers need to undergo the following steps to prepare the Deployment Master
 
-1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider put the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
+1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service providers put the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
 2. The configuration of the Deployment Master must be configured before running the Vault system. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
@@ -106,7 +106,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availabili
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 # 6. Dashboard configuration
-In the previous section of "Vault packages download", the Dashboard is not ready for use. Service provider need to undergo the following steps to prepare the Dashboard
+In the previous section of "Vault packages download", the Dashboard is not ready for use. Service providers need to undergo the following steps to prepare the Dashboard
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
