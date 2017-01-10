@@ -1,5 +1,5 @@
 # Log in to the Dashboard
-The OpenStack user with the admin user role could use the Vault system directly after the Vault system installation. Therefore, the service provider do not need to register for the Vault system.
+The OpenStack user with the admin user role could use the Vault directly after the Vault installation. Therefore, the service provider do not need to register for the Vault.
 
 1. Your admin user name and password should be the credentials you given in OpenStack.
 2. Open a web browser 
