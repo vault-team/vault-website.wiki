@@ -15,7 +15,7 @@ There are 6 core services should be installed in the OpenStack cluster.
 For the details of OpenStack installation, you can refer to the OpenStack official document.   
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service provider also need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
+During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service providers also need to create a Vault project and a Vault role in the OpenStack environment for using the Vault system. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
