@@ -18,5 +18,3 @@ Vault is an open-source implementation of parallel database as a service and ado
         * [Vault driver design](https://github.com/vault-team/vault-website/wiki/Vault-driver-design)
         * [Routing rule model](https://github.com/vault-team/vault-website/wiki/Routing-rule-model)
         * [Rewrite rule model] (https://github.com/vault-team/vault-website/wiki/Rewrite-rule-model)
-    * Dashboard:
-        * [Customising Vault Dashboard](https://github.com/vault-team/vault-website/wiki/Customising-Vault-Dashboard)
