@@ -62,9 +62,9 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-In the previous section of "Vault packages download", the Query Router is not ready for use. A service provider needs to undergo the following step to prepare the Query Router. The configuration of the Query Router should be well configured before running the Vault system.
+Query Router is used to route the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances. A service provider needs to do the following steps to prepare Query Router.
 
-Service provider needs to undergo the following steps to prepare the Query Router. You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
+You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
