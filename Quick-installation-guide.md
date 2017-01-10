@@ -81,7 +81,7 @@ Some python libraries are required for Deployment Master. Run:
 # pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
 # 5. Deployment Master configuration
-In the previous section of "Vault packages download", the Deployment Master is not ready for use. Service provider needs to undergo the following steps to prepare the Deployment Master
+Deployment Master takes the responsibility for allocating tenants onto the parallel database instances. A service provider needs to do the following steps to prepare Deployment Master.
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider puts the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
@@ -106,7 +106,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availabili
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
 
 # 6. Dashboard configuration
-In the previous section of "Vault packages download", the Dashboard is not ready for use. A service provider needs to undergo the following steps to prepare the Dashboard
+Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Dashboard.
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
