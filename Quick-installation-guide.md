@@ -139,14 +139,12 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` in the OpenStack cluster and add the following line into the template:       
 `<link href='{{ STATIC_URL }}dashboard/css/_styles.scss' type='text/scss' media='screen' rel='stylesheet' />`
 
-6. Restart the web server by executing command in the OpenStack cluster  
-`service apache2 restart` 
-
 # 7. Start Vault system
 
  1. The Deployment Master is started by the command:  
 `$VAULT_HOME/deployment_master/bin/daemon.sh start`
  2. The Query Router is started by the command:  
 `$VAULT_HOME/query_router/bin/daemon.sh start`
-
+ 3. Restart the web server by executing command in the OpenStack cluster  
+`service apache2 restart` 
 (Optional) To ensure the Query Router run normally,  check log file in `log/qr.log`
