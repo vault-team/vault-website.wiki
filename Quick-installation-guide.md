@@ -32,11 +32,11 @@ In addition, the key-pair file provides secure shell(SSH) access to the parallel
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
 # 1. Vault package download
-Vault package can be downloaded in the link:
+Vault package can be downloaded in the following link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-Unzip the zip file `vault_latest.zip` and it will be extracted as a file folder "vault". Vault should be installed on the controller node in the OpenStack environment, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', the $VAULT_HOME will be '/home/dbg/vault'.
+After downloading the Vault package, service provider unzips the package `vault_latest.zip` and extracts the package as a file folder "vault". Vault should be installed on the controller node in the OpenStack cluster, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', thus $VAULT_HOME will become '/home/dbg/vault'.
 
 # 2. Vault backend database creation
 ## Database system installation
