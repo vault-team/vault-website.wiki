@@ -40,7 +40,7 @@ After downloading the Vault package, service provider unzips the package `vault_
 
 # 2. Vault backend database creation
 ## Database system installation
-Vault backend database is responsible for storing the information of the tenant and cluster. The MySQL database system should be installed when preparing the OpenStack cluster before, the service provider needs to ensure that they have installed MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+Vault backend database is responsible for storing the information about the tenant and cluster. The database system should have been installed when setting up the OpenStack cluster before, the service provider needs to ensure that MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
