@@ -3,9 +3,7 @@ the document outlines 6 installation steps for installing Vault.
 
 # 0. Prerequisite
 ## OpenStack Kilo
-Before going through the Vault installation steps, service provider should prepare a Linux cluster in which Ubuntu 14.04 server has been successfully tested for setting up a Linux cluster to support Vault services. In addition, Vault should be installed in the OpenStack cluster which is prepared by setting up an OpenStack Kilo environment in the Linux cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
-
-There are 6 core services should be installed in the OpenStack cluster.
+Before going through the Vault installation steps, service provider should prepare a Linux cluster in which Ubuntu 14.04 server has been successfully tested for setting up a Linux cluster to support Vault services. In addition, Vault is installed in the OpenStack cluster which is prepared by setting up an OpenStack Kilo environment in the Linux cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. To set up an OpenStack Kilo environment, there are 6 OpenStack core services should be installed in the Linux cluster.
  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
  * Nova: supports the deployment and management of virtual machines in OpenStack environment which includes spawning, scheduling and terminating of machines on demand
  * Glance: manages the virtual machine disk image containing a operating system and the vertica database software which could deliver the service to Nova on demand during provisioning instances
