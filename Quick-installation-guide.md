@@ -14,7 +14,7 @@ Before going through the Vault installation steps, service provider should prepa
 Please visit the following link for the details of OpenStack installation  
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-After setting up the OpenStack cluster, the OpenStack user with the 'admin' role should be created. Apart from the 'admin' role, service provider also needs to create a Vault project and a Vault role in the OpenStack environment for using the Vault. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
+Apart from the 'admin' role created after setting up the OpenStack cluster, service provider also needs to create a Vault project named 'vault' and a Vault role named 'vault' in the OpenStack cloud for supporting the Vault services. Please visit the following link for the details of Vault project and Vault role creation.
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
