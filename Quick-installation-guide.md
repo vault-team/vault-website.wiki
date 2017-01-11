@@ -19,12 +19,12 @@ Apart from the 'admin' role created after setting up the OpenStack cluster, serv
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
 ## OpenStack Trove Kilo
-Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is an open source project for providing a scalable and reliable cloud database as a service in the OpenStack Kilo environment. Trove Kilo should be installed on the controller node in the OpenStack cluster. The following link shows you how to install Trove in the existing OpenStack Kilo environment.
+Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is an open source project which aims to provide a scalable and reliable cloud database as a service in the OpenStack Kilo environment. Trove Kilo should be installed on the controller node in the OpenStack cluster. Please visit the following link for the details of Trove installation in the existing OpenStack Kilo environment.
 [http://docs.openstack.org/developer/trove/dev/manual_install.html]
 (http://docs.openstack.org/developer/trove/dev/manual_install.html)
 
 ## Trove Vertica image
-Service provider needs to prepare Trove Vertica image with the Vertica database license for launching the parallel database instances. When Trove receives the request of database instance creation, it will boot the database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica image. For the details of Trove image creation, you can refer to the OpenStack official document.
+Service provider needs to prepare a Trove Vertica image with the Vertica database license for creating the parallel database instances. When Trove receives the request of creating parallel database instance, it boots the parallel database instance through Nova. Nova provides service to support the deployment and lifecycle management of the database instance, it will launch the database instance with the Trove Vertica image. For the details of Trove image creation, you can refer to the OpenStack official document.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
 In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. Therefore, service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during creating the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. The service provider should reserve the key-pair file securely for use during installing Vault (will be discussed in the section of Deployment Master Configuration). For the details of key-pair file injection, you can refer to the OpenStack official document.
