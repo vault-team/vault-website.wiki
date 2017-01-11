@@ -1,8 +1,8 @@
-A service provider needs to make sure that they have fulfilled the preparations and requirements stated in **Prerequisite** section before the Vault installation. Apart from the Prerequisite section, there are 6 Vault installation steps that should be proceeded.
+A service provider needs to make sure that they have fulfilled the preparations and requirements stated in **Prerequisite** section before going through the Vault installation steps. Apart from the Prerequisite section, six Vault installation steps should be proceeded.
 
 # 0. Prerequisite
 ## OpenStack Kilo
-Before the Vault installation, service provider should prepare a cluster with ubuntu server where Vault is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault needs to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
+Before going through the Vault installation steps, service provider should prepare a cluster with ubuntu server where Vault is supported by Ubuntu 14.04 server, therefore the cluster should be installed with Ubuntu 14.04. Vault needs to be installed on the OpenStack cluster where OpenStack cluster is prepared by setting up an OpenStack Kilo environment in the cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. 
 
 There are 6 core services should be installed in the OpenStack cluster.
  * Keystone: provides the endpoints of the OpenStack services to allow Vault interacts with other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
