@@ -11,10 +11,10 @@ Before going through the Vault installation steps, service provider should prepa
  * Cinder: provides additional volume attachment on virtual machines. The volume could be attached or detached from virtual machine to adjust the disk space of the virtual machine. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the virtual machine
  * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
 
-For the details of OpenStack installation, you can refer to the OpenStack official document.   
+Please visit the following link for the details of OpenStack installation  
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-During preparing the OpenStack cluster, the OpenStack user with 'admin' role should be created. Apart from the 'admin' role, service provider also needs to create a Vault project and a Vault role in the OpenStack environment for using the Vault. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
+After setting up the OpenStack cluster, the OpenStack user with the 'admin' role should be created. Apart from the 'admin' role, service provider also needs to create a Vault project and a Vault role in the OpenStack environment for using the Vault. Therefore, a Vault project named 'vault' and a Vault role named 'vault' should be created in the OpenStack environment, but the OpenStack user with 'vault' role is not necessary to be created by service provider. For the details of Vault project and Vault role creation, you can refer to the OpenStack official document.                       
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
