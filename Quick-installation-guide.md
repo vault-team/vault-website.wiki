@@ -1,4 +1,4 @@
-A service provider needs to make sure that they have fulfilled the preparations and requirements stated in **Prerequisite** section before going through the Vault installation steps. Apart from the Prerequisite section, 
+A service provider needs to make sure that the preparations and requirements stated in **Prerequisite** section have been fulfilled before going through the Vault installation steps. Apart from the Prerequisite section, 
 the document outlines 6 installation steps for installing Vault.
 
 # 0. Prerequisite
@@ -84,7 +84,7 @@ Deployment Master takes the responsibility for allocating tenants onto the paral
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider puts the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the Deployment Master must be configured before running the Vault. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
+2. The configuration of the Deployment Master must be configured before running Vault. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
