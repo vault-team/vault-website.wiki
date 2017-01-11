@@ -1,5 +1,5 @@
 # Tenant registration and login
-Tenant is necessary to register before using the Vault service. With the host name or public ip address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
+Tenant is necessary to register before using Vault services. With the host name or public ip address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
 
 Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the Dashboard.
 
