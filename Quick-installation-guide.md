@@ -61,7 +61,7 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster. A service provider needs to do the following steps to prepare the Query Router.
+The Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster. A service provider needs to do the following steps to prepare the Query Router.
 
 The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster could be modified and the configuration options started with * as listed in the following table is necessary to be modified in the configure script.
                         
@@ -76,7 +76,7 @@ BACKEND_DB_USERNAME = vault | (StrOpt) The user name of the Vault backend databa
 __*BACKEND_DB_PASSWORD = vault__ | (StrOpt) The password of the Vault backend database
 
 # 4. Deployment Master installation prerequisite
-Some python libraries are required for use with Deployment Master. Run: 
+Some python libraries are required for use with the Deployment Master. Run: 
 ```
 # pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
@@ -108,7 +108,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file generated in the "Trove Vertica image" section
 
 # 6. Dashboard configuration
-Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Vault Dashboard.
+The Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare the Vault Dashboard.
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
