@@ -40,7 +40,7 @@ After downloading the Vault package, service provider unzips the package `vault_
 
 # 2. Vault backend database creation
 ## Database management system installation
-Vault backend database is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). Please visit the following for the details of MySQL installation in the OpenStack cluster.
+Vault backend database is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). Please visit the following link for the details of MySQL installation in the OpenStack cluster.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
@@ -61,48 +61,51 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-Query Router is used to route the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances. A service provider needs to do the following steps to prepare Query Router.
+Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster. A service provider needs to do the following steps to prepare the Query Router.
 
-You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster as you need. The configuration options started with * stated in the following table is necessary to be modified.
+The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster could be modified and the configuration options started with * in the following table is necessary to be modified.
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
-LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the IP address of the host where Query Router runs on
-LISTEN_PORT = 8080 | (IntOpt) Specifies the port which Query Router listens on                         
-BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the IP address of the host which containing the backend database                  
-BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the backend database
-BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the backend database
-BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the backend database
-__*BACKEND_DB_PASSWORD = vault__ | (StrOpt) Specifies the password of the backend database
-# 4. Deployment Master prerequisite installation
-Some python libraries are required for Deployment Master. Run: 
+LISTEN_HOST = 0.0.0.0 | (StrOpt) The IP address of the host that runs the Query Router
+LISTEN_PORT = 8080 | (IntOpt) The port on which the Query Router will listen                         
+BACKEND_DB_HOST = 127.0.0.1| (StrOpt) The IP address of the host that runs the Vault backend database                  
+BACKEND_DB_PORT = 3306 | (IntOpt) The port on which the Vault backend database will listen
+BACKEND_DB_SCHEMA = vault | (StrOpt) The schema name of the Vault backend database
+BACKEND_DB_USERNAME = vault | (StrOpt) The user name of the Vault backend database
+__*BACKEND_DB_PASSWORD = vault__ | (StrOpt) The password of the Vault backend database
+
+# 4. Deployment Master installation prerequisite
+Some python libraries are required for use with Deployment Master. Run: 
 ```
 # pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
+
 # 5. Deployment Master configuration
-Deployment Master takes the responsibility for allocating tenants onto the parallel database instances. A service provider needs to do the following steps to prepare Deployment Master.
+The Deployment Master allocates tenants onto the parallel database instances. A service provider needs to do the following steps to prepare the Deployment Master.
 
-1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider puts the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
+1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the Deployment Master must be configured before running Vault. The default settings are ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
+2. The default settings are ready for the Deployment Master running on the localhost in the OpenStack cluster. 
+The configure script `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster could be modified and the configuration options started with * in the following table are necessary to be modified.
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
-BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) Specifies the IP address of the host which containing the backend database
-BACKEND_DB_PORT = 3306   | (IntOpt) Specifies the port number of the host which containing the backend database
-BACKEND_DB_SCHEMA = vault   | (StrOpt) Specifies the schema of the backend database
-BACKEND_DB_USERNAME = vault  | (StrOpt) Specifies the user name of the backend database
-__*BACKEND_DB_PASSWORD = vault__  | (StrOpt) Specifies the password of the backend database
-OPENSTACK_USERNAME = 'admin'  | (StrOpt) The admin user name in OpenStack
-OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the user in OpenStack
-OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project you choose
-OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) The authentication URL of identity v2 API
-OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster you will create
-__*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your trove image located at
-__*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your trove image located at
-OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) Specifies the volume size of the cluster you will create
-OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) Specifies the availability zone of the cluster you will create
-__*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) Specifies the path of the key-pair file used for SSH connection to the database guest machine from local
+BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) The IP address of the host that runs the Vault backend database
+BACKEND_DB_PORT = 3306   | (IntOpt) The port on which the Vault backend database will listen
+BACKEND_DB_SCHEMA = vault   | (StrOpt) The schema name of the Vault backend database
+BACKEND_DB_USERNAME = vault  | (StrOpt) The user name of the Vault backend database
+__*BACKEND_DB_PASSWORD = vault__  | (StrOpt) The password of the Vault backend database
+OPENSTACK_USERNAME = 'admin'  | (StrOpt) The admin user name in the OpenStack cluster
+OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the admin user in the OpenStack cluster
+OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project
+OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) An authentication URL for the Identity service v2.0
+OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster to be created
+__*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your Trove Vertica image located at
+__*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your Trove Vertica image located at
+OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) The volume size of the cluster to be created
+OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of the cluster to be created
+__*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file used for SSH connection to the database guest machine from local
 
 # 6. Dashboard configuration
 Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Dashboard.
