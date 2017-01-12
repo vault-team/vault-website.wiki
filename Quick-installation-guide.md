@@ -1,20 +1,19 @@
-A service provider needs to make sure that the preparations and requirements stated in **Prerequisite** section have been fulfilled before going through the Vault installation steps. Apart from the Prerequisite section, 
-the document outlines 6 installation steps for installing Vault.
+A service provider needs to make sure that the preparations and requirements stated in the **Prerequisite** section have been fulfilled before going through the Vault installation steps. Apart from the Prerequisite section, the document outlines 6 installation steps for installing Vault.
 
 # 0. Prerequisite
 ## OpenStack Kilo
-Before going through the Vault installation steps, service provider should prepare a Linux cluster in which Ubuntu 14.04 server has been successfully tested for setting up a Linux cluster to support Vault services. In addition, Vault is installed in the OpenStack cluster which is prepared by setting up an OpenStack Kilo environment in the Linux cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. To set up an OpenStack Kilo environment, there are 6 OpenStack core services should be installed in the Linux cluster.
+Before going through the Vault installation steps, the service provider should prepare a Linux cluster in which Ubuntu 14.04 server has been successfully tested for setting up a Linux cluster to support the Vault services. In addition, Vault is installed in the OpenStack cluster which is prepared by setting up an OpenStack Kilo environment in the Linux cluster. Vault is based on OpenStack **Kilo**, it is the 11th release of the open source software for building public, private cloud. To set up an OpenStack Kilo environment, there are 6 OpenStack core services should be installed in the Linux cluster.
  * Keystone: provides the endpoints of the OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises OpenStack user with 'vault' or 'admin' role to access the Vault API
- * Nova: supports the deployment and management of virtual machine (Nova instance) in OpenStack cloud
- * Glance: manages the virtual machine image. The virtual machine image contains an operating system and Glance delivers the virtual machine image to Nova during provisioning Nova instances
+ * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. Nova instance is a virtual machine that runs inside the OpenStack cloud
+ * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
  * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
- * Cinder: provides additional volume attachment on virtual machines. The volume could be attached or detached from virtual machine to adjust the disk space of the virtual machine. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the virtual machine
- * Horizon: provides a web-based user interface to OpenStack services such as Nova, Cinder and so on
+ * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instances
+ * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
 
 Please visit the following link for the details of OpenStack installation  
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/](http://docs.openstack.org/kilo/install-guide/install/apt/content/)
 
-Apart from the 'admin' role created after setting up the OpenStack cluster, service provider also needs to create a Vault project named 'vault' and a Vault role named 'vault' in the OpenStack cloud for supporting the Vault services. Please visit the following link for the details of Vault project and Vault role creation.
+Apart from the 'admin' role created during setting up the OpenStack cluster, the service provider also needs to create a Vault project named 'vault' and a Vault role named 'vault' in the OpenStack cloud for supporting the Vault services. Please visit the following link for the details of the Vault project and Vault role creation.
 [http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html]
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
@@ -24,7 +23,7 @@ Vault depends on OpenStack Trove Kilo to create parallel database instances. Tro
 (http://docs.openstack.org/developer/trove/dev/manual_install.html)
 
 ## Trove Vertica image
-Service provider needs to prepare a Trove Vertica image with the Vertica database license for creating the parallel database instances. When Trove receives the request of creating parallel database instance, it requests Nova for the service to support the deployment and lifecycle management of the parallel database instance, it creates the parallel database instance with the Trove Vertica image. Please visit the following link for the details of preparing a Trove image.
+A service provider needs to prepare a Trove Vertica image with the Vertica database license for creating the parallel database instances. When Trove receives the request of creating parallel database instance, it requests Nova for the service to support the deployment and lifecycle management of the parallel database instance. Nova creates the parallel database instance with the Trove Vertica image. Please visit the following link for the details of preparing a Trove image.
 [http://docs.openstack.org/developer/trove/dev/building_guest_images.html](http://docs.openstack.org/developer/trove/dev/building_guest_images.html)
 
 In addition, the key-pair file provides secure shell(SSH) access to the parallel database instances. The service provider should create a key-pair file through Nova and inject the key-pair file into the Nova instance during creating the Nova instance. Then, the Nova instance with the injected key-pair file can be used for preparing Trove Vertica image. The service provider should reserve the key-pair file securely for use in the coming Vault installation steps (will be discussed in the section of Deployment Master configuration). Please visit the following link for the details of key-pair file injection.
@@ -36,32 +35,30 @@ Vault package can be downloaded from the following link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-After downloading the Vault package, service provider unzips the package `vault_latest.zip` and extracts the package as a file folder "vault". Vault should be installed on the controller node in the OpenStack cluster, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', thus $VAULT_HOME will become '/home/dbg/vault'.
+After downloading the Vault package, the service provider unzips the package `vault_latest.zip` and extracts the package as a file folder "vault". Vault should be installed on the controller node in the OpenStack cluster, so the service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the installation guide in the Wiki calls this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', thus $VAULT_HOME will become '/home/dbg/vault'.
 
 # 2. Vault backend database creation
 ## Database management system installation
-Vault backend database is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). Please visit the following link for the details of MySQL installation in the OpenStack cluster.
-[https://help.ubuntu.com/14.04/serverguide/mysql.html]
-(https://help.ubuntu.com/14.04/serverguide/mysql.html)
+The Vault backend database is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). 
 
 ## Load Vault database schema 
-After ensuring the database management system is ready, the Vault backend database should be prepared to support the data storage during Vault running. 
+After ensuring the database management system is ready, the Vault backend database should be prepared to support the data storage during Vault running in the OpenStack cluster. 
  1. Create Vault backend database  
 `mysql> CREATE DATABASE vault;`
  2. Create Vault user  
 `mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'VAULT_DBPASS';`  
 Replace VAULT_DBPASS with a suitable password.
- 3. Grant privileges for accessing Vault database as  
+ 3. Grant privileges for accessing the Vault backend database as  
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
  4. Flush privileges  
 `mysql> FLUSH PRIVILEGES;`
- 5. The Vault database schema is located in the Vault package for importing into the Vault backend database. The following command can directly import the Vault database schema from the Vault package into the Vault backend database:  
+ 5. The following command can directly import the Vault database schema from the Vault package into the Vault backend database:  
 ```
 $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
 ```
 
 # 3. Query Router configuration
-The Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster. A service provider needs to do the following steps to prepare the Query Router.
+A service provider needs to do the following steps to prepare the Query Router. The Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster.
 
 The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster could be modified and the configuration options started with * as listed in the following table is necessary to be modified in the configure script.
                         
@@ -82,7 +79,7 @@ Some python libraries are required for use with the Deployment Master. Run:
 ```
 
 # 5. Deployment Master configuration
-The Deployment Master allocates tenants onto the parallel database instances. A service provider needs to do the following steps to prepare the Deployment Master.
+A service provider needs to do the following steps to prepare the Deployment Master. The Deployment Master allocates tenants onto the parallel database instances.
 
 1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
@@ -108,7 +105,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file generated in the "Trove Vertica image" section
 
 # 6. Dashboard configuration
-The Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare the Vault Dashboard.
+A service provider needs to do the following steps to prepare the Vault Dashboard. The Vault Dashboard provides a web-based user interface for accessing the Vault services. 
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
