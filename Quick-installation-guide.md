@@ -39,23 +39,23 @@ Vault package can be downloaded from the following link:
 After downloading the Vault package, service provider unzips the package `vault_latest.zip` and extracts the package as a file folder "vault". Vault should be installed on the controller node in the OpenStack cluster, so service provider should put the file folder into a convenient location on the controller node in the OpenStack cluster. The rest of the instructions in the Wiki will refer to this location as **$VAULT_HOME**. For example, the vault file folder is put under the directory of '/home/dbg', thus $VAULT_HOME will become '/home/dbg/vault'.
 
 # 2. Vault backend database creation
-## Database system installation
-Vault backend database is responsible for storing the information about the tenant and cluster. The database system should have been installed when setting up the OpenStack cluster before, the service provider needs to ensure that MySQL with version >= 5.6 or MariaDB with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+## Database management system installation
+Vault backend database is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). Please visit the following for the details of MySQL installation in the OpenStack cluster.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
 ## Load Vault database schema 
-After the installation of the MySQL database system, the Vault database should be prepared to support the data storage during Vault running. 
- 1. Create the Vault database  
+After ensuring the database management system is ready, the Vault backend database should be prepared to support the data storage during Vault running. 
+ 1. Create Vault backend database  
 `mysql> CREATE DATABASE vault;`
  2. Create Vault user  
 `mysql> CREATE USER 'vault'@'%' IDENTIFIED BY 'VAULT_DBPASS';`  
 Replace VAULT_DBPASS with a suitable password.
- 3. Grant privileges for accessing the Vault database as  
+ 3. Grant privileges for accessing Vault database as  
 `mysql> GRANT ALL PRIVILEGES ON * . * TO 'vault'@'%';`
- 4. Flush privilege  
+ 4. Flush privileges  
 `mysql> FLUSH PRIVILEGES;`
- 5. The Vault database schema is already prepared in the Vault package for importing into the Vault database. To import the database schema, the following command can directly import the Vault database schema from the Vault package into the Vault database:  
+ 5. The Vault database schema is located in the Vault package for importing into the Vault backend database. The following command can directly import the Vault database schema from the Vault package into the Vault backend database:  
 ```
 $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_schema.sql
 ```
