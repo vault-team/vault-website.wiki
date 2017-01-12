@@ -32,7 +32,7 @@ In addition, the key-pair file provides secure shell(SSH) access to the parallel
 (http://docs.openstack.org/user-guide/cli-nova-configure-access-security-for-instances.html)
  
 # 1. Vault package download
-Vault package can be downloaded in the following link:
+Vault package can be downloaded from the following link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
@@ -40,7 +40,7 @@ After downloading the Vault package, service provider unzips the package `vault_
 
 # 2. Vault backend database creation
 ## Database system installation
-Vault backend database is responsible for storing the information about the tenant and cluster. The database system should have been installed when setting up the OpenStack cluster before, the service provider needs to ensure that MySQL with version >= 5.6 or MariaDb with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
+Vault backend database is responsible for storing the information about the tenant and cluster. The database system should have been installed when setting up the OpenStack cluster before, the service provider needs to ensure that MySQL with version >= 5.6 or MariaDB with version >= 5.5 in the OpenStack cluster. For the details of installation of MySQL in the OpenStack cluster for Ubuntu 14.04, you can refer to the Ubuntu official document.
 [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 (https://help.ubuntu.com/14.04/serverguide/mysql.html)
 
@@ -67,9 +67,9 @@ You need to modify the configurations in `$VAULT_HOME/query_router/conf/vault_qu
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
-LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the ip address of the host where Query Router runs on
+LISTEN_HOST = 0.0.0.0 | (StrOpt) Specifies the IP address of the host where Query Router runs on
 LISTEN_PORT = 8080 | (IntOpt) Specifies the port which Query Router listens on                         
-BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the ip address of the host which containing the backend database                  
+BACKEND_DB_HOST = 127.0.0.1| (StrOpt) Specifies the IP address of the host which containing the backend database                  
 BACKEND_DB_PORT = 3306 | (IntOpt) Specifies the port number of the host which containing the backend database
 BACKEND_DB_SCHEMA = vault | (StrOpt) Specifies the schema of the backend database
 BACKEND_DB_USERNAME = vault | (StrOpt) Specifies the user name of the backend database
@@ -84,11 +84,11 @@ Deployment Master takes the responsibility for allocating tenants onto the paral
 
 1. The key-pair file **$KEY_FILE** is generated in the previous section of "Trove Vertica image". Service provider puts the key-pair file generated in the "Trove Vertica image" section into `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
-2. The configuration of the Deployment Master must be configured before running Vault. The default settings is ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
+2. The configuration of the Deployment Master must be configured before running Vault. The default settings are ready for Deployment Master listening on the localhost in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
-BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) Specifies the ip address of the host which containing the backend database
+BACKEND_DB_HOST = 127.0.0.1 | (StrOpt) Specifies the IP address of the host which containing the backend database
 BACKEND_DB_PORT = 3306   | (IntOpt) Specifies the port number of the host which containing the backend database
 BACKEND_DB_SCHEMA = vault   | (StrOpt) Specifies the schema of the backend database
 BACKEND_DB_USERNAME = vault  | (StrOpt) Specifies the user name of the backend database
@@ -109,7 +109,7 @@ Vault Dashboard provides a web-based user interface for accessing Vault services
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
-2. Identify the directory of Openstack Horizon (**$HORIZON_HOME**) in the OpenStack cluster            
+2. Identify the directory of OpenStack Horizon (**$HORIZON_HOME**) in the OpenStack cluster            
  * For official OpenStack installation in Ubuntu, the default path of $HORIZON_HOME should be `/usr/share/openstack-dashboard`           
 3. Link the Vault Dashboard code to Horizon. Execute **ALL** commands
  ```bash
