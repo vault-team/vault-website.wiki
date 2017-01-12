@@ -101,11 +101,11 @@ OPENSTACK_PASSWORD = 'admin'  | (StrOpt) The admin password of the admin user in
 OPENSTACK_PROJECT_ID = 'admin'  | (StrOpt) The admin name of the project
 OPENSTACK_AUTH_URL = 'http://127.0.0.1:5000/v2.0'  | (StrOpt) An authentication URL for the Identity service v2.0
 OPENSTACK_CLUSTER_NAME = 'vertica-cluster'  | (StrOpt) The name of the cluster to be created
-__*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your Trove Vertica image located at
-__*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your Trove Vertica image located at
+__*OPENSTACK_CLUSTER_DATASTORE =''__   | (StrOpt) The name of the datastore your Trove Vertica image located in
+__*OPENSTACK_CLUSTER_DATASTORE_VERSION = ''__ | (StrOpt) The version of the datastore your Trove Vertica image located in
 OPENSTACK_CLUSTER_VOLUME_SIZE_GB = 1   | (IntOpt) The volume size of the cluster to be created
 OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of the cluster to be created
-__*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file used for SSH connection to the database guest machine from local
+__*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file generated in the "Trove Vertica image" section
 
 # 6. Dashboard configuration
 Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Dashboard.
