@@ -1,7 +1,7 @@
 # Log in to the Dashboard
-The OpenStack user with the admin user role could use Vault directly after the Vault installation. Therefore, the service provider do not need to register for Vault.
+The OpenStack user with the admin user role could use Vault directly after the Vault installation. Therefore, the service provider does not need to register for Vault.
 
-1. Your admin user name and password should be the credentials you given in OpenStack.
+1. Your admin user name and password should be the credentials you gave in OpenStack.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the Dashboard page.            
 `http://IP_ADDRESS/horizon`
@@ -24,7 +24,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
 
 # Viewing tenant
-A list of tenant is displayed for tenant management. 
+A list of tenants is displayed for tenant management. 
 * ID: the tenant unique id for identifying themselves.
 * Name: the tenant name.
 * Node Quantity: represents the number of nodes in parallel database instance that the tenant requested during parallel database instance creation.
@@ -42,7 +42,7 @@ The tenant activity will be displayed within a specific time period. Given that 
 A list of tenant group is displayed for tenant group management
 * Group: represents the tenant group id.
 * Node Quantity: represents the number nodes in parallel database instance within the group.
-* SLA: a tick if the service level agreement is reached. 
+* SLA (Service level agreement): a tick if the service level agreement is reached. 
 * Consolidation Effectiveness: the effectiveness of grouping after consolidation which implies how many nodes are saved after consolidation.
 * Composition: represents which tenants are involved in the group.
 
