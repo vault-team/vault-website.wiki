@@ -63,7 +63,7 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 # 3. Query Router configuration
 Query Router routes the tenants’ query to the available parallel database instance according to the tenant placement and balances the workload of the parallel database instances in the cluster. A service provider needs to do the following steps to prepare the Query Router.
 
-The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster could be modified and the configuration options started with * in the following table is necessary to be modified.
+The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in the OpenStack cluster could be modified and the configuration options started with * as listed in the following table is necessary to be modified in the configure script.
                         
 Configuration option = Default value | Description                       
 ------------ | -------------   
@@ -87,7 +87,7 @@ The Deployment Master allocates tenants onto the parallel database instances. A 
 1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` in the OpenStack cluster
 
 2. The default settings are ready for the Deployment Master running on the localhost in the OpenStack cluster. 
-The configure script `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster could be modified and the configuration options started with * in the following table are necessary to be modified.
+The configure script `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in the OpenStack cluster could be modified and the configuration options started with * as listed in the following table are necessary to be modified in the configure script.
 
 Configuration option = Default value  | Description                       
 ---------------------------   | ------------------------------   
@@ -108,13 +108,13 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file generated in the "Trove Vertica image" section
 
 # 6. Dashboard configuration
-Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Dashboard.
+Vault Dashboard provides a web-based user interface for accessing Vault services. A service provider needs to do the following steps to prepare Vault Dashboard.
 
 1. Remove the openstack-dashboard-ubuntu-theme package from the OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
 2. Identify the directory of OpenStack Horizon (**$HORIZON_HOME**) in the OpenStack cluster            
  * For official OpenStack installation in Ubuntu, the default path of $HORIZON_HOME should be `/usr/share/openstack-dashboard`           
-3. Link the Vault Dashboard code to Horizon. Execute **ALL** commands
+3. Link the Vault Dashboard code to Horizon by running **ALL** commands
  ```bash
 ln -s $VAULT_HOME/dashboard/_50_vault.py $HORIZON_HOME/openstack_dashboard/enabled/;
 ln -s $VAULT_HOME/dashboard/_55_vault_admin.py $HORIZON_HOME/openstack_dashboard/enabled/;
@@ -126,16 +126,16 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault.png $HORIZON_HOME/openstack_dashbo
 ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_dashboard/static/dashboard/img;
  ```
 
-4. The default settings is ready for Dashboard running in the OpenStack cluster. But, the configuration options started with * stated in the following table is necessary to be modified within `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster.
+4. The default settings are ready for the Vault Dashboard running in the OpenStack cluster. The configure script `$VAULT_HOME/dashboard/openstack_dashboard/dashboards/vault/conf.py` in the OpenStack cluster could be modified and the configuration options started with * as listed in the following table are necessary to be modified in the configure script. 
 
  Configuration option = Default value | Description                       
   ------------ | ------------- 
-  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) Specifies the Vault REST API url
-  OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in OpenStack
-  OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the user in OpenStack
-  PROJECT_ID = 'admin' | (StrOpt) The admin name of the project you choose
-  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) The authentication URL of identity v2 API
-  __*VAULT_PROJECT_ID = ''__  | (StrOpt) The id of the Vault project
+  VAULT_DM_REST_URL = 'http://0.0.0.0:8788' | (StrOpt) The url of the Vault REST API
+  OPENSTACK_USERNAME = 'admin' | (StrOpt) The admin user name in the OpenStack cluster
+  OPENSTACK_PASSWORD = 'admin' | (StrOpt) The admin password of the admin user in the OpenStack cluster
+  PROJECT_ID = 'admin' | (StrOpt) The admin name of the project
+  AUTH_URL = 'http://0.0.0.0:5000/v2.0' | (StrOpt) An authentication URL for the Identity service v2.0
+  __*VAULT_PROJECT_ID = ''__  | (StrOpt) The project id of the Vault project
   __*VAULT_ROLE_ID__ = ''  | (StrOpt) The role id of the Vault role
 
 5. Open the HTML template `/usr/share/openstack-dashboard/openstack_dashboard/templates/_stylesheets.html` in the OpenStack cluster and add the following line into the template:       
@@ -147,6 +147,6 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 `# $VAULT_HOME/deployment_master/bin/daemon.sh start`
  2. The Query Router is started by the command:  
 `# $VAULT_HOME/query_router/bin/daemon.sh start`  
-(Optional) To ensure the Query Router run normally,  check log file in `log/qr.log`  
- 3. The Dashboard is started by restarting the web server using the following command in the OpenStack cluster   
+(Optional) Please check log file in `log/qr.log` to ensure that the Query Router runs normally  
+ 3. The Vault Dashboard is started by restarting the web server   
 `# service apache2 restart`   
