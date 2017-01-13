@@ -1,24 +1,24 @@
 # Log in to the Dashboard
-The OpenStack user with the admin user role could use Vault directly after the Vault installation. Therefore, the service provider does not need to register for Vault.
+The OpenStack user with the admin role could use Vault directly after going through the installation steps of Vault, so the service provider does not need to register for Vault.
 
-1. Your admin user name and password should be the credentials you gave in OpenStack.
+1. Your admin name and password should be the credentials you gave during setting up the OpenStack cluster.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the Dashboard page.            
 `http://IP_ADDRESS/horizon`
-4. Put your admin user name and password on the login page and click Sign In
- * The visible tabs and functions in the Dashboard depend on the access permission of the user you logged in.
+4. Put the name and password of the admin on the login page and click "Sign In"
+ * The visible tabs and functions in the Dashboard depend on the access permission of the OpenStack user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
 # Vault dashboard - Vault Admin tab
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="580" height="300">
 
-From the Vault Admin tab, you can view the information related to tenant consolidation. From the Vault Admin tab, you can access the following categories:
+From the Vault Admin tab, you can view the details related to tenant consolidation in which you can access the following categories:
 
-1. Tenants: View the list of all tenant details.
+1. Tenants: View a list of all tenants details.
 2. Tenant Status:
- * Tenant Activity: View the area charts which displays the tenant activity in a specific period.
-3. Tenant Groups: View the list of all tenant groups details.
+ * Tenant Activity: View the area charts which displays the tenant activities in a specific period.
+3. Tenant Groups: View a list of all tenant groups details.
 4. Tenant Group Status: 
  * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
  * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
@@ -27,7 +27,7 @@ From the Vault Admin tab, you can view the information related to tenant consoli
 A list of tenants is displayed for tenant management. 
 * ID: the tenant unique id for identifying themselves.
 * Name: the tenant name.
-* Node Quantity: represents the number of nodes in parallel database instance that the tenant requested during parallel database instance creation.
+* Node Quantity: represents the number of nodes in parallel database instance that the tenant requests during parallel database instance creation.
 * Tenant Group ID: the id represents which group the tenant is allocated to. 
 
 # Viewing tenant activity
