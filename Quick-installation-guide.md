@@ -39,8 +39,9 @@ After downloading Vault package, the service provider unzips the package `vault_
 
 # 2. Vault backend database creation
 ## Database management system installation
-The backend database of Vault is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined (MySQL with version >= 5.6 or MariaDB with version >= 5.5). 
-
+The backend database of Vault is responsible for storing the information about the tenant and cluster. The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined.   
+The version of the database management system should be:   
+`MySQL with version >= 5.6` or `MariaDB with version >= 5.5`
 ## Load Vault database schema 
 After ensuring the database management system is ready, the backend database of Vault should be prepared to support the data storage during Vault running in the OpenStack cluster. 
  1. Create Vault backend database  
