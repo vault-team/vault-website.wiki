@@ -1,66 +1,102 @@
 # Tenant registration and login
-Tenant is necessary to register before using Vault services. With the host name or public ip address obtained from service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenant access the registration page.
+A tenant is necessary to register a new account of Vault before using Vault services. With the host name or public IP address obtained from the service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenants access the registration page to register a new account of Vault.
 
-Using the credentials given in registration page, the url `http://IP_ADDRESS/horizon` allows tenant access the Dashboard.
+The url `http://IP_ADDRESS/horizon` allows tenants access the Dashboard by using the credentials given in the registration page.
 
 # Vault Dashboard - Vault tab
 
-From the Vault tab, tenant can view and manage the parallel database instances. Tenant can access the following categories:
- * Parallel Database Application: View, create and delete parallel database instances
- * Users: View, create and delete users in parallel database 
+From the Vault tab, tenants can view and manage the parallel database instances. Tenants can access the following categories:
+ * Parallel Database Application: View, create and delete the parallel database instances
+ * Users: View, create and delete the database users in the parallel database 
 
 # Launch parallel database instances
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="366">
 
-Tenant can create parallel database instance by providing tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in the cloud and the connection information will be returned.
+Tenants create parallel database instance by providing their tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in the OpenStack cloud and the connection information will be returned.
 
 # Manage parallel database instances
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="605" height="316">
 
-The basic attributes of the parallel database instances are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to remove a specific parallel database instance from the cloud.
+The basic attributes of the parallel database instance are shown in the table for tenants to manage them. With the information provided in the table, tenants are able to remove a specific parallel database instance from the OpenStack cloud.
 
 # Create database user
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_users.png" width="626" height="382">
 
-Tenant can create and assign user to their parallel databases.
+Tenants can create and assign database user to their parallel databases.
 
 # Manage database users
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/user_list.png" width="656" height="342">
 
-The basic attributes of the database users are shown in the table for tenant to manage them. With the information provided in the table, tenant is able to remove users from the parallel database.
+The basic attributes of the database users are shown in the table for tenants to manage them. With the information provided in the table, tenants are able to remove users from the parallel database.
 
 # Query execution
 ## Schema usage
-Database users have the option to define the schema by setting search path to decide which schema the query should be executed in.
+Database users can define a specific schema by setting search path to decide which schema the query should be executed in.
 
 * Default schema:
 If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created automatically accompanying by the parallel database instance creation.
 
 * User-defined schema:
-Database user can create and set their own schema on search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
+A database user can create and set their own schema on the search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
 
 ## JDBC application
 
-Vault provides JDBC driver for database users to open a database connection, execute SQL query and return the results from the JDBC application.
+Vault provides a JDBC driver for database users to open a database connection, execute SQL query and return the results from the parallel database.
 
- 1. Registering JDBC driver  
-The installed driver must be registered with the program. One of the most commone method for registering driver is using forName() method. In our example, Class.forName() is used to register the Vault driver.
-
- 2. Creating connection  
-
- <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/connection_string.png" width="650" height="396">
-
- DriverManager.getConnection() method is used to create Connection object, the JDBC connection string can be found in Dashboard as above.
-
- 3. Creating statements                  
-The Statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
-
- 4. Executing queries                 
-Several query execution method could be used from Statement object:
-  * execute: returns true if the query return a ResultSet object. Statement.getResultSet is used to get the ResultSet objects returned from the query.
-  * executeQuery: returns ResultSet object returned from the query.
-  * executeUpdate: returns an integer which is the records quantity affected by the query.
+ ```
+import java.sql.*;
+            
+public class Example() {
+  //JDBC driver name and database URL
+  static final String JDBC_DRIVER = "vault.jdbc.driver.VaultDriver";
+  static final String connectionString = "jdbc:vault://localhost:8080/db_srvr/1";
+  				
+  //Database credentials
+  static final String USER = "username";
+  static final String PASSWORD = "password";
+			
+  public static void main(String[] args){
+  Connection conn = null;
+  Statement stmt = null;
+  try{
+    //Register JDBC driver.
+   	Class.forName(JDBC_DRIVER);
+   	 					
+   	//Open a connection
+    System.out.println("Connecting to database...");
+    conn = DriverManager.getConnection(connectionString, USER, PASSWORD);
+      					
+    //Execute a query
+    System.out.println("Creating statement...");
+    stmt = conn.createStatement();
+    stmt.executeUpdate("CREATE TABLE Market(Date Date, Name varchar(64), PTID integer)");
+    stmt.execute("COPY Market From LOCAL '/Users/Vault/sample.txt' DELIMITER '\t'");
+    ResultSet rs = stmt.executeQuery("Select * FROM Market");
+    stmt.executeUpdate("DROP TABLE Market");					
+    } catch(SQLException se){
+      //Handle errors for JDBC
+      se.printStackTrace();
+   	}catch(Exception e){
+      //Handle errors for Class.forName
+      e.printStackTrace();
+   	}finally{
+      //finally block used to close resources
+      try{
+        if(stmt!=null)
+          stmt.close();
+      	}catch(SQLException se2){
+      	}// nothing we can do
+      	try{
+         if(conn!=null)
+           conn.close();
+      	}catch(SQLException se){
+           se.printStackTrace();
+      }//end finally try
+    }//end try
+  }//end main
+}//end Example
+ ```
