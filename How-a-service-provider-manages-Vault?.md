@@ -54,7 +54,7 @@ All tenant group activities are displayed as area charts. Each tenant group will
 
 * Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. The performance will be calculated regularly within a specific time period which is called performance computation period. Looking into the example of the performance computation period between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35 which means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
-* SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the tenant group so the SLA guarantee could be reached all the time.
+* SLA Guarantee area chart: reflects the percentage of time that the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the cluster so the SLA guarantee could be reached all the time.
 
 * Tenants deployed: displays the list of tenants which belong to the same group.
 
