@@ -13,22 +13,22 @@ The OpenStack user with the admin role could use Vault directly after going thro
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="580" height="300">
 
-From the Vault Admin tab, you can view the details related to tenant consolidation in which you can access the following categories:
+By clicking on Vault Admin tab, you can view the details related to tenant consolidation and you can access the following categories:
 
-1. Tenants: View a list of all tenants details.
+1. Tenants: view a list of all tenants details.
 2. Tenant Status:
- * Tenant Activity: View the area charts which displays the tenant activities in a specific period.
-3. Tenant Groups: View a list of all tenant groups details.
+ * Tenant Activity: view the area charts which displays the tenant activities in a specific period.
+3. Tenant Groups: view a list of all tenant groups details.
 4. Tenant Group Status: 
- * Performance: View the performance of queries in Vault which reflects the finished execution times it should be when measured in an isolated environment.
- * SLA Guarantee: View the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
+ * Performance: view the performance of query in Vault which reflects the finished execution times it should be when measured in an isolated environment.
+ * SLA (Service level agreement) Guarantee: view the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
 
 # Viewing tenant
 A list of tenants is displayed for tenant management. 
-* ID: the tenant unique id for identifying themselves.
-* Name: the tenant name.
-* Node Quantity: represents the number of nodes in parallel database instance that the tenant requests during parallel database instance creation.
-* Tenant Group ID: the id represents which group the tenant is allocated to. 
+* ID: represents the tenant unique id for identifying themselves.
+* Name: represents the tenant name.
+* Node Quantity: represents the number of nodes in the parallel database instance during creating parallel database instance.
+* Tenant Group ID: represents which group the tenant is allocated to. 
 
 # Viewing tenant activity
 
@@ -36,15 +36,15 @@ A list of tenants is displayed for tenant management.
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
-The tenant activity will be displayed within a specific time period. Given that one of the tenant activity checking period is between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
+The tenant activity will be calculated regularly within a specific time period which is called tenant activity computation period. Looking into the example of the tenant activity computation period between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
 # Viewing tenant group
 A list of tenant group is displayed for tenant group management
 * Group: represents the tenant group id.
-* Node Quantity: represents the number nodes in parallel database instance within the group.
-* SLA (Service level agreement): a tick if the service level agreement is reached. 
+* Node Quantity: represents the number nodes in parallel database instance within the tenant group.
+* SLA: a tick if the service level agreement is reached. 
 * Consolidation Effectiveness: the effectiveness of grouping after consolidation which implies how many nodes are saved after consolidation.
-* Composition: represents which tenants are involved in the group.
+* Composition: represents which tenants are involved in the tenant group.
 
 # Viewing tenant group activity
 
@@ -52,7 +52,7 @@ A list of tenant group is displayed for tenant group management
 
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
-* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. Given that one of the performance checking period is between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35, it means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
+* Performance area chart: reflects the finished execution times it should be when measured in an isolated environment. The performance will be calculated regularly within a specific time period which is called performance computation period. Looking into the example of the performance computation period between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35 which means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
 
 * SLA Guarantee area chart: reflects the percentage of time the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the tenant group so the SLA guarantee could be reached all the time.
 
