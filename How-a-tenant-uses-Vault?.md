@@ -34,11 +34,11 @@ Tenants can create and assign database user to their parallel databases.
 The basic attributes of the database users are shown in the table for tenants to manage them. With the information provided in the table, tenants are able to remove users from the parallel database.
 
 # Query execution
-## Schema usage
-Database users can define a specific schema by setting search path to decide which schema the query should be executed in.
+## Setting search paths for parallel database
+The search path is a list of schemas where Vertica looks for tables in schemas to which the database user has access privileges. For example, the search path is Schema1 and Schema2, Vertica first searches the Schema1 for the table. If it does not find the table in Schema1, then it searches Schema2. Database users can set search path to decide which schemas should be searched for the table for executing the query.
 
 * Default schema:
-If the database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created automatically accompanying by the parallel database instance creation.
+If a database user has no definition on setting search path, their query will be executed in the default schema by default. The default schema is created automatically accompanying by the parallel database instance creation.
 
 * User-defined schema:
 A database user can create and set their own schema on the search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
@@ -53,11 +53,11 @@ import java.sql.*;
 public class Example() {
   //JDBC driver name and database URL
   static final String JDBC_DRIVER = "vault.jdbc.driver.VaultDriver";
-  static final String connectionString = "jdbc:vault://localhost:8080/db_srvr/1";
+  static final String connectionString = "jdbc:vault://127.0.0.1:8080/db_srvr/1";
   				
   //Database credentials
-  static final String USER = "username";
-  static final String PASSWORD = "password";
+  static final String USER = "john";
+  static final String PASSWORD = "john123";
 			
   public static void main(String[] args){
   Connection conn = null;
