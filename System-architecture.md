@@ -15,10 +15,12 @@ The OpenStack services interact with Vault are:
 Vault project consists of three main components:
  1. Query Router: routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
   * routes the query to the parallel database instance through the JDBC API
- 2. Deployment Master: takes the responsibility for allocating the tenants to the parallel database instances. Consolidation will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
+ 2. Tenant Activity Monitor: collects the query logs of the parallel database from the Vault backend database to derive the Tenant MPPDB activities.
+ 3. Deployment Advisor: takes the Tenant MPPDB activities, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
+ 4. Deployment Master: takes the responsibility for allocating the tenants to the parallel database instances. Consolidation will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
   * follows deployment plan to deploy the tenants onto the existing or newly created parallel database instances
   * sends parallel database instance creation or database user creation requests to Trove through trove-api
- 3. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
+ 5. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
   * The Vault Dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of the Dashboard.
 
 # Vault component-based architecture
