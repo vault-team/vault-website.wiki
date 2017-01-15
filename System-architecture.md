@@ -10,9 +10,9 @@ The OpenStack services interact with Vault are:
   * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
   * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instances
   * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
-  * Trove: allows the OpenStack user provisioning and managing multiple database instances as needed. The database instance is a virtual machine containing a database. A OpenStack user creates the database instance through Trove by specifying some basic attributes like database type, database version and so on. Besides, Trove can manage and perform the operations on the database in the database instance
+  * Trove: allows OpenStack users provisioning and managing multiple database instances as needed. The database instance is a virtual machine running a database. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
 
-Vault project consists of three main components:
+Vault consists of five main components:
  1. Query Router: routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
   * routes the query to the parallel database instance through the JDBC API
  2. Tenant Activity Monitor: collects the query logs of the parallel database from the Vault backend database to derive the Tenant MPPDB activities.
@@ -38,7 +38,7 @@ The vault-api service provides a RESTful API that supports JSON to provision and
 
 ## Vault-analyser
 The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
- * Located in Deployment Master
+ * Located in Deployment Advisor
  * A service that collects query records from the Vault backend database and derive the query status of each tenant at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is inactive on this epoch. The query status is defined as 1 when the tenant_mppdb is active on this epoch.
@@ -46,7 +46,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group need to be consolidated
 
 ## Vault-advisor
- * Located in Deployment Master
+ * Located in Deployment Advisor
  * A service that generate deployment plan based on the statistics provided by vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
  * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
@@ -62,7 +62,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ## Vault-monitor
- * Located in Deployment Master
+ * Located in Tenant Activity Monitor
  * The vault-monitor monitors the violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, vault-monitor performs re-consolidation on that group before the next consolidation period
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
  * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated Tenant MPPDB groups that the Tenant MPPDBs in that group violate the SLA guarantee
