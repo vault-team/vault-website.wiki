@@ -48,7 +48,7 @@ The vault-monitor monitors the SLA guarantee violation of the consolidated Tenan
 ## Deployment Advisor
 ### vault-analyser
 The vault-analyser provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
- * A service that collects query records from the backend database of Vault and derive the query status of each tenant at each epoch
+ * The analyser collects query records from the backend database of Vault and derive the query status of each tenant at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is inactive on this epoch. The query status is defined as 1 when the tenant_mppdb is active on this epoch.
  * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of tenant_mppdb_list
