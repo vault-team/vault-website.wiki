@@ -40,7 +40,7 @@ The vault-api provides a RESTful API that supports JSON to provision and manage 
 
 ## Tenant Activity Monitor
 ### vault-monitor
- * The vault-monitor monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, the vault-monitor executes re-consolidation on that group before the next consolidation period
+The vault-monitor monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, the vault-monitor executes re-consolidation on that group before the next consolidation period
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
  * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated Tenant MPPDB groups that the Tenant MPPDBs in that group violate the SLA guarantee
  * After obtaining the SLA guarantee violated Tenant MPPDB group list, the fix_unsatisfied_tenant_mppdb_group() method removes Tenant MPPDBs from the group until the SLA guarantee of all Tenant MPPDBs in the group is recovered.
