@@ -1,5 +1,5 @@
 # High level architecture
-Vault is designed to provide a multi-tenant database within a Nova instance. Vault interacts with other OpenStack services though their REST API to avoid the reimplementation of the existing functionality.
+Vault is designed to provide tenants with the multi-tenant parallel database within a Nova instance. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
@@ -10,27 +10,26 @@ The OpenStack services interact with Vault are:
   * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
   * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instances
   * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
-  * Trove: allows OpenStack users provisioning and managing multiple database instances as needed. The database instance is a virtual machine running a database. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
+  * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a virtual machine running a database. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
 
 # Vault component-based architecture
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="700" height="515">   
 
 Vault consists of six main components:
- 1. Query Router: routes the tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
-  * routes the query to the parallel database instance through the JDBC API
- 2. API Sever:
- 3. Tenant Activity Monitor: collects the query logs of the parallel database from the Vault backend database to derive the Tenant MPPDB activities.
+ 1. Query Router: routes tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
+ 2. API server: provides a REST API that supports JSON to provision and manage parallel database instances.
+ 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database to derive the Tenant MPPDB activities.
  4. Deployment Advisor: takes the Tenant MPPDB activities, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
- 5. Deployment Master: takes the responsibility for allocating the tenants to the parallel database instances. Consolidation will be executed periodically since some new tenants or some existing tenants who lead to SLA guarantee violation are also necessary to consolidate.
-  * follows deployment plan to deploy the tenants onto the existing or newly created parallel database instances
-  * sends parallel database instance creation or database user creation requests to Trove through trove-api
- 6. Dashboard: Implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * The Vault Dashboard is compatible with the components in Horizon, so the 'Vault' or 'Vault Admin' tab would be shown up on the left panel of the Dashboard.
+ 5. Deployment Master: takes the responsibility for allocating tenants to the parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
+  * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
+  * sends requests of creating parallel database instance or creating database user to Trove through trove-api
+ 6. Dashboard: is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
+  * The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of the Dashboard.
 
 ## API Server
 ### Vault-api
-The vault-api service provides a RESTful API that supports JSON to provision and manage the parallel database instance.
+Vault API provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * A RESTful component
  * Entry point - deployment-master/service_management_api
  * Uses Flask-RESTful for quickly building REST APIs
