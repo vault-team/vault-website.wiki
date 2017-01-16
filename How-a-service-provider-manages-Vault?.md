@@ -19,9 +19,9 @@ By clicking on Vault Admin tab, you can view the details related to tenant conso
 2. Tenant Status:
  * Tenant Activity: view the area charts which displays the tenant activities in a specific period.
 3. Tenant Groups: view a list of all tenant groups details.
-4. Tenant Group Status: 
- * Performance: view the performance of query in Vault which reflects the finished execution times it should be when measured in an isolated environment.
- * SLA (Service level agreement) Guarantee: view the performance SLA guarantee which reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
+4. Tenant Group Status: view the area charts which displays the performance or SLA (service level agreement) guarantee of the tenant group in a specific period.
+ * Performance: reflects the finished execution times it should be when measured in an isolated environment.
+ * SLA Guarantee: reflects the percentage of time the maximum number of active tenant of that tenant group smaller or equal to the number of parallel database instances in the cluster.
 
 # Viewing tenant
 A list of tenants is displayed for tenant management. 
