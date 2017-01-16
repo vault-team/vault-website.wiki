@@ -36,7 +36,7 @@ The vault-api provides a RESTful API that supports JSON to provision and manage 
  * The API class wires the REST paths to the appropriate function
  * The URL is passed to the add_resource() method on the flask_restful.Api object
  * Flask-RESTful provides a Resource base class to define the routing for HTTP methods (User resource with get, post, delete methods)
- * Through vault-api, it sends requests to get information from the backend database of Vault or interact with Trove
+ * Through vault-api, tenants send requests to get information from the backend database of Vault or interact with Trove
 
 ## Tenant Activity Monitor
 ### vault-monitor
