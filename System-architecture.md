@@ -1,5 +1,5 @@
 # High level architecture
-Vault is designed to provide tenants with the multi-tenant parallel database within a Nova instance. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
+Vault is designed to provide tenants with the multi-tenant parallel database instances. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_architecture.png" width="436" height="415">
 
@@ -17,9 +17,9 @@ The OpenStack services interact with Vault are:
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="700" height="515">   
 
 Vault consists of six main components:
- 1. Query Router: routes tenants’ query to the available parallel database instance in order to balance the workload of the parallel database instances.
+ 1. Query Router: routes tenants’ query to the available parallel database instance and balance the workload of the parallel database instances in the cluster.
  2. API server: provides a REST API that supports JSON to provision and manage parallel database instances.
- 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database to derive the Tenant MPPDB activities.
+ 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database of Vault to derive the Tenant MPPDB activities.
  4. Deployment Advisor: takes the Tenant MPPDB activities, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
  5. Deployment Master: takes the responsibility for allocating tenants to the parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
   * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
@@ -40,14 +40,14 @@ The vault-api provides a RESTful API that supports JSON to provision and manage 
 
 ## Tenant Activity Monitor
 ### vault-monitor
- * The vault-monitor monitors the violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, the vault-monitor performs re-consolidation on that group before the next consolidation period
+ * The vault-monitor monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, the vault-monitor executes re-consolidation on that group before the next consolidation period
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
  * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated Tenant MPPDB groups that the Tenant MPPDBs in that group violate the SLA guarantee
- * After obtaining the SLA guarantee-violated Tenant MPPDB group list, the fix_unsatisfied_tenant_mppdb_group() method removes Tenant MPPDBs from the group until the SLA guarantee of all Tenant MPPDBs in the group is recovered.
+ * After obtaining the SLA guarantee violated Tenant MPPDB group list, the fix_unsatisfied_tenant_mppdb_group() method removes Tenant MPPDBs from the group until the SLA guarantee of all Tenant MPPDBs in the group is recovered.
 
 ## Deployment Advisor
 ### vault-analyser
-The vault-analyser service provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
+The vault-analyser provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
  * A service that collects query records from the backend database of Vault and derive the query status of each tenant at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is inactive on this epoch. The query status is defined as 1 when the tenant_mppdb is active on this epoch.
@@ -55,7 +55,7 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group need to be consolidated
 
 ## vault-advisor
- * A service that generate deployment plan based on the statistics provided by vault-analyser
+The vault-advisor generates deployment plan based on the statistics provided by vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
  * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
  * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so each group of tenant_mppdb could be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
@@ -63,20 +63,20 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
 
 ## Deployment Master
 ### vault-master
- * The master follows the deployment plan obtained from vault-advisor to start the parallel database instance and deploy the tenants onto them
+The vault-master follows the deployment plan obtained from vault-advisor to start the parallel database instance and deploy the tenants onto them
  * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
  * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the parallel database instance following the deployment plan
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
  * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
 
 ### dm-jobqmanager
- * The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
+The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the dm-jobmanager
  * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Query Router
 ### vault-driver
- * The vault-driver enables a Java application to interact with a database.
+The vault-driver enables a Java application to interact with the parallel database.
  * Entry point - query-router/jdbc-driver
  * Vault Driver enables database user to open database connection and interact with it by sending SQL statement
  * With Vault Driver in src/main/java/vault/jdbc/driver/VaultDriver.java, the connect() method allows establishing the JDBC connection as VaultConnection
@@ -84,13 +84,13 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The SQL statement that read data from database return the result set of the query as the representation of VaultResultSet
 
 ### vault-connmanager
- * The mission of vault-connmanager is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
+The mission of vault-connmanager is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
  * Store and manage the connectionId of the connection created by different database users, therefore users do not need to create the connection for each of their SQL statement query
  * To decide which parallel database instance should be connected, the number of query executing on the parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
 ### vault-querymanager
- * The vault-querymanager is responsible for receiving and managing the different types of SQL statement sent from the database user
+The vault-querymanager is responsible for receiving and managing the different types of SQL statements sent from the database user
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
  * After the connection is built up by the vault-connmanager, the vault-querymanager is able to redirect the query to the available parallel database instance
  * The SQL Select statement will be executed and recorded into the backend database of Vault
@@ -98,13 +98,13 @@ The vault-analyser service provides tenants' query status statistics to Vault-ad
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query
 
 ### qr-jobqmanager
- * The qr-jobqmanager is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
+The qr-jobqmanager is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() methods update the status of the database action of SQL non-Select statement to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
 
 ## Dashboard
 ### vault-dashboard
- * The vault-dashboard provides a web-based user interface to Vault services
+The vault-dashboard provides a web-based user interface to Vault services
  * Entry point - dashboard/openstack_dashboard/dashboards
  * The resources support the services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so the OpenStack user with 'vault' role is able to access Vault tab services
  * The resources support the services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so the OpenStack user with 'admin' role is able to access Vault Admin tab services
