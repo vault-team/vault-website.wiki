@@ -39,7 +39,7 @@ After downloading Vault package, the service provider unzips the package `vault_
 
 # 2. Vault backend database creation
 ## Database management system installation
-The cluster  belongs to a tenant group which is composed of the parallel database instances. Tenant group is composed of tenants who belong to the same group to share the parallel database instances in the cluster. The backend database of Vault is responsible for storing the information about the tenant and cluster. 
+A cluster belongs to a tenant group which is composed of the parallel database instances and a tenant group is composed of tenants who belong to the same group to share the parallel database instances in the cluster. The backend database of Vault is responsible for storing the information about the tenant and cluster. 
 The database management system should have been installed when setting up the OpenStack cluster, but the version of the database management system in the OpenStack cluster should be examined.   
 The version of the database management system should be:   
 `MySQL with version >= 5.6` or `MariaDB with version >= 5.5`
