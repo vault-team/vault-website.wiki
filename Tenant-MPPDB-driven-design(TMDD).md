@@ -2,9 +2,12 @@
 Tenant MPPDB driven design is adopted in Vault. Tenant MPPDB is a layer located between the tenant layer and parallel database instance layer. It allows each tenant to create multiple parallel database instances in response to the request of creating parallel database instances with different node quantity and flavor. Tenant MPPDB driven design ensures that Tenant MPPDB will be consolidated with a low active Tenant MPPDB ratio.
 
 ## Design overview
- * Tenant MPPDBs on the Tenant MPPDB layer will be consolidated into different Tenant MPPDB groups according to their requested node quantity, flavor and Tenant MPPDB activity log. Each Tenant MPPDB group will be assigned to a cluster where cluster is a group of parallel database instances.
+ * Tenant MPPDBs on Tenant MPPDB layer will be consolidated into different Tenant MPPDB groups according to their requested node quantity, flavor and Tenant MPPDB activity log. Each Tenant MPPDB group will be assigned to a cluster and a cluster is a group of parallel database instances.
 
- * OpenStack user is exposed to the tenant layer and parallel database instance layer but Tenant MPPDB layer is invisible to the OpenStack user. OpenStack user creates tenant and parallel database instance as if executing on the tenant layer and parallel database instance layer. From the developer's point of view, OpenStack user creates tenant and parallel database instance on the tenant layer and Tenant MPPDB layer respectively. Tenant creates parallel database instance with a new Tenant MPPDB where Tenant MPPDB manages the newly created parallel database instance, multiple parallel database instance can be created by this reason. Vault will carry out the periodic Tenant MPPDB consolidation on Tenant MPPDB layer without the OpenStack user's knowledge about Tenant MPPDB layer.
+ * From OpenStack user's point of view, OpenStack user is exposed to the tenant layer and parallel database instance layer but Tenant MPPDB layer is invisible to OpenStack user
+  * OpenStack user creates tenant and parallel database instance as if executing on the tenant layer and parallel database instance layer
+ * From OpenStack developer's point of view, OpenStack user creates tenant and parallel database instance on the tenant layer and Tenant MPPDB layer respectively
+  * Tenants create a parallel database instance with a new Tenant MPPDB. Tenant MPPDB manages the newly created parallel database instance, so multiple parallel database instances can be created by each tenant. Vault carries out the periodic Tenant MPPDB consolidation on Tenant MPPDB layer without the OpenStack user's knowledge about Tenant MPPDB layer.
 
  * The replication factor defined by the service provider which determines the total number of parallel database instances in the cluster. The replication of the parallel database instance ensures high availability and load balancing
 
