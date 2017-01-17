@@ -47,12 +47,12 @@ The vault-monitor monitors the SLA guarantee violation of the consolidated Tenan
 
 ## Deployment Advisor
 ### vault-analyser
-The vault-analyser provides tenants' query status statistics to Vault-advisor for generating deployment plan. 
- * The analyser collects query records from the backend database of Vault and derive the query status of each tenant at each epoch
+The vault-analyser provides tenants' query status statistics to the vault-advisor for generating deployment plan. 
+ * The analyser collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
- * The tenant_mppdb is analysed individually to produce tenant_mppdb_list which reflects the query status on each epoch. The query status can be defined as 0 to represents that the tenant_mppdb is inactive on this epoch. The query status is defined as 1 when the tenant_mppdb is active on this epoch.
- * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of tenant_mppdb_list
- * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that tenant_mppdb_group, so vault-advisor can decide which tenant_mppdb_group need to be consolidated
+ * The Tenant MPPDB (tenant_mppdb) is analysed individually to produce the Tenant MPPDB list (tenant_mppdb_list) which reflects the query status of the Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that the Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when the Tenant MPPDB is active on this epoch.
+ * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of the Tenant MPPDB list
+ * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that Tenant MPPDB group (tenant_mppdb_group), so the vault-advisor can decide which tenant_mppdb_group need to be consolidated
 
 ## vault-advisor
 The vault-advisor generates deployment plan based on the statistics provided by vault-analyser
