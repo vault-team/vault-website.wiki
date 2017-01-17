@@ -52,27 +52,27 @@ The vault-analyser provides tenants' query status statistics to the vault-adviso
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
  * The Tenant MPPDB (tenant_mppdb) is analysed individually to produce the Tenant MPPDB list (tenant_mppdb_list) which reflects the query status of the Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that the Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when the Tenant MPPDB is active on this epoch.
  * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of the Tenant MPPDB list
- * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that Tenant MPPDB group (tenant_mppdb_group), so the vault-advisor can decide which tenant_mppdb_group need to be consolidated
+ * The analyser uses the method check_service_level() to find the time percentage of the maximum number of active [Tenant MPPDB](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) of that Tenant MPPDB group (tenant_mppdb_group), so the vault-advisor can decide which Tenant MPPDB group need to be consolidated
 
 ## vault-advisor
-The vault-advisor generates deployment plan based on the statistics provided by vault-analyser
+The vault-advisor generates deployment plan based on the statistics provided by the vault-analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
- * The consolidate() method would consolidate the tenant_mppdb into groups based on the statistics obtained from vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
- * The generate_deployment_plan() method identify the groups of tenant_mppdb in the new_group_list, so each group of tenant_mppdb could be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
- * The deployment plan is transferred to vault-master for the plan execution
+ * The consolidate() method consolidates Tenant MPPDBs into groups based on the statistics obtained from the vault-analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
+ * The generate_deployment_plan() method identifies the Tenant MPPDB groups in the new_group_list, so each Tenant MPPDB group could be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
+ * The deployment plan is transferred to the vault-master for the plan execution
 
 ## Deployment Master
 ### vault-master
-The vault-master follows the deployment plan obtained from vault-advisor to start the parallel database instance and deploy the tenants onto them
- * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as vault-master to execute the deployment plan
- * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generate a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy the tenants onto the parallel database instance following the deployment plan
+The vault-master follows the deployment plan obtained from the vault-advisor to start the parallel database instance and deploy tenants onto them
+ * Entry point - deployment-master.deployment_master.logic.DeploymentMaster as the vault-master to execute the deployment plan
+ * Comparing the current tenant_mppdb_group_list and tenant_mppdb_group_list devised from the deployment plan, the generate_migration_plan() method generates a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
- * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for dm-jobqmanager to manage and execute
+ * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the dm-jobqmanager to manage and execute
 
 ### dm-jobqmanager
 The dm-jobqmanager is used to manage the migration jobs in the job queue. The manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the dm-jobmanager
- * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
+ * The get_migration_lock() method updates the status of the migration job to be 'Processing' at the head of the job queue. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Query Router
 ### vault-driver
@@ -84,7 +84,7 @@ The vault-driver enables a Java application to interact with the parallel databa
  * The SQL statement that read data from database return the result set of the query as the representation of VaultResultSet
 
 ### vault-connmanager
-The mission of vault-connmanager is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, vault-connmanager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
+The mission of the vault-connmanager is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, the vault-connmanager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
  * Store and manage the connectionId of the connection created by different database users, therefore users do not need to create the connection for each of their SQL statement query
  * To decide which parallel database instance should be connected, the number of query executing on the parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
@@ -106,5 +106,5 @@ The qr-jobqmanager is used to manage the database action of the SQL non-Select s
 ### vault-dashboard
 The vault-dashboard provides a web-based user interface to Vault services
  * Entry point - dashboard/openstack_dashboard/dashboards
- * The resources support the services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so the OpenStack user with 'vault' role is able to access Vault tab services
- * The resources support the services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so the OpenStack user with 'admin' role is able to access Vault Admin tab services
+ * The resources support the services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so the OpenStack user with the 'vault' role is able to access Vault tab services
+ * The resources support the services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so the OpenStack user with the 'admin' role is able to access Vault Admin tab services
