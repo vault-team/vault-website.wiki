@@ -8,20 +8,20 @@ The OpenStack services interact with Vault are:
   * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. Nova instance is a virtual machine that runs inside the OpenStack cloud
   * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
   * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
-  * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instances
+  * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instance
   * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
-  * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a virtual machine running a database. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
+  * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a Nova instance running a database inside. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
 
 # Vault component-based architecture
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="700" height="515">   
 
 Vault consists of six main components:
- 1. Query Router: routes tenants’ query to the available parallel database instance and balance the workload of the parallel database instances in the cluster.
+ 1. Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
  2. API server: provides a REST API that supports JSON to provision and manage parallel database instances.
  3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database of Vault to derive the Tenant MPPDB activities.
  4. Deployment Advisor: takes the Tenant MPPDB activities, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
- 5. Deployment Master: takes the responsibility for allocating tenants to the parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
+ 5. Deployment Master: takes the responsibility for allocating tenants to parallel database instances according to the deployment plan. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
   * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
   * sends requests of creating parallel database instance or creating database user to Trove through trove-api
  6. Dashboard: is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
@@ -36,11 +36,11 @@ The vault-api provides a RESTful API that supports JSON to provision and manage 
  * The API class wires the REST paths to the appropriate function
  * The URL is passed to the add_resource() method on the flask_restful.Api object
  * Flask-RESTful provides a Resource base class to define the routing for HTTP methods (User resource with get, post, delete methods)
- * Through vault-api, tenants send requests to get information from the backend database of Vault or interact with Trove
+ * Through the vault-api, tenants send requests to get information from the backend database of Vault or interact with Trove
 
 ## Tenant Activity Monitor
 ### vault-monitor
-The vault-monitor monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. Tenant MPPDB group is composed of the Tenant MPPDB(s) which belong to the same group. If the SLA guarantee of the Tenant MPPDBs in the group is violated, the vault-monitor executes re-consolidation on that group before the next consolidation period
+The vault-monitor monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one Tenant MPPDB which belong to the same group after executing consolidation. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, the vault-monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master
  * Entry point - deployment-master/deployment_master/service_level_monitor.py
  * The find_unsatisfied_tenant_mppdb_groups() method finds out all of the consolidated Tenant MPPDB groups that the Tenant MPPDBs in that group violate the SLA guarantee
  * After obtaining the SLA guarantee violated Tenant MPPDB group list, the fix_unsatisfied_tenant_mppdb_group() method removes Tenant MPPDBs from the group until the SLA guarantee of all Tenant MPPDBs in the group is recovered.
