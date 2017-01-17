@@ -19,8 +19,8 @@ The OpenStack services interact with Vault are:
 Vault consists of six main components:
  1. Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
  2. API server: provides a REST API that supports JSON to provision and manage parallel database instances.
- 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database of Vault to derive the [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) activities.
- 4. Deployment Advisor: takes the Tenant MPPDB activities, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
+ 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database of Vault to derive the activities of [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)).
+ 4. Deployment Advisor: takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
  5. Deployment Master: takes the responsibility for allocating tenants to parallel database instances according to the deployment plan. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
   * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
   * sends requests of creating parallel database instance or creating database user to Trove through Trove API
@@ -50,7 +50,7 @@ Vault monitor (vault-monitor) monitors the SLA guarantee violation of the consol
 Vault analyser (vault-analyser) provides tenants' query status statistics to Vault advisor for generating deployment plan. 
  * Vault analyser collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
  * Entry point - deployment-master/deployment_master/tenant_activity_analyzer.py
- * Tenant MPPDB (tenant_mppdb) is analysed individually to produce the list of Tenant MPPDB (tenant_mppdb_list) which reflects the query status of the Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that the Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when the Tenant MPPDB is active on this epoch.
+ * Tenant MPPDB (tenant_mppdb) is analysed individually to produce the list of Tenant MPPDB (tenant_mppdb_list) which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
  * In module common, common/db/db_analyzer.py - DatabaseAnalyzer.get_start_end_time() determines the analysis_start_time and analysis_end_time which decides the length of the list of Tenant MPPDB
  * Vault analyser uses the method check_service_level() to find the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group (tenant_mppdb_group), so Vault advisor can decide which Tenant MPPDB group need to be consolidated
 
@@ -58,7 +58,7 @@ Vault analyser (vault-analyser) provides tenants' query status statistics to Vau
 Vault advisor (vault-advisor) generates deployment plan based on the statistics provided by Vault analyser
  * Entry point - deployment-master/deployment_master/deployment_advisor.py
  * The consolidate() method consolidates Tenant MPPDBs into groups based on the statistics obtained from Vault analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
- * The generate_deployment_plan() method identifies the Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
+ * The generate_deployment_plan() method identifies Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
  * The deployment plan is transferred to the master for the plan execution
 
 ## Deployment Master
