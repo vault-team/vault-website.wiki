@@ -29,7 +29,11 @@ Vault consists of eight main components:
 ## API server
 ### vault-api
 Vault API (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
+
  * A RESTful component
+ * receives HTTP request from Dashboard
+ * routes the request to Trove API
+
  * Entry point - deployment-master/service_management_api
  * Uses Flask-RESTful for quickly building REST APIs
  * The API class wires the REST paths to the appropriate function
