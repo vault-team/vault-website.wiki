@@ -2,6 +2,8 @@
 
 Vault is designed to provide tenants with the multi-tenant parallel database instances. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="750" height="515">   
+
 The OpenStack services interact with Vault are:
   * Keystone: provides the endpoints of the OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises the OpenStack user with the 'vault' role or 'admin' role to access Vault API
   * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. Nova instance is a virtual machine that runs inside the OpenStack cloud
@@ -10,8 +12,6 @@ The OpenStack services interact with Vault are:
   * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instance
   * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
   * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a Nova instance running a database inside. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
-
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="750" height="515">   
 
 Vault consists of six main components:
  1. Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
