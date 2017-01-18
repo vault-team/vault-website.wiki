@@ -13,15 +13,17 @@ The OpenStack services interact with Vault are:
   * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
   * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a Nova instance running a database inside. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
 
-Vault consists of six main components:
- 1. Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
- 2. API server: provides a REST API that supports JSON to provision and manage parallel database instances.
- 3. Tenant Activity Monitor: collects the query logs of the parallel database from the backend database of Vault to derive the activities of [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)).
- 4. Deployment Advisor: takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
- 5. Deployment Master: takes the responsibility for allocating tenants to parallel database instances according to the deployment plan. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
+Vault consists of eight main components:
+ 1. Query Router (vault-queryrouter): routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
+ 2. Query Router Scheduler (vault-qrscheduler): manages the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
+ 3. API server (vault-api): provides a REST API that supports JSON to provision and manage parallel database instances.
+ 4. Tenant Activity Monitor (vault-tam): collects the query logs of the parallel database from the backend database of Vault to derive the activities of [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)).
+ 5. Deployment Advisor (vault-ta): takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
+ 6. Deployment Master (vault-dm): takes the responsibility for allocating tenants to parallel database instances according to the deployment plan. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
   * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
   * sends requests of creating parallel database instance or creating database user to Trove through Trove API
- 6. Dashboard: is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
+ 7. Deployment Master Scheduler (vault-dmscheduler): manages the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
+ 8. Dashboard (vault-dashboard): is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
   * The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of the Dashboard.
 
 ## API server
