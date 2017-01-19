@@ -2,11 +2,11 @@
 
 Vault is designed to provide tenants with the multi-tenant parallel database instances. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="750" height="515">   
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="800" height="515">   
 
-The OpenStack services interact with Vault are:
-  * Keystone: provides the endpoints of the OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises the OpenStack user with the 'vault' role or 'admin' role to access Vault API
-  * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. Nova instance is a virtual machine that runs inside the OpenStack cloud
+Vault interacts with OpenStack services are:
+  * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises OpenStack user with the 'vault' role or 'admin' role to access Vault API
+  * Nova: supports the deployment and management of virtual machines in OpenStack cloud. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
   * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
   * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for Nova to utilize as a bootable, persistent root volume for the Nova instance
@@ -110,5 +110,5 @@ The job queue manager (qr-jobqmanager) is used to manage the database action of 
 ### vault-dashboard
 Vault dashboard (vault-dashboard) provides a web-based user interface to Vault services
  * Entry point - dashboard/openstack_dashboard/dashboards
- * The resources support the Vault services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so the OpenStack user with the 'vault' role is able to access Vault tab services
- * The resources support the Vault services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so the OpenStack user with the 'admin' role is able to access Vault Admin tab services
+ * The resources support the Vault services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so OpenStack user with the 'vault' role is able to access Vault tab services
+ * The resources support the Vault services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so OpenStack user with the 'admin' role is able to access Vault Admin tab services
