@@ -29,42 +29,40 @@ Vault consists of eight main components:
 ## Dashboard
 Dashboard (vault-dashboard) provides a web-based user interface to Vault services
  * The Dashboard of Vault is a custom dashboard customising Horizon in OpenStack cloud
- * The resources support Vault services provided by Vault tab in Dashboard, so OpenStack user with the 'vault' role is able to access Vault tab services
- * The resources support Vault services provided by Vault Admin tab in Dashboard, so OpenStack user with the 'admin' role is able to access Vault Admin tab services
+ * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in Dashboard
  * Tenants send HTTP request through the Dashboard of Vault to the API server of Vault, the result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants
 
 ## API server
 The API server (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
- * A RESTful component
  * Horizon web interface interact with Vault via Vault API 
  * Vault API receives HTTP request from Dashboard
  * The API interface routes the request to Trove API for provisioning and managing parallel database instances
- * Get the information of tenant and cluster from backend database of Vault and return the result to the Dashboard of Vault
+ * Get the information of tenants and parallel database instances from backend database of Vault and return the result to the Dashboard of Vault
 
 ## Tenant Activity Monitor
 Tenant Activity Monitor (vault-tam) monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one Tenant MPPDB which belong to the same group after executing consolidation. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, Vault monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master
  * The consolidated Tenant MPPDB groups that violate the SLA guarantee are obtained from the backend database of Vault
- * Tenant Activity Monitor removes Tenant MPPDBs from the group until the SLA guarantee of the group is recovered, the information of the tenant and parallel database instances is updated in the backend database of Vault
+ * Tenant Activity Monitor re-condolidate the consolidated Tenant MPPDB group by sending command to Trove API. The command is used to remove Tenant MPPDBs from the group until the SLA guarantee of the group is recovered
+ * The information of the tenant and parallel database instances will be updated in the backend database of Vault after executing re-consolidation
 
 ## Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
  * Deployment Advisor collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
- * Tenant MPPDB (tenant_mppdb) is analysed individually to produce the list of Tenant MPPDB (tenant_mppdb_list) which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
- * Vault analyser uses the method check_service_level() to find the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group (tenant_mppdb_group), so Vault advisor can decide which Tenant MPPDB group need to be consolidated
- * The consolidate() method consolidates Tenant MPPDBs into groups based on the statistics obtained from Vault analyser and a new_group_list is generated as the form [TenantMPPDB(tenant_mppdb_id, tenant_mppdb_group_id, request_node_quantity, flavor, tenant_id, tenant_mppdb_name, query_status_list, active_ratio, user_list),...]
- * The generate_deployment_plan() method identifies Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
+ * Tenant MPPDB is analysed individually to produce the list of Tenant MPPDB which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
+ * Finds the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group, so Vault advisor can decide which Tenant MPPDB group need to be consolidated
+ * Consolidates Tenant MPPDBs into groups based on the statistics obtained from Vault analyser and a new_group_list is generated
+ * Identifies Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
  * The deployment plan is transferred to Deployment Master for the plan execution
 
 ## Deployment Master
-Deployment Master (vault-dm) follows the deployment plan obtained from Vault advisor to start the parallel database instance and deploy tenants onto them
- * Comparing the list of current Tenant MPPDB group (current_tenant_mppdb_group_list) and the list of Tenant MPPDB group devised from the deployment plan (new_tenant_mppdb_group_list), the generate_migration_plan() method generates a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
- * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
- * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the job queue manager (dm-jobqmanager) to manage and execute
+Deployment Master (vault-dm) follows the deployment plan obtained from Deployment advisor to start the parallel database instance and deploy tenants onto them
+ * Comparing the list of current Tenant MPPDB group and the list of Tenant MPPDB group devised from the deployment plan, it generates a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
+ * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. 
+ * Executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the Deployment Master Scheduler (vault-dmscheduler) to manage and execute
 
 ## Deployment Master Scheduler
-Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The job queue manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
- * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the job queue manager
- * The get_migration_lock() method updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
+Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
+ * Updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Query Router
 ### vault-driver
