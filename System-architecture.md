@@ -65,27 +65,21 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
  * Updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## Query Router
-### vault-driver
-Vault driver (vault-driver) enables a Java application to interact with the parallel database.
- * Entry point - query-router/jdbc-driver
- * Vault Driver enables database user to open database connection and interact with it by sending SQL statement
- * With Vault Driver in src/main/java/vault/jdbc/driver/VaultDriver.java, the connect() method allows establishing the JDBC connection as VaultConnection
+
+ * Vault driver (vault-driver) enables a Java application to interact with the parallel database.
+ * Vault Driver enables database user to establish the JDBC connection for opening database connection and interact with it by sending SQL statement
  * After obtaining the connection, VaultStatement enables sending SQL statement and receiving data from the parallel database 
  * The SQL statement that reads data from the parallel database returns the result set of the query as the representation of VaultResultSet
 
-### vault-connmanager
-The mission of Vault connection manager (vault-connmanager) is to find and connect to the available parallel database instance in response to the connection request from the JDBC application. Besides, Vault connection manager can disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
- * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/ConnectionManager.java
- * Stores and manages the connection id (connectionId) of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
+Query Router finds and connects to the available parallel database instance in response to the connection request from the JDBC application. Besides, it can also disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
+ * Stores and manages the connection id of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
  * To decide which parallel database instance should be connected, the number of query executing on the parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
-### vault-querymanager
-Vault query manager (vault-querymanager) is responsible for receiving and managing the different types of SQL statements sent from the database user
- * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/QueryManager.java
+Query Router is responsible for receiving and managing the different types of SQL statements sent from the database user
  * After the connection is built up by Vault connection manager, Vault query manager is able to redirect the query to the available parallel database instance
  * The SQL Select statement will be executed directly and recorded the query history into the backend database of Vault
  * The SQL non-Select statement will be appended to the job queue and will be executed by job queue manager (qr-jobqmanager)
- * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query back to the database user
+ * Checks the execution status of the SQL statement for polling the result set of the query back to the database user
 
 ## Query Router Scheduler
 Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
