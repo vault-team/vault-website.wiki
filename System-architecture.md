@@ -2,7 +2,7 @@
 
 Vault is designed to provide tenants with the multi-tenant parallel database instances. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="800" height="515">   
+<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515">   
 
 Vault interacts with OpenStack services are:
   * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises OpenStack user with the 'vault' role or 'admin' role to access Vault API
@@ -27,12 +27,13 @@ Vault consists of eight main components:
   * The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of the Dashboard.
 
 ## Dashboard
-Vault dashboard (vault-dashboard) provides a web-based user interface to Vault services
- * The resources support the Vault services provided by Vault tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault, so OpenStack user with the 'vault' role is able to access Vault tab services
- * The resources support the Vault services provided by Vault Admin tab in Dashboard is stored in dashboard/openstack_dashboard/dashboards/vault_admin, so OpenStack user with the 'admin' role is able to access Vault Admin tab services
+Dashboard (vault-dashboard) provides a web-based user interface to Vault services
+ * The Dashboard of Vault is a custom dashboard customising Horizon in OpenStack cloud
+ * The resources support Vault services provided by Vault tab in Dashboard, so OpenStack user with the 'vault' role is able to access Vault tab services
+ * The resources support Vault services provided by Vault Admin tab in Dashboard, so OpenStack user with the 'admin' role is able to access Vault Admin tab services
 
 ## API server
-Vault API (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
+The API server (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * A RESTful component
  * Horizon web interface interact with Vault via Vault API 
  * Vault API receives HTTP request from Dashboard
@@ -61,7 +62,7 @@ Deployment Master (vault-dm) follows the deployment plan obtained from Vault adv
  * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the job queue manager (dm-jobqmanager) to manage and execute
 
 ## Vault Deployment Master Scheduler
-The Vault Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The job queue manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
+Vault Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The job queue manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the job queue manager
  * The get_migration_lock() method updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
@@ -89,6 +90,6 @@ Vault query manager (vault-querymanager) is responsible for receiving and managi
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query back to the database user
 
 ## Vault Query Router Scheduler
-The Vault Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
+Vault Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() method updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
