@@ -31,7 +31,8 @@ Vault consists of eight main components:
 Vault API (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
 
  * A RESTful component
- * receives HTTP request from Dashboard
+ * Horizon web interface interact with Vault via the Vault API 
+ * Vault API receives HTTP request from Dashboard
  * routes the request to Trove API
 
  * Entry point - deployment-master/service_management_api
