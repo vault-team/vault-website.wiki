@@ -31,14 +31,15 @@ Dashboard (vault-dashboard) provides a web-based user interface to Vault service
  * The Dashboard of Vault is a custom dashboard customising Horizon in OpenStack cloud
  * The resources support Vault services provided by Vault tab in Dashboard, so OpenStack user with the 'vault' role is able to access Vault tab services
  * The resources support Vault services provided by Vault Admin tab in Dashboard, so OpenStack user with the 'admin' role is able to access Vault Admin tab services
+ * Tenants send HTTP request through the Dashboard of Vault to the API server of Vault, the result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants
 
 ## API server
 The API server (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * A RESTful component
  * Horizon web interface interact with Vault via Vault API 
  * Vault API receives HTTP request from Dashboard
- * The API interface routes the request to Trove API
- * Get the information of tenant and cluster from backend database of Vault
+ * The API interface routes the request to Trove API for provisioning and managing parallel database instances
+ * Get the information of tenant and cluster from backend database of Vault and return the result to the Dashboard of Vault
 
 ## Tenant Activity Monitor
 Tenant Activity Monitor (vault-tam) monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one Tenant MPPDB which belong to the same group after executing consolidation. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, Vault monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master
@@ -47,7 +48,6 @@ Tenant Activity Monitor (vault-tam) monitors the SLA guarantee violation of the 
 
 ## Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
-
  * Deployment Advisor collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
  * Tenant MPPDB (tenant_mppdb) is analysed individually to produce the list of Tenant MPPDB (tenant_mppdb_list) which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
  * Vault analyser uses the method check_service_level() to find the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group (tenant_mppdb_group), so Vault advisor can decide which Tenant MPPDB group need to be consolidated
