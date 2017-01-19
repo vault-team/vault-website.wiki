@@ -13,13 +13,13 @@ From the Vault tab, tenants can view and manage the parallel database instances.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="366">
 
-Tenants create parallel database instance by providing their tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in the OpenStack cloud and the connection information will be returned.
+Tenants create parallel database instance by providing their tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in OpenStack cloud and the connection information will be returned.
 
 # Manage parallel database instances
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/vault_dashboard.png" width="605" height="316">
 
-The basic attributes of the parallel database instance are shown in the table for tenants to manage them. With the information provided in the table, tenants are able to remove a specific parallel database instance from the OpenStack cloud.
+The basic attributes of the parallel database instance are shown in the table for tenants to manage them. With the information provided in the table, tenants are able to remove a specific parallel database instance from OpenStack cloud.
 
 # Create database user
 
