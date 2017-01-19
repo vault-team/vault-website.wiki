@@ -61,8 +61,8 @@ Deployment Master (vault-dm) follows the deployment plan obtained from Vault adv
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. The detect_copy_move_order_confliction() method is used to avoid the data inconsistency issue between these two actions
  * The execute_migration_plan() method executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the job queue manager (dm-jobqmanager) to manage and execute
 
-## Vault Deployment Master Scheduler
-Vault Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The job queue manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
+## Deployment Master Scheduler
+Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The job queue manager determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - deployment-master.deployment_master.job_queue_manager.JobQueueManager as the job queue manager
  * The get_migration_lock() method updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
@@ -89,7 +89,7 @@ Vault query manager (vault-querymanager) is responsible for receiving and managi
  * The SQL non-Select statement will be appended to the job queue and will be executed by job queue manager (qr-jobqmanager)
  * The checkFinishExecution() method checks the execution status of the SQL statement for polling the result set of the query back to the database user
 
-## Vault Query Router Scheduler
-Vault Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
+## Query Router Scheduler
+Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() method updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
