@@ -39,18 +39,17 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
- * takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
- * Deployment Advisor collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
- * Tenant MPPDB is analysed individually to produce the list of Tenant MPPDB which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
- * Finds the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group, so Vault advisor can decide which Tenant MPPDB group need to be consolidated
- * Consolidates Tenant MPPDBs into groups based on the statistics obtained from Vault analyser and a new_group_list is generated
- * Identifies Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
- * The deployment plan is transferred to Deployment Master for the plan execution
+ * The statistics will be obtained from the backend database of Vault with the transition of 'h' including the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee.
+ * The query status of each Tenant MPPDB at each epoch is derived from the statistics. Tenant MPPDB is analysed individually to produce the list of Tenant MPPDB which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
+ * Finds the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group, so Deployment Advisor can decide which Tenant MPPDB group need to be consolidated
+ * Consolidates Tenant MPPDBs into groups based on the statistics obtained from Tenant Activity Monitor and a new list of Tenant MPPDB group is generated
+ * The generated deployment plan identifies Tenant MPPDB groups in the new list of Tenant MPPDB group and each Tenant MPPDB group will be decided to deploy on which parallel database instances. 
+ * The deployment plan is transferred to Deployment Master for the plan execution with the transition of 'i'
 
 ## 5. Deployment Master
 Deployment Master (vault-dm) follows the deployment plan obtained from Deployment advisor to start the parallel database instance and deploy tenants onto them. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
  * Comparing the list of current Tenant MPPDB group and the list of Tenant MPPDB group devised from the deployment plan, it generates a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
- * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. 
+ * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan which may induce the conflict between the actions of Query Router and Deployment Master, therefore they will be appended to the job queue with the transition of 'k' and managed by Deployment Master Scheduler. 
  * Executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the Deployment Master Scheduler (vault-dmscheduler) to manage and execute
  * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
  * sends requests of creating parallel database instance or creating database user to Trove through Trove API
