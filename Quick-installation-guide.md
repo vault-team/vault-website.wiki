@@ -60,7 +60,7 @@ $ mysql -u vault -p vault < $VAULT_HOME/deployment_master/resources/vault_db_sch
 ```
 
 # 3. Query Router configuration
-A service provider needs to do the following steps to prepare the Query Router. The Query Router routes the tenants’ query to an available parallel database instance according to the tenant placement and the workload balance of parallel database instances in the cluster.
+A service provider needs to finish the following steps to prepare the Query Router. The Query Router routes the tenants’ query to an available parallel database instance according to the tenant placement and the workload balance of parallel database instances in the cluster.
 
 The configure script `$VAULT_HOME/query_router/conf/vault_query_router.conf` in OpenStack cluster is used for the query router configuration and the configuration options started with * as listed in the following table is necessary to be modified in this configure script.
                         
@@ -81,7 +81,7 @@ Some python libraries are required to install for using the Deployment Master. R
 ```
 
 # 5. Deployment Master configuration
-A service provider needs to do the following steps to prepare the Deployment Master. The Deployment Master allocates tenants onto parallel database instances.
+A service provider needs to finish the following steps to prepare the Deployment Master. The Deployment Master allocates tenants onto parallel database instances.
 
 1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` of controller node in the OpenStack cluster
 
@@ -107,7 +107,7 @@ OPENSTACK_CLUSTER_AVAILABILITY_ZONE = 'nova' | (StrOpt) The availability zone of
 __*DM_INSTANCE_KEY_FILE_PATH_GUEST ='common/util/$KEY_FILE'__ | (StrOpt) The path of the key-pair file generated in the "Trove Vertica image" section
 
 # 6. Dashboard configuration
-A service provider needs to do the following steps to prepare the Dashboard (vault-dashboard). The Dashboard provides a web-based user interface for accessing Vault services. 
+A service provider needs to finish the following steps to prepare the Dashboard (vault-dashboard). The Dashboard provides a web-based user interface for accessing Vault services. 
 
 1. Remove openstack-dashboard-ubuntu-theme package from OpenStack cluster:           
 `sudo apt-get remove --auto-remove openstack-dashboard-ubuntu-theme`
