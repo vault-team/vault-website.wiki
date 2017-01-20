@@ -59,8 +59,8 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
 
 ## 7. Query Router
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
- * Vault driver (vault-driver) enables a Java application to interact with the parallel database.
- * Vault Driver enables database user to establish the JDBC connection for opening database connection and interact with it by sending SQL statement
+ * Vault Driver (vault-driver) is a JDBC driver implementation which enables a Java application to interact with the parallel database.
+ * Vault Driver enables database user to establish the JDBC connection for opening database connection and interact with it by sending SQL statement as the transition of 'r'
  * After obtaining the connection, VaultStatement enables sending SQL statement and receiving data from the parallel database 
  * The SQL statement that reads data from the parallel database returns the result set of the query as the representation of VaultResultSet
 
@@ -70,11 +70,10 @@ Query Router finds and connects to the available parallel database instance in r
 
 Query Router is responsible for receiving and managing the different types of SQL statements sent from the database user
  * After the connection is built up by Vault connection manager, Vault query manager is able to redirect the query to the available parallel database instance
- * The SQL Select statement will be executed directly and recorded the query history into the backend database of Vault
- * The SQL non-Select statement will be appended to the job queue and will be executed by job queue manager (qr-jobqmanager)
- * Checks the execution status of the SQL statement for polling the result set of the query back to the database user
+ * The SQL Select statement will be executed directly with the transition of 'p' and recorded the query history into the backend database of Vault with the transition of 'q'
+ * The SQL non-Select statement will be appended to the job queue with the transition of 'q' and will be executed by Query Router Scheduler (vault-qrscheduler)
+ * Query Router checks the execution status of the SQL statement from the backend database of Vault for polling the result set of the query back to the database user
 
 ## 8. Query Router Scheduler
 Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
- * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
- * The JobQueueDAO.getPendingQueryLock() method updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
+ * Query Router Scheduler updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing' with the transition of 'o'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed with the transition of 'n'. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
