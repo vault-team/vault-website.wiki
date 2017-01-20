@@ -36,7 +36,7 @@ A list of tenants is displayed for tenant management.
 
 All tenant activities are displayed as area charts. Each tenant activity will be represented as above graph. 
 
-The tenant activity will be calculated regularly within a specific time period which is called tenant activity computation period. Looking into the example of the tenant activity computation period between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
+The tenant activity will be calculated regularly in a specific time period which is called tenant activity computation period. Looking into the example of the tenant activity computation period between 12:06:15 and 12:06:35, if Tenant 1 sent one query at 12:06:30, then the tenant activity is shown as 1 at 12:06:35.
 
 # Viewing tenant group
 A list of tenant group is displayed for tenant group management
@@ -52,7 +52,7 @@ A list of tenant group is displayed for tenant group management
 
 All tenant group activities are displayed as area charts. Each tenant group will be represented as above graph.
 
-* Area chart of performance: reflects the finished execution times it should be when measured in an isolated environment. The performance will be calculated regularly within a specific time period which is called performance computation period. Looking into the example of the performance computation period between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35 which means a query has finished execution 2 time slower than it should be when measured in an isolated environment.
+* Area chart of performance: reflects the finished execution times it should be when measured in an isolated environment. The performance will be calculated regularly within a specific time period which is called performance computation period. Looking into the example of the performance computation period between 13:21:15 and 13:21:35, the value of performance is 2.0 at 13:21:35 which means a query has finished execution 2 times slower than it should be when measured in an isolated environment.
 
 * Area chart of SLA guarantee: reflects the percentage of time that the maximum number of active tenant of that tenant group smaller than or equal to the number of parallel database instances in the cluster. For example, the value of RT-TTP is 100 which means the maximum number of active tenant of that tenant group do not exceed the number of parallel database instances in the cluster so the SLA guarantee could be reached all the time.
 
