@@ -75,7 +75,7 @@ BACKEND_DB_USERNAME = vault | (StrOpt) The user name of the backend database of 
 __*BACKEND_DB_PASSWORD = vault__ | (StrOpt) The password of the backend database of Vault
 
 # 4. Deployment Master installation prerequisite
-Some python libraries are required for using the Deployment Master. Run: 
+Some python libraries are required to install for using the Deployment Master. Run: 
 ```
 # pip install -r $VAULT_HOME/deployment_master/requirements.txt
 ```
@@ -83,9 +83,9 @@ Some python libraries are required for using the Deployment Master. Run:
 # 5. Deployment Master configuration
 A service provider needs to do the following steps to prepare the Deployment Master. The Deployment Master allocates tenants onto parallel database instances.
 
-1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` in OpenStack cluster
+1. A service provider puts the key-pair file generated in the "Trove Vertica image" section into the directory `$VAULT_HOME/deployment_master/common/util` of controller node in the OpenStack cluster
 
-2. The default settings are ready for the Deployment Master running on the localhost in OpenStack cluster. 
+2. The default settings are ready for the Deployment Master running on the controller node in OpenStack cluster. 
 The configure script `$VAULT_HOME/deployment_master/conf/deployment_master.conf` in OpenStack cluster could be modified and the configuration options started with * as listed in the following table are necessary to be modified in the configure script.
 
 Configuration option = Default value  | Description                       
@@ -142,10 +142,10 @@ ln -s $VAULT_HOME/dashboard/vault_theme/vault_logo.png $HORIZON_HOME/openstack_d
 
 # 7. Start Vault
 
- 1. The Deployment Master is started by the command:  
+ 1. The Deployment Master is started by the following command:  
 `# $VAULT_HOME/deployment_master/bin/daemon.sh start`
- 2. The Query Router is started by the command:  
+ 2. The Query Router is started by the following command:  
 `# $VAULT_HOME/query_router/bin/daemon.sh start`  
-(Optional) Please check log file in `log/qr.log` to ensure that the Query Router runs normally  
+(Optional) Please check log file in `log/qr.log` to ensure the Query Router is runnable  
  3. The Dashboard is started by restarting the web server   
 `# service apache2 restart`   
