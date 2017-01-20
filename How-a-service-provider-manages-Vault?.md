@@ -5,7 +5,7 @@ OpenStack user with the admin role could use Vault directly after going through 
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the Dashboard page.            
 `http://IP_ADDRESS/horizon`
-4. Put the name and password of the admin on the login page and click "Sign In"
+4. Put the name and password of the admin user on the login page and click "Sign In"
  * The visible tabs and functions in the Dashboard depend on the access permission of OpenStack user you logged in.
     * If you are logged in as a service provider, the Vault Admin tab will be displayed.
 
@@ -15,7 +15,7 @@ OpenStack user with the admin role could use Vault directly after going through 
 
 By clicking on Vault Admin tab, you can view the details related to tenant consolidation and you can access the following categories:
 
-1. Tenants: view a list of all tenants details.
+1. Tenants: view the whole list of tenants.
 2. Tenant Status:
  * Tenant Activity: view the area charts which displays the tenant activities in a specific period.
 3. Tenant Groups: view a list of all tenant groups details.
