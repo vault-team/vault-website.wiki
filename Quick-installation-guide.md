@@ -35,11 +35,11 @@ Vault package can be downloaded from the following link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-After downloading Vault package, the service provider needs to unzip the package `vault_latest.zip` and extract the package as a file folder "vault". Vault should be installed on the controller node in OpenStack cluster, so the service provider should put the file folder into a convenient location on the controller node in OpenStack cluster. The rest of the installation guide in the Wiki refers this location as **$VAULT_HOME**. For example, if the service provider put the folder under the directory of '/home/dbg', thus $VAULT_HOME should become '/home/dbg/vault'.
+After downloading Vault package, the service provider needs to unzip the package `vault_latest.zip` and extract the package as a file folder "vault". Vault should be installed on the controller node in OpenStack cluster, and the service provider can put the file folder into a convenient location on the controller node in OpenStack cluster. The rest of the installation guide in the Wiki refers this location as **$VAULT_HOME**. For example, if the service provider put the folder under the directory of '/home/dbg', thus $VAULT_HOME should be '/home/dbg/vault'.
 
 # 2. Vault backend database creation
 ## Database management system installation
-A cluster belongs to a tenant group which is composed of parallel database instances. A tenant group is composed of some tenants who belong to the same group and share the parallel database instances in the cluster. The backend database of Vault is responsible for storing the information about the tenant and cluster. 
+A cluster belongs to a tenant group and is composed of parallel database instances. A tenant group is composed of some tenants who belong to the same group and share the parallel database instances in the cluster. The backend database of Vault is responsible for storing the information about the tenant and cluster. 
 The database management system should have been installed when setting up OpenStack cluster, but the version of the database management system in OpenStack cluster should be noticed.   
 The version of the database management system should be:   
 `MySQL with version >= 5.6` or `MariaDB with version >= 5.5`
