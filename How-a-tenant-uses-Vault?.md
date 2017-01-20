@@ -1,7 +1,7 @@
 # Tenant registration and login
-A tenant is necessary to register a new account of Vault before using Vault services. With the host name or public IP address obtained from the service provider, the url `http://IP_ADDRESS/horizon/vault_register` allows tenants access the registration page to register a new account of Vault.
+A tenant is necessary to register a new account of Vault before using Vault services. With the host name or public IP address obtained from the service provider, the URL `http://IP_ADDRESS/horizon/vault_register` allows tenants to access the registration page for registering a new account of Vault.
 
-The url `http://IP_ADDRESS/horizon` allows tenants access the Dashboard by using the credentials given in the registration page.
+The URL `http://IP_ADDRESS/horizon` allows tenants to access the Dashboard by using the credentials given in the registration page.
 
 # Vault Dashboard - Vault tab
 
@@ -13,7 +13,7 @@ From the Vault tab, tenants can view and manage the parallel database instances.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create_mppdbs.png" width="585" height="366">
 
-Tenants create parallel database instance by providing their tenant name, node quantity and flavor. Then, the parallel database instance will start to be created in OpenStack cloud and the connection information will be returned.
+Tenants can create a parallel database instance by providing tenant name, node quantity and flavor. Then, the parallel database instance will be created in the OpenStack cloud and the connection information will be returned.
 
 # Manage parallel database instances
 
@@ -35,10 +35,10 @@ The basic attributes of the database users are shown in the table for tenants to
 
 # Query execution
 ## Setting search paths for parallel database
-The search path is a list of schemas where Vertica looks for tables in schemas to which the database user has access privileges. For example, the search path is Schema1 and Schema2, Vertica first searches the Schema1 for the table. If it does not find the table in Schema1, then it searches Schema2. Database users can set search path to decide which schemas should be searched for the table for executing the query.
+The search path is a list of schemas that Vertica looks for target tables. It requires the database user has access privileges to the schemas. For example, the search path is Schema1 and Schema2, Vertica first searches the Schema1 for the table. If it does not find the table in Schema1, then it searches Schema2. Database users can set search path to decide which schemas to be searched for executing the query.
 
 * Default schema:
-Tenants create the parallel database instance accompanying the default schema for each tenant. If a database user has no definition on setting search path, their query will be executed in the default schema belonging to the database user.
+Tenants can create the parallel database instance accompanying the default schema for each tenant. If a database user has no definition on setting search path, their query will be executed in the default schema belonging to the database user.
 
 * User-defined schema:
 A database user can create and set their own schema on the search path by the `set search_path to SCHEMA` statement. The upcoming queries will be executed under the schema specified by the database user from now on.
