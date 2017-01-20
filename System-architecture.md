@@ -14,39 +14,32 @@ Vault interacts with OpenStack services are:
   * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a Nova instance running a database inside. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
 
 Vault consists of eight main components:
- 1. Query Router (vault-queryrouter): routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
- 2. Query Router Scheduler (vault-qrscheduler): manages the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
- 3. API server (vault-api): provides a REST API that supports JSON to provision and manage parallel database instances.
- 4. Tenant Activity Monitor (vault-tam): collects the query logs of the parallel database from the backend database of Vault to derive the activities of [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)).
- 5. Deployment Advisor (vault-ta): takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
- 6. Deployment Master (vault-dm): takes the responsibility for allocating tenants to parallel database instances according to the deployment plan. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
-  * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
-  * sends requests of creating parallel database instance or creating database user to Trove through Trove API
- 7. Deployment Master Scheduler (vault-dmscheduler): manages the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
- 8. Dashboard (vault-dashboard): is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services.
-  * The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of the Dashboard.
 
-## Dashboard
-Dashboard (vault-dashboard) provides a web-based user interface to Vault services
+## 1. Dashboard
+Dashboard of Vault (vault-dashboard) is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of the Dashboard.
  * The Dashboard of Vault is a custom dashboard customising Horizon in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in Dashboard
  * Tenants send HTTP request through the Dashboard of Vault to the API server of Vault as the transition of 'a' shown in the above figure, the request result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants with the same transition of 'a'
 
-## API server
+## 2. API server
 The API server (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * Horizon web interface interact with Vault via Vault API 
  * Vault API receives HTTP request from Dashboard
  * The API interface routes the request to Trove API for provisioning and managing parallel database instances with the transition of 'c'
  * After receiving the HTTP request to get the information of tenants and parallel database instances, Vault API get the information from the backend database of Vault with the transition of 'b' and return the request result to the Dashboard of Vault with the transition of 'a'
 
-## Tenant Activity Monitor
-Tenant Activity Monitor (vault-tam) monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one Tenant MPPDB which belong to the same group after executing consolidation. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, Vault monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master
- * The consolidated Tenant MPPDB groups that violate the SLA guarantee are obtained from the backend database of Vault
- * Tenant Activity Monitor re-condolidate the consolidated Tenant MPPDB group by sending command to Trove API. The command is used to remove Tenant MPPDBs from the group until the SLA guarantee of the group is recovered
- * The information of the tenant and parallel database instances will be updated in the backend database of Vault after executing re-consolidation
+## 3. Tenant Activity Monitor
+Tenant Activity Monitor (vault-tam) collects the query logs of the parallel database to derive the activities of Tenant MPPDB and monitor the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one [Tenant MPPDB] (https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD)) which belong to the same group after executing consolidation. 
 
-## Deployment Advisor
+ * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault with the transition of 'f'. 
+
+  * From the query logs of the parallel database, the statistics derive the activities of Tenant MPPDB and write them to the backend database of Vault with the transition of 'f'
+
+  * From the query logs of the parallel database, the consolidated Tenant MPPDB groups that violate the SLA guarantee are obtained. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, Tenant Activity Monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master. Tenant Activity Monitor re-condolidates the consolidated Tenant MPPDB group by sending command to Trove API with the transition of 'c'. The command is used to remove Tenant MPPDBs from the group until the SLA guarantee of the group is recovered. The information of the tenant and parallel database instances will be updated in the backend database of Vault with the transition of 'f' after executing re-consolidation
+
+## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
+ * takes the activities of Tenant MPPDB, the individual Tenant MPPDB information, a replication factor and the performance SLA guarantee to generate a deployment plan.
  * Deployment Advisor collects query records from the backend database of Vault and derive the query status of each Tenant MPPDB at each epoch
  * Tenant MPPDB is analysed individually to produce the list of Tenant MPPDB which reflects the query status of Tenant MPPDB on each epoch. The query status can be defined as 0 to represents that Tenant MPPDB is inactive on this epoch. The query status is defined as 1 when Tenant MPPDB is active on this epoch.
  * Finds the time percentage of the maximum number of active Tenant MPPDB of that Tenant MPPDB group, so Vault advisor can decide which Tenant MPPDB group need to be consolidated
@@ -54,18 +47,23 @@ Deployment Advisor (vault-da) generates deployment plan based on the statistics 
  * Identifies Tenant MPPDB groups in the new_group_list and each Tenant MPPDB group will be decided to deploy on which parallel database instances. The deployment plan is formed as [TennatMPPDBGroup(tenant_mppdb_group_id, group_size, formation_time, node_quantity, flavor, tenant_mppdb_list),...]
  * The deployment plan is transferred to Deployment Master for the plan execution
 
-## Deployment Master
-Deployment Master (vault-dm) follows the deployment plan obtained from Deployment advisor to start the parallel database instance and deploy tenants onto them
+## 5. Deployment Master
+Deployment Master (vault-dm) follows the deployment plan obtained from Deployment advisor to start the parallel database instance and deploy tenants onto them. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
  * Comparing the list of current Tenant MPPDB group and the list of Tenant MPPDB group devised from the deployment plan, it generates a series of migration actions (i.e. MPPDBCreation, MPPDBCopy and TenantMPPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
  * The MPPDBCopy and TenantMPPDBDataMovement action are the migration actions for executing the deployment plan. 
  * Executes the migration plan to create parallel database instances and appends the MPPDBCopy and TenantMPPDBDataMovement action to job queue for the Deployment Master Scheduler (vault-dmscheduler) to manage and execute
+ * follows deployment plan to deploy tenants onto the existing or newly created parallel database instances
+ * sends requests of creating parallel database instance or creating database user to Trove through Trove API
 
-## Deployment Master Scheduler
+
+
+
+## 6. Deployment Master Scheduler
 Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Updates the migration job status located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
-## Query Router
-
+## 7. Query Router
+Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
  * Vault driver (vault-driver) enables a Java application to interact with the parallel database.
  * Vault Driver enables database user to establish the JDBC connection for opening database connection and interact with it by sending SQL statement
  * After obtaining the connection, VaultStatement enables sending SQL statement and receiving data from the parallel database 
@@ -81,7 +79,7 @@ Query Router is responsible for receiving and managing the different types of SQ
  * The SQL non-Select statement will be appended to the job queue and will be executed by job queue manager (qr-jobqmanager)
  * Checks the execution status of the SQL statement for polling the result set of the query back to the database user
 
-## Query Router Scheduler
+## 8. Query Router Scheduler
 Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
  * Entry point - query-router/query-router/src/main/java/vault/queryrouter/query/JobQueueManager.java
  * The JobQueueDAO.getPendingQueryLock() method updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
