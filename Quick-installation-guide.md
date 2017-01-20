@@ -1,4 +1,4 @@
-A service provider needs to make sure that the preparations and requirements stated in the **Prerequisite** section have been fulfilled before going through the installation steps of Vault. Apart from the Prerequisite section, the document outlines 6 installation steps for installing Vault.
+A service provider needs to make sure that all the preparations and requirements stated in the **Prerequisite** section have been fulfilled before going through the installation steps of Vault. Apart from the Prerequisite section, the document outlines 6 installation steps for installing Vault.
 
 # 0. Prerequisite
 ## OpenStack Kilo
