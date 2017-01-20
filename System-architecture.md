@@ -30,14 +30,14 @@ Vault consists of eight main components:
 Dashboard (vault-dashboard) provides a web-based user interface to Vault services
  * The Dashboard of Vault is a custom dashboard customising Horizon in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in Dashboard
- * Tenants send HTTP request through the Dashboard of Vault to the API server of Vault, the result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants
+ * Tenants send HTTP request through the Dashboard of Vault to the API server of Vault as the transition of 'a' shown in the above figure, the request result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants with the same transition of 'a'
 
 ## API server
 The API server (vault-api) provides a RESTful API that supports JSON to provision and manage the parallel database instance.
  * Horizon web interface interact with Vault via Vault API 
  * Vault API receives HTTP request from Dashboard
- * The API interface routes the request to Trove API for provisioning and managing parallel database instances
- * Get the information of tenants and parallel database instances from backend database of Vault and return the result to the Dashboard of Vault
+ * The API interface routes the request to Trove API for provisioning and managing parallel database instances with the transition of 'c'
+ * After receiving the HTTP request to get the information of tenants and parallel database instances, Vault API get the information from the backend database of Vault with the transition of 'b' and return the request result to the Dashboard of Vault with the transition of 'a'
 
 ## Tenant Activity Monitor
 Tenant Activity Monitor (vault-tam) monitors the SLA guarantee violation of the consolidated Tenant MPPDB group. The consolidated Tenant MPPDB group is composed of more than one Tenant MPPDB which belong to the same group after executing consolidation. If the SLA guarantee of the consolidated Tenant MPPDB group is violated, Vault monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master
