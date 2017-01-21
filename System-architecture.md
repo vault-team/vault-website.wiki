@@ -1,10 +1,10 @@
-# Vault component-based architecture
+# Vault architecture
 
-Vault is designed to provide tenants with the multi-tenant parallel database instances. Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
+Vault interacts with other OpenStack services though their RESTful API to avoid the reimplementation of the existing functionality.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515">   
 
-Vault interacts with OpenStack services are:
+Vault interacts with OpenStack services including:
   * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorises OpenStack user with the 'vault' role or 'admin' role to access Vault API
   * Nova: supports the deployment and management of virtual machines in OpenStack cloud. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
