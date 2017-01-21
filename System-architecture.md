@@ -48,33 +48,32 @@ Deployment Advisor (vault-da) generates deployment plan based on the statistics 
  * The deployment plan is transferred to Deployment Master for the plan execution through 'l'
 
 ## 5. Deployment Master
-Deployment Master (vault-dm) follows the deployment plan obtained from Deployment Advisor to start the parallel database instance and deploy tenants onto them. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation.
- * Comparing the list of current Tenant PDB group and the list of Tenant PDB group devised from the deployment plan, it generates a series of migration actions (i.e. PDBCreation, PDBCopy and TenantPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
- * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan which may induce the conflict between the actions of Query Router and Deployment Master, therefore they will be appended to the job queue through 'n' and will be executed and managed by Deployment Master Scheduler. 
- * Deployment Master executes the migration plan to create parallel database instances by sending the request of creating parallel database instance to Trove API through 'm'
+Deployment Master (vault-dm) follows the deployment plan obtained from Deployment Advisor to start the parallel database instance and deploy tenants onto them. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
+ * Comparing the list of current Tenant PDB group and the list of Tenant PDB group devised by the deployment plan, it generates a series of migration actions (i.e. PDBCreation, PDBCopy and TenantPDBDataMovement) in order to deploy tenants onto the parallel database instances following the deployment plan
+ * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan which may induce the conflict between the actions of Query Router and Deployment Master, therefore they will be appended to the job queue through 'n' and will be executed and managed by Deployment Master Scheduler. The backend database of Vault is used to act as a job queue for managing database actions and migration actions
+ * Deployment Master executes the migration plan to create parallel database instances by sending the request of creating parallel database instances to Trove API through 'm'
  * Deployment Master follows deployment plan to deploy tenants onto the existing or newly created parallel database instances. It sends requests of creating database user to Trove through Trove API through 'm'
 
 ## 6. Deployment Master Scheduler
 Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the conflict between the actions of Query Router and Deployment Master
- * Updates the migration job status located at the head of the job queue from 'Pending' to 'Processing' through through 'p'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current migration action, the migration job will be executed through 'o'. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
+ * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing' through 'p'. After examining the existence of the action conflict between Query Router and Deployment Master, the migration job will be executed through 'o' if no action conflict is detected. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt through 'p'
 
 ## 7. Query Router
-Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload parallel database instances in the cluster.
- * Vault Driver (vault-driver) is a JDBC driver implementation which enables a Java application to interact with the parallel database.
- * Vault Driver enables database user to establish the JDBC connection for opening database connection and interact with it by sending SQL statement through 'u'
+Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
+ * Vault Driver (vault-driver) is a JDBC driver implementation which enables a JDBC application to interact with the parallel database.
+ * Vault Driver enables database users to establish the JDBC connection for opening database connection and interacting with it by sending SQL statements through 'u'
  * After obtaining the connection, VaultStatement enables sending SQL statement and receiving data from the parallel database 
- * The SQL statement that reads data from the parallel database returns the result set of the query as the representation of VaultResultSet
+ * Those SQL statements that read data from the parallel database return the result set of the query as the representation of VaultResultSet
 
-Query Router finds and connects to the available parallel database instance in response to the connection request from the JDBC application. Besides, it can also disconnect the connection of the parallel database instance in response to the disconnection request from the JDBC application
+Query Router finds and connects to the available parallel database instance(s) in response to the connection request sent from the JDBC application. Besides, it can also disconnect the connection from the parallel database instance(s) in response to the disconnection request sent from the JDBC application
  * Stores and manages the connection id of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
- * To decide which parallel database instance should be connected, the number of query executing on the parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
+ * To decide which parallel database instance should be connected, the number of query executing on each parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
-Query Router is responsible for receiving and managing the different types of SQL statements sent from the database user
- * After the connection is built up, Query Router is able to redirect the query to the available parallel database instance
- * The SQL Select statement will be executed directly through 's' and recorded the query history into the backend database of Vault through 't'
+Query Router is responsible for receiving and managing different types of SQL statements sent from database users
+ * After the connection between the JDBC application and parallel database instance(s) is built up, Query Router is able to redirect the query to the available parallel database instance(s)
+ * The SQL Select statement is sent to the parallel database instance directly for query execution through 's' and recorded the query history into the backend database of Vault through 't'
  * The SQL non-Select statement will be appended to the job queue through 't' and will be executed by Query Router Scheduler (vault-qrscheduler)
- * Query Router checks the execution status of the SQL statement from the backend database of Vault for polling the result set of the query back to the database user
 
 ## 8. Query Router Scheduler
 Query Router Scheduler (vault-qrscheduler) is used to manage the database action of the SQL non-Select statement in the job queue in order to avoid the conflict between the actions of Query Router and Deployment Master
- * Query Router Scheduler updates the database action status of the SQL non-Select statement located at the head of the job queue from 'Pending' to 'Processing' through 'r'. After examining the existence of the action conflict between Query Router and Deployment Master, if there is no conflict with the current database action, the database action will be executed through 'q'. If the conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt
+ * Query Router Scheduler updates the status of a database action located at the head of the job queue from 'Pending' to 'Processing' through 'r'. After examining the existence of the action conflict between Query Router and Deployment Master, the database action will be executed through 'q' if no action conflict is detected. If the action conflict exists, the status of the database action will be set back to 'Pending' status for the next attempt through 'r'
