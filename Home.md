@@ -11,7 +11,7 @@ Vault is an open-source implementation of parallel database as a service and ado
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
     * Deployment Master:
-        * [Tenant-MPPDB-driven-design(TMDD)](https://github.com/vault-team/vault-website/wiki/Tenant-MPPDB-driven-design(TMDD))
+        * [Tenant-PDB-driven-design(TPDD)](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))
         * [Vault migration model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
         * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
     * Query Router:
