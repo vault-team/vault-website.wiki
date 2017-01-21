@@ -34,9 +34,7 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
   * From the query logs of parallel databases, the statistics derive the activities of Tenant PDB and write them to the backend database of Vault through 'i'
 
-  * From the query logs of parallel databases, the consolidated Tenant PDB groups that violate the SLA guarantee are obtained. If the SLA guarantee of the consolidated Tenant PDB group is violated, Tenant Activity Monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master. Tenant Activity Monitor re-condolidates the consolidated Tenant PDB group by sending command to Trove API through 'c'. The command is used to remove Tenant PDBs from the group until the SLA guarantee of the group is recovered. 
-
-The information of tenants and parallel database instances will be updated in the backend database of Vault through 'i' after executing re-consolidation
+  * From the query logs of parallel databases, the consolidated Tenant PDB groups that violate the SLA guarantee are obtained. If the SLA guarantee of the consolidated Tenant PDB group is violated, Tenant Activity Monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master. Tenant Activity Monitor re-condolidates the consolidated Tenant PDB group by sending command to Trove API through 'c'. The command is used to remove Tenant PDBs from the group until the SLA guarantee of the group is recovered. The information of tenants and parallel database instances will be updated in the backend database of Vault through 'i' after executing re-consolidation
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
