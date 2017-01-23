@@ -4,7 +4,7 @@ A service provider needs to make sure that all the preparations and requirements
 ## OpenStack Kilo
 Before going through all the installation steps of Vault, the service provider should prepare a Ubuntu 14.04 server cluster to support Vault services. The Linux environment can also be set up with other Linux server distributions(like Red Hat Enterprise Linux and CentOS Linux), but the Linux cluster used in this guide is set up with Ubuntu 14.04 server. In addition, Vault should be installed in an OpenStack Kilo environment on the Linux cluster. Vault is based on OpenStack **Kilo**, the 11th release of the open source software for building public, private cloud. To set up an OpenStack Kilo environment, there are 6 OpenStack core services should be installed in the Linux cluster.
  * Keystone: provides the OpenStack endpoint services to allow the interaction between Vault and other existing OpenStack services. It also authenticates and authorizes OpenStack user with the 'vault' role or 'admin' role to access Vault API
- * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. Nova instance is a virtual machine that runs inside OpenStack cloud
+ * Nova: supports the deployment and management of virtual machines in the OpenStack cloud. A Nova instance is a virtual machine that runs inside OpenStack cloud
  * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
  * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
  * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for the Nova instances to utilize as a bootable, persistent root volume
@@ -18,7 +18,7 @@ Apart from the 'admin' role created during setting up OpenStack cluster, the ser
 (http://docs.openstack.org/kilo/install-guide/install/apt/content/keystone-users.html)
 
 ## OpenStack Trove Kilo
-Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is an open source project which aims to provide a scalable and reliable cloud database as a service in OpenStack Kilo environment. Trove Kilo should be installed on the controller node in OpenStack cluster. Please visit the following link for the details of Trove installation in the existing OpenStack Kilo environment.
+Vault depends on OpenStack Trove Kilo to create parallel database instances. Trove Kilo is an open source project which aims to provide scalable and reliable cloud databases as service in OpenStack Kilo environment. Trove Kilo should be installed on the controller node in OpenStack cluster. Please visit the following link for the details of Trove installation in the existing OpenStack Kilo environment.
 [http://docs.openstack.org/developer/trove/dev/manual_install.html]
 (http://docs.openstack.org/developer/trove/dev/manual_install.html)
 
@@ -35,7 +35,7 @@ Vault package can be downloaded from the following link:
 [https://github.com/vault-team/vault-website/raw/master/vault_latest.zip]      
 (https://github.com/vault-team/vault-website/raw/master/vault_latest.zip)
 
-After downloading Vault package, the service provider needs to unzip the package `vault_latest.zip` and extract the package as a file folder "vault". Vault should be installed on the controller node in OpenStack cluster, and the service provider can put the file folder into a convenient location on the controller node in OpenStack cluster. The rest of the installation guide in the Wiki refers this location as **$VAULT_HOME**. For example, if the service provider put the folder under the directory of '/home/dbg', thus $VAULT_HOME should be '/home/dbg/vault'.
+After downloading Vault package, the service provider needs to unzip the package `vault_latest.zip` and extract the package as a file folder "vault". Vault should be installed on the controller node in OpenStack cluster, and the service provider can put the file folder into a convenient location on the controller node. The rest of the installation guide in the Wiki refers this location as **$VAULT_HOME**. For example, if the service provider put the folder under the directory of '/home/dbg', thus $VAULT_HOME should be '/home/dbg/vault'.
 
 # 2. Vault backend database creation
 ## Database management system installation
