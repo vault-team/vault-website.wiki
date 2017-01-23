@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API, such as Nova RESTful API and Gla
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515">   
 
 Vault interacts with following OpenStack services:
-  * Keystone: an endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registered with Keystone. Keystone provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. It also authenticates and authorizes OpenStack user with the 'vault' role or 'admin' role to access Vault API
+  * Keystone: an endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registered with Keystone. Keystone provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services.
   * Nova: supports the deployment and management of virtual machines in an OpenStack cloud. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: manages the virtual machine image. Since the virtual machine image contains an operating system, Glance delivers the virtual machine image to Nova during provisioning Nova instances
   * Neutron: provides virtual network devices and services, such as router, firewall, DHCP server. Neutron mainly interacts with Nova to provide the networks and connectivities for the Nova instances
