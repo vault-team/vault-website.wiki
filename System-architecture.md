@@ -16,7 +16,7 @@ Vault interacts with following OpenStack services:
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Dashboard of Vault (vault-dashboard) is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of Dashboard.
+The Dashboard of Vault (vault-dashboard) is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of Dashboard.
  * The Dashboard of Vault is a custom Horizon dashboard in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in the Dashboard of Vault
  * In Dashboard of Vault, tenants send HTTP request to the API server of Vault through 'a' as shown in the above figure, the request result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants through 'a'
@@ -34,12 +34,12 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
   * From the query logs of parallel databases, the statistics derive the activities of Tenant PDB and write them to the backend database of Vault through 'i'
 
-  * From the query logs of parallel databases, the consolidated Tenant PDB groups that violate the SLA guarantee are obtained. If the SLA guarantee of the consolidated Tenant PDB group is violated, Tenant Activity Monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master. Tenant Activity Monitor re-condolidates the consolidated Tenant PDB group by sending command to Trove API through 'c'. The command is used to remove Tenant PDBs from the group until the SLA guarantee of the group is recovered. The information of tenants and parallel database instances will be updated in the backend database of Vault through 'i' after executing re-consolidation
+  * From the query logs of parallel databases, the consolidated Tenant PDB groups which violate the SLA guarantee are obtained. If the SLA guarantee of the consolidated Tenant PDB group is violated, Tenant Activity Monitor executes re-consolidation on that group before the next consolidation period executed by Deployment Master. Tenant Activity Monitor re-consolidates the consolidated Tenant PDB group by sending command to Trove API through 'c'. The command is used to remove Tenant PDBs from the group until the SLA guarantee of the group is recovered. The information of tenants and parallel database instances will be updated in the backend database of Vault through 'i' after executing re-consolidation
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the statistics obtained from the backend database of Vault.
  * The statistics will be obtained from the backend database of Vault through 'k' including the activities of Tenant PDB, the replication factor and the performance SLA guarantee.
- * The query status of each Tenant PDB at each epoch is derived from the statistics. Tenant PDB is analysed individually to produce the list of Tenant PDB which reflects the query status of Tenant PDB on each epoch. The query status can be defined as 0 to represents that Tenant PDB is inactive on this epoch. The query status is defined as 1 when Tenant PDB is active on this epoch.
+ * The query status of each Tenant PDB at each epoch is derived from the statistics. Tenant PDB is analysed individually to produce the list of Tenant PDB which reflects the query status of Tenant PDB on each epoch. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
  * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of that Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
  * Consolidates Tenant PDBs into groups based on the statistics obtained from Tenant Activity Monitor and a new list of Tenant PDB group is generated
  * The deployment plan is generated from the statistics and it identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
