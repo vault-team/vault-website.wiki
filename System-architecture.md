@@ -18,6 +18,9 @@ Vault consists of eight main components:
 ## 1. Dashboard
 Horizon is designed to be expandable for the purpose of adding more features into OpenStack in the web-based interface. The Dashboard of Vault (vault-dashboard) is customized in Horizon to provide a web-based user interface for Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of Dashboard.
 
+<img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300">
+<img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300">
+
  * The Dashboard of Vault is a custom Horizon dashboard in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in the Dashboard of Vault
  * In Dashboard of Vault, tenants send HTTP request to the API server of Vault through 'a' as shown in the above figure, the request result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants through 'a'
