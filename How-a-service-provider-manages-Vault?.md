@@ -1,13 +1,13 @@
 # Log in to the Dashboard
-OpenStack user with the admin role could use Vault directly after going through the installation steps of Vault, so the service provider does not need to register for Vault.
+OpenStack user with the admin role could use Vault directly after installed Vault, so the service provider does not need to register for Vault.
 
-1. Your name and password of the admin should be the credentials you gave during setting up OpenStack cluster.
+1. Your name and password of the admin user should be the credentials you gave during setting up OpenStack cluster.
 2. Open a web browser 
 3. Enter the host name or IP address in the address bar to access the Dashboard page.            
 `http://IP_ADDRESS/horizon`
 4. Put the name and password of the admin user on the login page and click "Sign In"
- * The visible tabs and functions in the Dashboard depend on the access permission of OpenStack user you logged in.
-    * If you are logged in as a service provider, the Vault Admin tab will be displayed.
+ * The visible tabs and functions in the Dashboard depend on the access authorization of OpenStack user you logged in.
+ * If you logged in as a service provider, the Vault Admin tab will be displayed.
 
 # Vault dashboard - Vault Admin tab
 
