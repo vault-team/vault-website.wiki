@@ -2,7 +2,9 @@
 
 Each OpenStack service has its own RESTful API like Nova RESTful API and Glance RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
-<img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515">   
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515" align="center"></p>   
+
+<p align="center"> Figure 1: The architecture of the interaction between Vault, OpenStack and Trove</p>
 
 Vault interacts with following OpenStack services:
   * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registered with Keystone which allows Vault and the existing OpenStack services interacting with Nova
@@ -16,10 +18,15 @@ Vault interacts with following OpenStack services:
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Horizon is designed to be expandable for the purpose of adding more features into OpenStack in the web-based interface. The Dashboard of Vault (vault-dashboard) is customized in Horizon to provide a web-based user interface for Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of Dashboard.
+Horizon is designed to be expandable for the purpose of adding more features into OpenStack in the web-based interface. The Dashboard of Vault (vault-dashboard) is customized in Horizon to provide a web-based user interface for Vault services. 
 
-<img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300">
-<img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300">
+<p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
+
+<p align="center">Figure 2: Dashboard of Vault with Vault tab</p>
+
+<p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="600" height="300" align="center"></p>
+
+<p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
 
  * The Dashboard of Vault is a custom Horizon dashboard in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in the Dashboard of Vault
