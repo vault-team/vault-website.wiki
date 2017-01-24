@@ -1,6 +1,6 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API, such as Nova RESTful API and Glance RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
+Each OpenStack service has its own RESTful API like Nova RESTful API and Glance RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
 <img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515">   
 
@@ -9,14 +9,15 @@ Vault interacts with following OpenStack services:
   * Nova: supports the deployment and management of virtual machines in OpenStack cloud. 
   * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during provisioning Nova instances. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Neutron: provides a variety of networking options for OpenStack cloud, such as router, firewall, DHCP server. Neutron provides networks and connectivities for the Nova instances
-  * Cinder: provides additional volume attachment on Nova instances. The volume could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. The virtual machine image could be written into the volume for the Nova instances to utilize as a bootable, persistent root volume
-  * Horizon: provides a web-based user interface to different OpenStack services such as Nova, Cinder and so on
-  * Trove: allows OpenStack users provisioning and managing database instances as needed. The database instance is a Nova instance running a database inside. An OpenStack user creates the database instance through Trove by providing some basic attributes like database type, database version and so on
+  * Cinder: provides persistent base storage or additional storage to Nova instances. The additional storage could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. 
+  * Horizon: provides a web-based interface for OpenStack administrators and users to manipulate various settings in OpenStack cloud. For example, the interface for OpenStack administrators enables viewing system information and adjusting quotas like RAM capacity, the interface for OpenStack user enables users to control their virtual machines, networking configurations and so on
+  * Trove: allows OpenStack users provisioning and managing database instances. Database instance is a Nova instance running a database inside. 
 
 Vault consists of eight main components:
 
 ## 1. Dashboard
-The Dashboard of Vault (vault-dashboard) is an implementation of OpenStack's Dashboard which provides a web-based user interface to Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left jpanel of Dashboard.
+Horizon is designed to be expandable for the purpose of adding more features into OpenStack in the web-based interface. The Dashboard of Vault (vault-dashboard) is customized in Horizon to provide a web-based user interface for Vault services. The Dashboard of Vault is compatible with Horizon, so the 'Vault' or 'Vault Admin' tab is shown up on the left panel of Dashboard.
+
  * The Dashboard of Vault is a custom Horizon dashboard in OpenStack cloud
  * OpenStack users with the 'vault' or 'admin' role are able to access Vault services in the Dashboard of Vault
  * In Dashboard of Vault, tenants send HTTP request to the API server of Vault through 'a' as shown in the above figure, the request result will be returned to the Dashboard of Vault to show the information of parallel database instances and tenants through 'a'
