@@ -7,13 +7,13 @@ Each OpenStack service has its own RESTful API like Nova RESTful API and Glance 
 <p align="center"> Figure 1: The architecture of the interaction between Vault, OpenStack and Trove</p>
 
 Vault interacts with following OpenStack services:
-  * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services interacting with Nova
+  * Keystone: authenticates tenants before accessing Vault and other OpenStack services as green paths shown in figure 1, for example, Keystone authenticates a tenant 'vault_team' for accessing Nova. Keystone also provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services interacting with Nova. 
   * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance from a tenant. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. 
   * Neutron: provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant assigning a floating IP addrss to a Nova instance.
   * Cinder: provides persistent base storage or additional storage to Nova instances. The additional storage could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. 
-  * Horizon: is a web-based dashboard that provides an interface for OpenStack administrators and users, for example, the interface for OpenStack administrators enables viewing system information and adjusting quotas like RAM capacity, the interface for OpenStack user enables users to control their virtual machines, networking configurations and so on
-  * Trove: allows OpenStack users provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside.
+  * Horizon: is a web-based dashboard that provides an interface for OpenStack administrators and users, for example, the interface for OpenStack administrators enables viewing system information and adjusting quotas like RAM capacity, the interface for tenants enables users to control their virtual machines, networking configurations and so on
+  * Trove: allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside.
 
 Vault consists of eight main components:
 
@@ -27,12 +27,13 @@ Horizon is designed to be expandable for the purpose of adding more features int
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="600" height="300" align="center"></p>
 
 <p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
- * OpenStack users with the 'vault' role are able to access Vault services through the Vault tab as shown in the figure 2. OpenStack administrators are able to access Vault services through the Vault Admin tab as shown in the figure 3. 
- * In Vault Dashboard, tenants send HTTP request to the API server of Vault through 'a' as shown in the above figure, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants through 'a'
+ * Tenants with the 'vault' role are able to access Vault services through the Vault tab as shown in the figure 2. OpenStack administrators are able to access Vault services through the Vault Admin tab as shown in the figure 3. 
+ * In Vault Dashboard, tenants send HTTP request with credentials to the API server of Vault through 'a' as shown in the above figure, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
 
 ## 2. API server
 The API server of Vault (vault-api) provides a RESTful API that supports JSON to provision and manage parallel database instances.
  * Vault can interact with Horizon web interface that Vault API receives the HTTP request from Vault Dashboard
+ * The API server authenticate against Keystone through 'b' to authorize tenants accessing the services of Vault
  * The API interface routes the request to Trove API for provisioning and managing parallel database instances through 'c'. If the request of creating a parallel database instance is received by Trove API, Trove API authenticates the request and sends the request onward into the message bus through 'd'. Trove Task Manager listens to the request from the message bus through 'e' and handles the parallel database creation operation with the API calls to Nova and Cinder through 'g' and 'f'. Nova locates the image in Glance to create the parallel database instance through 'h'
  * Receiving the HTTP request for the purpose of obtaining the information of tenants and parallel database instances, Vault API gets the information from the backend database of Vault through 'b' and returns the request result to Vault Dashboard through 'a'
 
