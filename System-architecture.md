@@ -7,13 +7,13 @@ Each OpenStack service has its own RESTful API like Nova RESTful API and Glance 
 <p align="center"> Figure 1: The architecture of the interaction between Vault, OpenStack and Trove</p>
 
 Vault interacts with following OpenStack services:
-  * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registered with Keystone which allows Vault and the existing OpenStack services interacting with Nova
-  * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance. Nova instance is a virtual machine that runs inside OpenStack cloud
+  * Keystone: provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services interacting with Nova
+  * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance from a tenant. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. 
-  * Neutron: provides a variety of networking options for OpenStack cloud, such as router, firewall, DHCP server. Neutron provides networks and connectivities for Nova instances
+  * Neutron: provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant assigning a floating IP addrss to a Nova instance.
   * Cinder: provides persistent base storage or additional storage to Nova instances. The additional storage could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. 
-  * Horizon: provides a web-based interface for OpenStack administrators and users to manipulate various settings in OpenStack cloud, for example, the interface for OpenStack administrators enables viewing system information and adjusting quotas like RAM capacity, the interface for OpenStack user enables users to control their virtual machines, networking configurations and so on
-  * Trove: allows OpenStack users provisioning and managing database instances. Database instance is a Nova instance running a database inside. 
+  * Horizon: is a web-based dashboard that provides an interface for OpenStack administrators and users, for example, the interface for OpenStack administrators enables viewing system information and adjusting quotas like RAM capacity, the interface for OpenStack user enables users to control their virtual machines, networking configurations and so on
+  * Trove: allows OpenStack users provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside.
 
 Vault consists of eight main components:
 
