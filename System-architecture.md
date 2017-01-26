@@ -7,7 +7,7 @@ Each OpenStack service has its own RESTful API so Vault interacts with OpenStack
 <p align="center"> Figure 1: The architecture of the interaction between Vault, OpenStack and Trove</p>
 
 Vault interacts with following OpenStack services:
-  * Keystone: authenticates tenants before accessing Vault and other OpenStack services as the service authentication paths (green paths) shown in Figure 1, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault. Keystone also provides the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services interacting with Nova. 
+  * Keystone: authenticates tenants before accessing Vault and other OpenStack services as the service authentication paths (green paths) shown in Figure 1, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault. Keystone also discovers the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services discovering and interacting with Nova. 
   * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance from a tenant. Nova instance is a virtual machine that runs inside OpenStack cloud
   * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. 
   * Neutron: provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance.
@@ -18,7 +18,7 @@ Vault interacts with following OpenStack services:
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Horizon is designed to be expandable for the purpose of adding more features into OpenStack in the web-based interface. Vault Dashboard (vault-dashboard) is customized and add to Horizon to provide a web-based user interface for Vault services. 
+Horizon is designed to be expandable for adding more features into OpenStack in the web-based interface. Vault Dashboard (vault-dashboard) is customized and added to Horizon in order to provide a web-based user interface for the services of Vault. 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
@@ -28,7 +28,7 @@ Horizon is designed to be expandable for the purpose of adding more features int
 
 <p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
  * Tenants with the 'vault' role are able to access Vault services through the Vault tab as shown in Figure 2. OpenStack administrators are able to access Vault services through the Vault Admin tab as shown in Figure 3. 
- * In Vault Dashboard, tenants send HTTP request with credentials to the API server of Vault through 'a' as shown in the above Figure, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
+ * Tenants send HTTP request with the authentication credentials to the API server of Vault through 'a' as shown in Figure 1, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
 
 ## 2. API server
 The API server of Vault (vault-api) provides a RESTful API that supports JSON to provision and manage parallel database instances.
