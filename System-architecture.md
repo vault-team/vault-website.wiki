@@ -2,7 +2,7 @@
 
 Each OpenStack service has its own RESTful API so Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="820" height="530" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="900" height="530" align="center"></p> 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
 
