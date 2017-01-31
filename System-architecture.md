@@ -2,13 +2,12 @@
 
 Each OpenStack service has its own RESTful API so Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/component_based_architecture.png" width="820" height="515" align="center"></p>   
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="820" height="530" align="center"></p> 
 
-<p align="center"> Figure 1: The architecture of the interaction between Vault, OpenStack and Trove</p>
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="820" height="515" align="center"></p> 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="515" align="center"></p> 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="515" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
+
 Vault interacts with following OpenStack services:
   * Keystone: authenticates tenants (i.e. OpenStack users with the 'vault' role) before accessing Vault and other OpenStack services as the service authentication paths (green paths) shown in Figure 1, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault. Keystone also discovers the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services discovering and interacting with Nova. 
   * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance from a tenant. Nova instance is a virtual machine that runs inside OpenStack cloud
