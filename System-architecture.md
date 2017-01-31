@@ -14,13 +14,12 @@ Vault interacts with following OpenStack services:
   * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. 
   * Neutron: provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance.
   * Cinder: provides persistent base storage or additional storage to Nova instances. The additional storage could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. 
-  * Horizon: is a web-based dashboard that provides an interface for OpenStack administrators (i.e. OpenStack users with the 'admin' role)  and tenants, for example, the interface for OpenStack administrators enables viewing system information and adjusting OpenStack default settings like RAM capacity and VCPUs quantity, the interface for tenants enables controlling their virtual machines, networking configurations and so on
   * Trove: allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside.
 
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Horizon is designed to be expandable for adding more features into OpenStack in the web-based interface. Vault Dashboard (vault-dashboard) is customized and added to Horizon in order to provide a web-based user interface for the services of Vault. 
+Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web-based user interface for Vault services. Horizon is a web-based dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and adjusting OpenStack default settings like RAM capacity and VCPUs quantity, the interface for tenants enables controlling their virtual machines, networking configurations and so on 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
@@ -29,7 +28,7 @@ Horizon is designed to be expandable for adding more features into OpenStack in 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="600" height="300" align="center"></p>
 
 <p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
- * Tenants are able to access Vault services through the Vault tab as shown in Figure 2. OpenStack administrators are able to access Vault services through the Vault Admin tab as shown in Figure 3. 
+ * Tenants are able to access Vault services through the Vault tab as shown in Figure 2. Service providers are able to access Vault services through the Vault Admin tab as shown in Figure 3. 
  * Tenants send HTTP request with the authentication credentials to the API server of Vault through 'a' as shown in Figure 1, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
 
 ## 2. API server
