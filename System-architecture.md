@@ -9,31 +9,32 @@ Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
-<p align="center">Figure 2: Dashboard of Vault with Vault tab</p>
+<p align="center">Figure 1: Dashboard of Vault with Vault tab</p>
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_admin_dashboard.png" width="600" height="300" align="center"></p>
 
-<p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
+<p align="center">Figure 2: Dashboard of Vault with Vault Admin tab</p>
 
- * Tenants are able to access Vault services through the Vault tab as shown in Figure 2. Service providers are able to access Vault services through the Vault Admin tab as shown in Figure 3. 
+ * Tenants are able to access Vault services through the Vault tab as shown in Figure 1. Service providers are able to access Vault services through the Vault Admin tab as shown in Figure 2. 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/dashboard.png" width="900" height="530"></p>
 
-<p align="center">Figure 4: Authentication process</p>
+<p align="center">Figure 3: Authentication process</p>
 
- * Tenants and service providers also need to provide authentication credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure. Keystone authenticates tenants and service providers before accessing Vault and other OpenStack services.
- * Tenants send HTTP request with the authentication credentials to the API server of Vault as shown in Figure 1, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
+ * Tenants and service providers also need to provide authentication credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure 3. Keystone authenticates the credentials of tenants or service providers before they access Vault and other OpenStack services.
+ * From the Figure 3, tenants send request of creating a parallel database instance with the authentication credentials to the API server of Vault. The API server of Vault authenticates the credentials with Keystone to permit accessing Vault services. 
+ * The information returned from the backend database of Vault will be displayed on Vault Dashboard to show the information about tenants and parallel database instances
 
 ## 2. API server
 The API server of Vault (vault-api) provides a RESTful API that enables other OpenStack services to interact with the services of Vault including provisioning and managing parallel database instances.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="900" height="530" align="center"></p> 
 
-<p align="center">Figure 5: Workflow of creating parallel database instances</p>
+<p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * The API server of Vault routes the request received from Vault Dashboard to Trove. Trove allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside. Specifically, the API server of Vault invokes the API server of Trove (trove-api) to create cluster as shown in the Figure 1, if the API server of Vault receives the request of creating a parallel database instance from Vault Dashboard. The API server of Vault authenticates the authentication credentials of the request against Keystone to permit access to the services of Vault, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault
+ * The API server of Vault routes the request received from Vault Dashboard to Trove. Trove allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside. Specifically, the API server of Vault invokes the API server of Trove (trove-api) to create cluster as shown in the Figure 4, if the API server of Vault receives the request of creating a parallel database instance from Vault Dashboard. The API server of Vault authenticates the authentication credentials of the request against Keystone to permit access to the services of Vault, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault
 
- * The API server of Trove authenticates the authentication credentials of the request with Keystone and makes the API call of creating a cluster (i.e. a set of Nova instances running a database inside) onward into the message bus. Trove Task Manager (trove-taskmanager) listens to the message bus and Trove Task Manager will be invoked to create cluster. Then, Trove Task Manager makes API call to Nova to create Nova instances, Nova supports the deployment and management of virtual machines in OpenStack cloud and the virtual machine running inside OpenStack cloud is a Nova instance. Trove Task Manager also makes API call to Cinder to create a persistent base storage and mounts the persistent base storage on Nova instances, Cinder provides persistent base storage or additional storage to Nova instances. Nova locates the virtual machine image in Glance to create Nova instances, Glance holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. Nova also requests Neutron to attach Nova instances to network, Neutron provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance. Trove Task Manager leaves prepare message in order to install and configure the database engine in cluster.
+ * The API server of Trove authenticates the credentials of the request with Keystone and makes the creating cluster API call (i.e. a set of Nova instances running a database inside) onward into the message bus. Trove Task Manager (trove-taskmanager) listens to the message bus and Trove Task Manager is invoked to create cluster. Then, Trove Task Manager makes API call to Nova to create Nova instances, Nova supports the deployment and management of virtual machines in OpenStack cloud and the virtual machine running inside OpenStack cloud is a Nova instance. Trove Task Manager also makes API call to Cinder to create a persistent base storage and mounts the persistent base storage on Nova instances, Cinder provides persistent base storage or additional storage to Nova instances. Nova locates the virtual machine image in Glance to create Nova instances, Glance holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. Nova also requests Neutron to attach Nova instances to network, Neutron provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance. Trove Task Manager leaves prepare message in order to install and configure the database engine in cluster.
 
  * The API server of Vault is able to handle the request of obtaining the information of tenants and parallel database instances. The API server of Vault gets the information from the backend database of Vault and returns the request result to Vault Dashboard through
 
@@ -42,7 +43,7 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 
-<p align="center">Figure 6: Workflow of consolidation</p>
+<p align="center">Figure 5: Workflow of consolidation</p>
 
  * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault
 
@@ -77,7 +78,7 @@ Query Router (vault-queryrouter) routes tenants’ query to the available parall
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
 
-<p align="center">Figure 7: Workflow of query execution</p>
+<p align="center">Figure 6: Workflow of query execution</p>
 
  * Vault Driver (vault-driver) is a JDBC driver implementation which enables a JDBC application to interact with the parallel database.
  * Vault Driver enables database users to establish the JDBC connection for opening database connection and interacting with it by sending SQL statements
