@@ -16,13 +16,20 @@ Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web
 <p align="center">Figure 3: Dashboard of Vault with Vault Admin tab</p>
 
  * Tenants are able to access Vault services through the Vault tab as shown in Figure 2. Service providers are able to access Vault services through the Vault Admin tab as shown in Figure 3. 
- * Tenants and service providers also need to provide authentication credentials to Horizon and the credentials will be validated with Keystone. Keystone authenticates tenants and service providers before accessing Vault and other OpenStack services.
+
+<p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/dashboard.png" width="900" height="530"></p>
+
+<p align="center">Figure 4: Authentication process</p>
+
+ * Tenants and service providers also need to provide authentication credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure. Keystone authenticates tenants and service providers before accessing Vault and other OpenStack services.
  * Tenants send HTTP request with the authentication credentials to the API server of Vault as shown in Figure 1, the request result will be returned to Vault Dashboard to show the information of parallel database instances and tenants
 
 ## 2. API server
 The API server of Vault (vault-api) provides a RESTful API that enables other OpenStack services to interact with the services of Vault including provisioning and managing parallel database instances.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="900" height="530" align="center"></p> 
+
+<p align="center">Figure 5: Workflow of creating parallel database instances</p>
 
  * The API server of Vault routes the request received from Vault Dashboard to Trove. Trove allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside. Specifically, the API server of Vault invokes the API server of Trove (trove-api) to create cluster as shown in the Figure 1, if the API server of Vault receives the request of creating a parallel database instance from Vault Dashboard. The API server of Vault authenticates the authentication credentials of the request against Keystone to permit access to the services of Vault, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault
 
@@ -34,6 +41,8 @@ The API server of Vault (vault-api) provides a RESTful API that enables other Op
 Tenant Activity Monitor (vault-tam) collects the query logs of the parallel database to derive the activities of Tenant PDB and monitor the SLA guarantee violation of the consolidated Tenant PDB group. The consolidated Tenant PDB group is composed of more than one [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) which belong to the same group after executing consolidation. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
+
+<p align="center">Figure 6: Workflow of consolidation</p>
 
  * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault
 
@@ -67,6 +76,8 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
+
+<p align="center">Figure 7: Workflow of query execution</p>
 
  * Vault Driver (vault-driver) is a JDBC driver implementation which enables a JDBC application to interact with the parallel database.
  * Vault Driver enables database users to establish the JDBC connection for opening database connection and interacting with it by sending SQL statements
