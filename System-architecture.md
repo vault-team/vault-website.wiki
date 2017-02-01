@@ -21,8 +21,8 @@ Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web
 
 <p align="center">Figure 3: Authentication process</p>
 
- * Tenants and service providers also need to provide authentication credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure 3. Keystone authenticates the credentials of tenants or service providers before they access Vault and other OpenStack services.
- * From the Figure 3, tenants send request of creating a parallel database instance with the authentication credentials to the API server of Vault. The API server of Vault authenticates the credentials with Keystone to permit accessing Vault services. 
+ * Tenants and service providers also need to provide credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure 3. Keystone authenticates the credentials of tenants or service providers before they access Vault and other OpenStack services.
+ * From the Figure 3, tenants send request of creating a parallel database instance with the authentication credentials to Vault. More specifically, the API server of Vault receives the request and credentials and then authenticates the credentials with Keystone to permit accessing Vault services. 
  * The information returned from the backend database of Vault will be displayed on Vault Dashboard to show the information about tenants and parallel database instances
 
 ## 2. API server
