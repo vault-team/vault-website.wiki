@@ -70,8 +70,8 @@ Deployment Master (vault-dm) follows the deployment plan obtained from Deploymen
 ## 6. Deployment Master Scheduler
 Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
- *  After examining the existence of the action conflict between Query Router and Deployment Master, the migration job will be executed if no action conflict is detected. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
+ * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing' as shown in the Figure 5
+ *  After examining the existence of the action conflict between Query Router and Deployment Master, the migration job will be executed if no action conflict is detected, for example, the migration action of PDBCopy is available for execution and then Deployment Master Scheduler sends the migration action of PDBCopy to the available cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status for the next attempt
 
 ## 7. Query Router
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
