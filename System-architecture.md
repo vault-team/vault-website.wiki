@@ -2,15 +2,8 @@
 
 Each OpenStack service has its own RESTful API so Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
-
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
-
 Vault interacts with following OpenStack services:
-  * Nova: supports the deployment and management of virtual machines in OpenStack cloud. For example, Nova creates an instance in OpenStack cloud after receiving the request of creating a Nova instance from a tenant. Nova instance is a virtual machine that runs inside OpenStack cloud
-  * Glance: holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. 
-  * Neutron: provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance.
-  * Cinder: provides persistent base storage or additional storage to Nova instances. The additional storage could be attached or detached from the Nova instance to adjust the disk space of the Nova instance. 
+
   * Trove: allows tenants provisioning and managing database instances in OpenStack cloud. Database instance is a Nova instance running a database inside, for example, Vertica database instance is a Nova instance running a Vertica database inside.
 
 Vault consists of eight main components:
@@ -33,16 +26,20 @@ Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web
 ## 2. API server
 The API server of Vault (vault-api) provides a RESTful API that enables other OpenStack services to interact with the services of Vault including provisioning and managing parallel database instances.
 
- * Horizon web interface can interact with the Vault services by sending HTTP request to the API server of Vault
- * The API server authenticates the authentication credentials of the HTTP request against Keystone to permit access to the services of Vault, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault
+ * Horizon web interface interacts with the Vault services by sending request to the API server of Vault
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="900" height="530" align="center"></p> 
- * The API server of Vault routes the request to Trove API (trove-api) for provisioning and managing parallel database instances through 'd'. If the request of creating a parallel database instance (i.e. a set of Nova instances running a database inside) is sent to Trove API, Trove API authenticates the authentication request of the request and sends the request onward into the message bus through 'e'. Trove Task Manager (trove-taskmanager) listens to the request from the message bus through 'f'. Keystone also discovers the endpoints of OpenStack services to allow the interaction between Vault and the existing OpenStack services. An endpoint is a URL that could be used to access a service in OpenStack, for example, 'http://127.0.0.1:35357' is an endpoint of Nova registering with Keystone which allows Vault and the existing OpenStack services discovering and interacting with Nova. Then, Trove Task Manager makes API calls to Nova and Cinder to create Nova instances and a persistent base storage through 'h', 'g' and then mounts the persistent base storage on Nova instances. Nova locates the virtual machine image in Glance to create Nova instances through 'i' and requests Neutron to attach Nova instances to networks through 'j'
 
- * The API server of Vault is able to handle the request of obtaining the information of tenants and parallel database instances. The API server of Vault gets the information from the backend database of Vault through 'c' and returns the request result to Vault Dashboard through 'a'
+ * The API server of Vault routes the request to the API server of Trove (trove-api) for provisioning and managing parallel database instances. From the figure 1, if the API server of Vault receives the request of creating a parallel database instance from Vault Dashboard. The API server of Vault authenticates the authentication credentials of the request against Keystone to permit access to the services of Vault, for example, a tenant called 'vault_team' requests for the services of Vault, Keystone authenticates the credentials of the tenant and permits access to the services of Vault
+
+ * The API server of Trove authenticates the authentication credentials of the request with Keystone and makes the API call of creating a cluster (i.e. a set of Nova instances running a database inside) onward into the message bus. Trove Task Manager (trove-taskmanager) listens to the message bus and Trove Task Manager will be invoked to create cluster. Then, Trove Task Manager makes API call to Nova to create Nova instances, Nova supports the deployment and management of virtual machines in OpenStack cloud and the virtual machine running inside OpenStack cloud is a Nova instance. Trove Task Manager also makes API call to Cinder to create a persistent base storage and mounts the persistent base storage on Nova instances, Cinder provides persistent base storage or additional storage to Nova instances. Nova locates the virtual machine image in Glance to create Nova instances, Glance holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. Nova also requests Neutron to attach Nova instances to network, Neutron provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance. Trove Task Manager leaves prepare message in order to install and configure the database engine in cluster.
+
+ * The API server of Vault is able to handle the request of obtaining the information of tenants and parallel database instances. The API server of Vault gets the information from the backend database of Vault and returns the request result to Vault Dashboard through
 
 ## 3. Tenant Activity Monitor
 Tenant Activity Monitor (vault-tam) collects the query logs of the parallel database to derive the activities of Tenant PDB and monitor the SLA guarantee violation of the consolidated Tenant PDB group. The consolidated Tenant PDB group is composed of more than one [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) which belong to the same group after executing consolidation. 
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 
  * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault through 'k'. 
 
@@ -74,6 +71,9 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
 
 ## 7. Query Router
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
+
  * Vault Driver (vault-driver) is a JDBC driver implementation which enables a JDBC application to interact with the parallel database.
  * Vault Driver enables database users to establish the JDBC connection for opening database connection and interacting with it by sending SQL statements through 'w'
 
