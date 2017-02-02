@@ -63,10 +63,10 @@ Deployment Advisor (vault-da) generates deployment plan based on the activities 
  * The deployment plan is transferred to Deployment Master for execution
 
 ## 5. Deployment Master
-Deployment Master (vault-dm) follows the deployment plan obtained from Deployment Advisor. It creates parallel database instances and deploy tenants onto the existing or newly created parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
- * According to the deployment plan, it generates a series of migration actions (i.e. PDBCreation, PDBCopy and TenantPDBDataMovement). The migration actions deploy tenants onto the parallel database instances following the deployment plan
+Deployment Master (vault-dm) executes the deployment plan obtained from Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
+ * According to the deployment plan, Deployment Master invokes the API server of Trove to create cluster as mentioned in the previous section of API server
+ * According to the deployment plan, Deployment Master generates a series of migration actions (i.e. PDBCreation, PDBCopy and TenantPDBDataMovement). The migration actions deploy tenants onto the parallel database instances following the deployment plan
  * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. Therefore they will be appended to the job queue and will be executed and managed by Deployment Master Scheduler. The backend database of Vault is used to act as a job queue for managing database actions and migration actions
- * According to the deployment plan, Deployment Master invokes the API server of Trove to create cluster as mentioned in the section of API server
 
 ## 6. Deployment Master Scheduler
 Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
