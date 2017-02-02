@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants. The interface enables service providers configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage. The interface also enables tenants provisioning virtual machines, managing their virtual machines and so forth.
+Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants. The interface enables service providers configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage. The interface also enables tenants provisioning and managing virtual machines.
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
@@ -35,9 +35,9 @@ The API server of Vault (vault-api) provides a RESTful API that enables other Op
  * The API server of Vault authenticates the request and routes the request received from Vault Dashboard to Trove. Trove allows tenants provisioning and managing database instances in OpenStack cloud and database instance is a database running inside a virtual machine. For example, Vertica database instance is a Vertica database running inside a virtual machine. Specifically, the API server of Vault invokes the API server of Trove (trove-api) to create cluster as shown in the Figure 4. 
  * The API server of Trove authenticates the credentials of the request with Keystone and makes the creating cluster API call onward into the message bus.
  * Trove Task Manager (trove-taskmanager) which listens to the message bus will be invoked to create cluster.  
-  * Trove Task Manager makes API call to Nova to create cluster which is a group of Nova instances, Nova supports the deployment and management of virtual machines in OpenStack cloud. The virtual machine running inside OpenStack cloud is called Nova instance
-  * Trove Task Manager also makes API call to Cinder to create a persistent base storage and mount the persistent base storage on Nova instances. Cinder provides persistent base storage or additional storage to Nova instances. 
- * Nova locates the virtual machine image in Glance to create Nova instances, Glance holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating Nova instances. Nova also requests Neutron to attach Nova instances to network, Neutron provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a Nova instance. 
+  * Trove Task Manager makes API call to Nova to create cluster which is a group of virtual machines, Nova supports the deployment and management of virtual machines in OpenStack cloud.
+  * Trove Task Manager also makes API call to Cinder to create a persistent base storage and mount the persistent base storage on virtual machines. Cinder provides persistent base storage or additional storage to virtual machines. 
+ * Nova locates the virtual machine image in Glance to create virtual machines, Glance holds the virtual machine image which typically is a qcow2, ISO or img file. The virtual machine image contains an operating system, so Glance delivers the virtual machine image to Nova during creating virtual machines. Nova also requests Neutron to attach virtual machines to network, Neutron provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server. For example, Neutron enables a tenant to assign a floating IP address to a virtual machine. 
  * Trove Task Manager leaves prepare message to message bus. Trove Guest Agent listens to the prepare message to install and configure the database engine in the cluster and the parallel database instance is created.
 
  * The API server of Vault is able to handle the request of obtaining the information of tenants and parallel database instances. The API server of Vault gets the information from the backend database of Vault and returns the request result to Vault Dashboard
@@ -57,15 +57,15 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
- * The activities of Tenant PDB is a list which reflects the query status of each Tenant PDB at those epochs. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
+ * The activities of Tenant PDB reflect the query status of each Tenant PDB at those epochs. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
  * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of each Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
  * The deployment plan identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
- * The deployment plan is transferred to Deployment Master for execution
+ * The deployment plan is created and transferred to Deployment Master for execution
 
 ## 5. Deployment Master
 Deployment Master (vault-dm) executes the deployment plan obtained from Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
  * According to the deployment plan, Deployment Master invokes the API server of Trove to create cluster as mentioned in the previous section of API server
- * According to the deployment plan, Deployment Master generates a series of migration actions (i.e. PDBCreation, PDBCopy and TenantPDBDataMovement). The migration actions deploy tenants onto the parallel database instances following the deployment plan
+ * According to the deployment plan, Deployment Master generates a series of migration actions like PDBCreation, PDBCopy and TenantPDBDataMovement (More details about migration actions will be discussed [here](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)). The migration actions deploy tenants onto the parallel database instances following the deployment plan
  * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. Therefore they will be appended to the job queue and will be executed and managed by Deployment Master Scheduler. The backend database of Vault is used to act as a job queue for managing database actions and migration actions
 
 ## 6. Deployment Master Scheduler
