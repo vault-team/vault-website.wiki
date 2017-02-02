@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of eight main components:
 
 ## 1. Dashboard
-Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage, the interface for tenants enables provisioning virtual machines, manipulating their virtual machines and so on 
+Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage, the interface for tenants enables provisioning virtual machines, managing their virtual machines and so on 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
