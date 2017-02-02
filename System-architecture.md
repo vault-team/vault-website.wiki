@@ -15,7 +15,7 @@ Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based use
 
 <p align="center">Figure 2: Dashboard of Vault with Vault Admin tab</p>
 
- * Tenants are able to access Vault services through the Vault tab as shown in Figure 1. Service providers are able to access Vault services through the Vault Admin tab as shown in Figure 2. 
+ * Tenants are able to access Vault services through the Vault tab as shown in the Figure 1. Service providers are able to access Vault services through the Vault Admin tab as shown in the Figure 2. 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/dashboard.png" width="900" height="530"></p>
 
@@ -52,11 +52,12 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
  * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault
   * The query logs derive the activities of each Tenant PDB. The activities of each Tenant PDB is transferred to Deployment Advisor for generating deployment plan
   * From the query logs of parallel databases, the consolidated Tenant PDB groups which violate the SLA guarantee are obtained. Tenant Activity Monitor executes re-consolidation on those groups before the next consolidation period executed by Deployment Master. 
-  * Tenant Activity Monitor re-consolidates the Tenant PDB group by sending command to Trove API. The command is used to create parallel database instances to hold the removed Tenant PDBs from the group until the SLA guarantee of the group is recovered. The migration action will be appended to the backend database of Vault for execution. The information of tenants and parallel database instances will be updated in the backend database of Vault after executing re-consolidation
+ * Tenant Activity Monitor re-consolidates the Tenant PDB group by invoking Trove API to create cluster as mentioned in the previous section of API server. It also appends the migration actions to the backend database of Vault to deploy tenants onto the newly created cluster. Therefore, the SLA guarantee of all consolidated Tenant PDB groups are met
+ * The information of tenants and parallel database instances will be updated in the backend database of Vault after executing re-consolidation
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
- * The activities of Tenant PDB is a list which reflects the query status of each Tenant PDB at each epoch. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
+ * The activities of Tenant PDB is a list which reflects the query status of each Tenant PDB at those epochs. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
  * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of each Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
  * The deployment plan identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
  * The deployment plan is transferred to Deployment Master for execution
