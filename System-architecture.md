@@ -1,8 +1,8 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API so Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
 
-Vault consists of eight main components:
+Vault consists of eight main components and the following sections describe how Vault interacts with those existing OpenStack services:
 
 ## 1. Dashboard
 Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web-based user interface for Vault services. Horizon is a web-based dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and adjusting OpenStack default settings like RAM capacity and VCPUs quantity, the interface for tenants enables controlling their virtual machines, networking configurations and so on 
