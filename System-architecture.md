@@ -57,11 +57,10 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
 
 ## 4. Deployment Advisor
 Deployment Advisor (vault-da) generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
- * The query status of each Tenant PDB at each epoch is derived from the statistics. Tenant PDB is analyzed individually to produce the list of Tenant PDB which reflects the query status of Tenant PDB on each epoch. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
- * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of that Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
- * Consolidates Tenant PDBs into groups based on the statistics obtained from Tenant Activity Monitor and a new list of Tenant PDB group is generated
- * The deployment plan is generated from the statistics and it identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
- * The deployment plan is transferred to Deployment Master for the plan execution
+ * The activities of Tenant PDB is a list which reflects the query status of each Tenant PDB at each epoch. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
+ * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of each Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
+ * The deployment plan identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
+ * The deployment plan is transferred to Deployment Master for execution
 
 ## 5. Deployment Master
 Deployment Master (vault-dm) follows the deployment plan obtained from Deployment Advisor to start the parallel database instance and deploy tenants onto them as shown in the Figure 5. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
