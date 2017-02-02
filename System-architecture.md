@@ -1,11 +1,11 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections describe more about how Vault interacts with the existing OpenStack services.
 
-Vault consists of eight main components and the following sections describe how Vault interacts with those existing OpenStack services:
+Vault consists of eight main components:
 
 ## 1. Dashboard
-Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web-based user interface for Vault services. Horizon is a web-based dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and adjusting OpenStack default settings like RAM capacity and VCPUs quantity, the interface for tenants enables controlling their virtual machines, networking configurations and so on 
+Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants, for example, the interface for service providers enables viewing system information and configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage, the interface for tenants enables provisioning virtual machines, manipulating their virtual machines and so on 
 
 <p align="center"><img src="https://github.com/vault-team/vault-website/blob/master/guide_img/vault_dashboard.png" width="600" height="300"></p>
 
@@ -22,11 +22,11 @@ Vault Dashboard (vault-dashboard) is built on OpenStack Horizon to provide a web
 <p align="center">Figure 3: Authentication process</p>
 
  * Tenants and service providers also need to provide credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure 3. Keystone authenticates the credentials of tenants or service providers before they access Vault and other OpenStack services.
- * From the Figure 3, tenants send request of creating a parallel database instance with the authentication credentials to Vault. More specifically, the API server of Vault receives the request and credentials and then authenticates the credentials with Keystone to permit accessing Vault services. 
- * The information returned from the backend database of Vault will be displayed on Vault Dashboard to show the information about tenants and parallel database instances
+ * From the Figure 3, a tenant sends a request of creating a parallel database instance with the authentication credentials to Vault. More specifically, the API server of Vault receives the request with credentials and then authenticates the credentials with Keystone to permit the tenant accessing Vault services. 
+ * The information returned from the backend database of Vault will be displayed on Vault Dashboard to show the information about tenants and parallel database instances as shown in the Figure 1 and 2.
 
 ## 2. API server
-The API server of Vault (vault-api) provides a RESTful API that enables other OpenStack services to interact with the services of Vault including provisioning and managing parallel database instances.
+The API server of Vault (vault-api) provides a RESTful API that enables other OpenStack services to interact with  Vault for the purpose of provisioning and managing parallel database instances.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="900" height="530" align="center"></p> 
 
