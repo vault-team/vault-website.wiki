@@ -3,6 +3,14 @@
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections describe more about how Vault interacts with the existing OpenStack services.
 
 Vault consists of eight main components:
+ * Dashboard: is built on OpenStack's Horizon to provide a web-based user interaface for service providers and tenants.
+ * API Server: is a entry point of Vault which enables other OpenStack services to interact with  Vault.
+ * Tenant Activty Monitor: collects the query logs of the parallel database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)). It also monitors the SLA guarantee violation of the consolidated Tenant PDB group. The consolidated Tenant PDB group is composed of more than one Tenant PDB which belong to the same group after executing consolidation
+ * Deployment Advisor: generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor
+ * Deployment Master: executes the deployment plan obtained from Deployment Advisor
+ * Deployment Master Scheduler: manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master.
+ * Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster
+ * Query Router Scheduler: manage the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Query Router and Deployment Master
 
 ## 1. Dashboard
 Vault Dashboard (vault-dashboard) is built on Horizon to provide a web-based user interface for Vault services. Horizon is a web-based OpenStack's Dashboard that provides an interface for service providers and tenants. The interface enables service providers configuring OpenStack environment settings like setting tenant quotas on CPU and memory usage. The interface also enables tenants provisioning and managing virtual machines.
