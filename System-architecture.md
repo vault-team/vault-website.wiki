@@ -31,9 +31,13 @@ Three workflows of the interaction between Vault, Trove and OpenStack are (1) cr
 
 ## 2. Consolidation
 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
+<p align="center">Figure 5: Workflow of consolidation</p>
+
 ## 3. Query Routing
 
-
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
+<p align="center">Figure 6: Workflow of query execution</p>
 
 
 ## API server
@@ -50,10 +54,6 @@ Three workflows of the interaction between Vault, Trove and OpenStack are (1) cr
 
 ## Tenant Activity Monitor
 Tenant Activity Monitor (vault-tam) collects the query logs of the parallel database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)). It also monitors the SLA guarantee violation of the consolidated Tenant PDB group. The consolidated Tenant PDB group is composed of more than one Tenant PDB which belong to the same group after executing consolidation. 
-
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
-
-<p align="center">Figure 5: Workflow of consolidation</p>
 
  * Tenant Activity Monitor collects the query logs of the parallel database from the backend database of Vault
   * The query logs derive the activities of each Tenant PDB. The activities of each Tenant PDB is transferred to Deployment Advisor for generating deployment plan
@@ -82,10 +82,6 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
 
 ## Query Router
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
-
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
-
-<p align="center">Figure 6: Workflow of query execution</p>
 
  * Vault Driver (vault-driver) is a JDBC driver implementation which enables database users' JDBC application to interact with the parallel database.
  * Vault Driver enables database users to establish database connection and interact with it by sending SQL statements
