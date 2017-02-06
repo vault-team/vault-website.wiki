@@ -3,11 +3,11 @@
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with the existing OpenStack services.
 
 Vault consists of eight main components:
- * Dashboard: Vault's Dashboard is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
+ * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: is used to store the information about tenants and parallel database instances. It also takes the responsibility to act as a job queue to manage the migration action and database action.
+ * Backend Database: stores the information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a job queue to hold migration actions and database actions for batch processing.
 
- * API Server: is an entry point of Vault which enables other OpenStack services to interact with  Vault.
+ * API Server: is an entry point of Vault which autenticates the credentials of tenants and service providers. Vault's API Server enables other OpenStack services to interact with Vault.
 
  * Tenant Activity Monitor: collects the query logs of the parallel database from Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)). These information will be passed to Deployment Advisor for further processing.
 
@@ -15,7 +15,7 @@ Vault consists of eight main components:
 
  * Deployment Master: executes the deployment plan received from Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances following the deployment plan.
 
- * Deployment Master Scheduler: determines how to dispatch the migration jobs from the job queue. The [database transfer](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-transfer) and [database replication](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-replication) are the migration actions for consolidation execution according to the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master.
+ * Deployment Master Scheduler: determines how to dispatch the migration jobs from the job queue. The [database transfer](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-transfer) and [database replication](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-replication) are the migration actions for consolidation execution according to the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master.maintains the queue as the pool of jobs available for it to run.
 
  * Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster
 
