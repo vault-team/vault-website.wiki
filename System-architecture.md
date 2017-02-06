@@ -21,7 +21,7 @@ Vault consists of eight main components:
 
  * Query Router Scheduler: maintains the job queue as the pool of database actions available for it to run. A database action may induce the conflict with another database action or migration action. Vault's Query Router Scheduler examines the available database aciton that could be executed to avoid the action conflict.
 
-Three workflows of the interaction between Vault, Trove and OpenStack are (1) create parallel database instances, (2) consolidation and (3) query routing
+Three workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) create parallel database instances, (2) consolidation and (3) query routing.
 
 ## 1. Create parallel database instances
 
