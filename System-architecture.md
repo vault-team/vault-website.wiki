@@ -3,7 +3,7 @@
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with the existing OpenStack services.
 
 Vault consists of eight main components:
- * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface to access, provision the resources the cloud-based resources). Through Vault's Dashboard, service providers and tenants can monitor, provisioning and manage the parallel database instances.
+ * Dashboard: Vault's Dashboard is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
  * Backend Database: is used to store the information about tenants and parallel database instances. It also takes the responsibility to act as a job queue to manage the migration action and database action.
 
