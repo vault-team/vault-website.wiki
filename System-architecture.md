@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of eight main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a FIFO (First In, First Out) job queue to hold and schedule migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for execution.
+ * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for execution.
 
  * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables Vault to interact with other OpenStack services.
 
