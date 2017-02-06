@@ -7,19 +7,19 @@ Vault consists of eight main components:
 
  * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a job queue to hold and schedule migration actions (actions for consolidating tenants) and database actions (actions for updating the parallel database) for execution.
 
- * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables other OpenStack services to interact with Vault.
+ * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables Vault to interact with other OpenStack services.
 
- * Tenant Activity Monitor: collects the query logs of the parallel database from Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)). These information will be passed to Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which ). The activities of Tenant PDB, replication factor and the performance SLA guarantee will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
+ * Deployment Advisor: generates deployment plan based on the information obtained from Vault's Tenant Activity Monitor. Deployment plan
 
- * Deployment Master: executes the deployment plan received from Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances following the deployment plan.
+ * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances following the deployment plan.
 
- * Deployment Master Scheduler: determines how to dispatch the migration jobs from the job queue. The [database transfer](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-transfer) and [database replication](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-replication) are the migration actions for consolidation execution according to the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master.maintains the queue as the pool of jobs available for it to run.
+ * Deployment Master Scheduler: determines how to dispatch the migration jobs from the job queue. The [database transfer](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-transfer) and [database replication](https://github.com/vault-team/vault-website/wiki/Vault-migration-model#database-replication) are the migration actions for consolidation execution according to the deployment plan. Both migration actions may induce the conflict between the actions of Vault's Query Router and Vault's Deployment Master. Vault's Deployment Master Scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Vault's Query Router and Vault's Deployment Master.maintains the queue as the pool of jobs available for it to run.
 
  * Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster
 
- * Query Router Scheduler: manages the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Query Router and Deployment Master
+ * Query Router Scheduler: manages the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Vault's Query Router and Vault's Deployment Master
 
 Three workflows of the interaction between Vault, Trove and OpenStack are (1) create parallel database instances, (2) consolidation and (3) query routing
 
