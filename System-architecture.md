@@ -11,7 +11,7 @@ Vault consists of eight main components:
 
  * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan based on the information obtained from Vault's Tenant Activity Monitor. The deployment plan includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
+ * Deployment Advisor: generates deployment plan based on the activities of Tenant PDB, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures tenants can still meet their SLA for a P% after consolidation). The deployment plan includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
  * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances following the deployment plan.
 
