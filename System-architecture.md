@@ -9,7 +9,7 @@ Vault consists of eight main components:
 
  * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables Vault to interact with other OpenStack services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The activities of Tenant PDB, replication factor and the performance SLA guarantee will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan based on the information obtained from Vault's Tenant Activity Monitor. The deployment plan includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
@@ -56,7 +56,6 @@ Tenant Activity Monitor (vault-tam) collects the query logs of the parallel data
  * The information of tenants and parallel database instances will be updated in Vault's backend database after executing re-consolidation
 
 Deployment Advisor (vault-da) generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
- * The activities of Tenant PDB reflect the query status of each Tenant PDB at those epochs. The query status can be defined as 0 to represents that Tenant PDB is inactive in this epoch. The query status is defined as 1 when Tenant PDB is active in this epoch.
  * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of each Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
  * The deployment plan identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
  * The deployment plan is created and transferred to Deployment Master for execution
