@@ -5,13 +5,13 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of eight main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a job queue to hold and schedule migration actions (actions for consolidating tenants) and database actions (actions for updating the parallel database) for execution.
+ * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a job queue to hold and schedule migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for execution.
 
  * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables Vault to interact with other OpenStack services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which ). The activities of Tenant PDB, replication factor and the performance SLA guarantee will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The activities of Tenant PDB, replication factor and the performance SLA guarantee will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan based on the information obtained from Vault's Tenant Activity Monitor. Deployment plan
+ * Deployment Advisor: generates deployment plan based on the information obtained from Vault's Tenant Activity Monitor. The deployment plan includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
  * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances following the deployment plan.
 
