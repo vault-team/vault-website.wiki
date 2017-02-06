@@ -25,7 +25,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 
 ## 1. Create parallel database instances
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="600" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
  * Tenants and service providers also need to provide credentials to login Horizon and the credentials will be validated with Keystone as shown in the Figure 3. Keystone authenticates the credentials of tenants or service providers before they access Vault and other OpenStack services.
