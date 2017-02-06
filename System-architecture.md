@@ -71,8 +71,11 @@ Deployment Master Scheduler (vault-dmscheduler) is used to manage the migration 
 
 ## 3. Query Routing
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/query.png" width="820" height="430" align="center"></p> 
-<p align="center">Figure 6: Workflow of query execution</p>
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
+<p align="center">Figure 6: Workflow of SQL Insert query execution</p>
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
+<p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
 Query Router (vault-queryrouter) routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
 
