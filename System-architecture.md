@@ -62,12 +62,13 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
  * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's Backend Database for the next inspection attempt
 
 ## 3. Query Routing
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
+<p align="center">Figure 6: Workflow of SQL Select query execution</p>
+
+ * The SQL Select statement is sent to the parallel database instance directly for query execution and recorded the query history into Vault's backend database
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
-
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
-<p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
 Query Router routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster.
 
@@ -78,8 +79,7 @@ Query Router connects to the available parallel database instance(s) in response
  * Stores and manages the connection id of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
  * To decide which parallel database instance should be connected, the number of query executing on each parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
 
-Query Router is responsible for handling different types of SQL statements sent from database users. Query Router is able to redirect the query to the available parallel database instance(s) as shown in the Figure 6
- * The SQL Select statement is sent to the parallel database instance directly for query execution and recorded the query history into Vault's backend database
+Query Router is responsible for handling different types of SQL statements sent from database users. Query Router is able to redirect the query to the available parallel database instance(s)
  * The SQL non-Select statement will be appended to the job queue and will be executed by Query Router Scheduler (vault-qrscheduler)
 
 Query Router Scheduler is used to manage the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
