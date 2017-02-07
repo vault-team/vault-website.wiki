@@ -3,7 +3,7 @@
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with the existing OpenStack services.
 
 Vault consists of eight main components:
- * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
+ * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
  * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
 
@@ -28,9 +28,9 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * Tenants and service providers need to provide authentication credentials to login Vault's Horizon and the credentials will be validated against [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials before accessing Vault and other OpenStack services). 
+ * Tenants and service providers need to provide authentication credentials to access OpenStack's Horizon. The credentials will be validated against [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials for using the service of Vault, Trove and OpenStack) to permit login to OpenStack's Horizon. 
 
- * A tenant sends a request of creating a parallel database instance with the authentication credentials to Vault. More specifically, Vault's API Server receives the request with credentials and then authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Vault's API server routes the request received from Vault's Dashboard to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud). Database instance is a database running inside a virtual machine. For example, Vertica database instance is a Vertica database running inside a virtual machine. Specifically, the API server of Vault invokes the API server of Trove to create cluster. 
+ * A tenant sends a request of creating a parallel database instance to Vault through the OpenStack's Horizon. More specifically, Vault's API Server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Vault's API server routes the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud). Database instance is a database running inside a virtual machine. Specifically, the API server of Vault invokes the API server of Trove to create cluster. 
 
  * Trove's API server authenticates the credentials of the request against OpenStack's Keystone and makes the creating cluster API call onward into the Trove's message bus.
  * Trove's Task Manager which listens to Trove's message bus will be invoked to create cluster.  
@@ -44,28 +44,20 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 ## 2. Consolidation
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
-<p align="center">Figure 5: Workflow of consolidation</p>
+<p align="center">Figure 5: Workflow of consolidation</p> 
 
-Tenant Activity Monitor collects the query logs of the parallel database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)). It also monitors the SLA guarantee violation of the consolidated Tenant PDB group. The consolidated Tenant PDB group is composed of more than one Tenant PDB which belong to the same group after executing consolidation. 
+ * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and transferred to Vault's Deployment Advisor.
 
- * Tenant Activity Monitor collects the query logs of the parallel database from Vault's backend database 
-  * The query logs derive the activities of each Tenant PDB. The activities of each Tenant PDB is transferred to Deployment Advisor for generating deployment plan
-  * From the query logs of parallel databases, the consolidated Tenant PDB groups which violate the SLA guarantee are obtained. Tenant Activity Monitor executes re-consolidation on those groups before the next consolidation period executed by Deployment Master. 
- * Tenant Activity Monitor re-consolidates the Tenant PDB group by invoking Trove API to create cluster as mentioned in the previous section of API server. It also appends the migration actions to Vault's backend database to deploy tenants onto the newly created cluster. Therefore, the SLA guarantee of all consolidated Tenant PDB groups are met
- * The information of tenants and parallel database instances will be updated in Vault's backend database after executing re-consolidation
+ * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
-Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee obtained from Tenant Activity Monitor.
- * Deployment Advisor finds the time percentage of the maximum number of active Tenant PDB of each Tenant PDB group, so Deployment Advisor can decide which Tenant PDB group need to be consolidated
- * The deployment plan identifies how Tenant PDBs consolidates into groups. Each Tenant PDB group will be decided to deploy on which parallel database instances. 
- * The deployment plan is created and transferred to Deployment Master for execution
-Deployment Master (vault-dm) executes the deployment plan obtained from Deployment Advisor. It creates parallel database instances and deploys tenants onto the existing or newly created parallel database instances. Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
- * According to the deployment plan, Deployment Master invokes the API server of Trove to create cluster as mentioned in the previous section of API server
- * According to the deployment plan, Deployment Master generates a series of migration actions like PDBCreation, PDBCopy and TenantPDBDataMovement (More details about migration actions will be discussed [here](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)). The migration actions deploy tenants onto the parallel database instances following the deployment plan
- * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. Therefore they will be appended to the job queue and will be executed and managed by Deployment Master Scheduler. Vault's backend database is used to act as a job queue for managing database actions and migration actions
+ * Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
+   * Vault's Deployment Master invokes the Trove's API server to create cluster
+   * Vault's Deployment Master generates a series of migration actions like PDBCreation, PDBCopy and TenantPDBDataMovement (More details about migration actions will be discussed [here] (https://github.com/vault-team/vault-website/wiki/Vault-migration-model)). The migration actions deploy tenants onto the parallel database instances following the deployment plan
+   * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. Therefore they will be appended to the job queue and will be executed and managed by Deployment Master Scheduler. Vault's backend database is used to act as a job queue for managing database actions and migration actions
 
-Deployment Master Scheduler is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
+ * Deployment Master Scheduler is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing' as shown in the Figure 5
+ * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
  *  After examining the existence of the action conflict between Query Router and Deployment Master, the migration job will be executed if no action conflict is detected. For example, the migration action of PDBCopy is examined to be available for execution. Then Deployment Master Scheduler sends the migration action of PDBCopy to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. Query Routing
