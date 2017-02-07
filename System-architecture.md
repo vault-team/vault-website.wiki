@@ -51,14 +51,14 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
  * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
  * Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
-   * Vault's Deployment Master invokes Trove's API server to create cluster
+   * Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance
    * Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) like PDBCreation, PDBCopy and TenantPDBDataMovement. The migration actions deploy tenants onto the parallel database instances following the deployment plan
-   * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the action conflict. Therefore, those migration actions will be appended to the job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
+   * The database replication action and the database transfer action are the migration actions for executing the deployment plan. Both migration actions may induce the action conflict. Therefore, those migration actions will be appended to the job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
 
  * Vault's Deployment Master Scheduler schedules the migration jobs in the job queue. The scheduler examines the available migration job that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
- * The migration job will be executed if no action conflict is detected. For example, the migration action of PDBCopy is examined to be available for execution. Then Deployment Master Scheduler sends the migration action of PDBCopy to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ * Examines and updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
+ * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's Backend Database for the next inspection attempt
 
 ## 3. Query Routing
 
