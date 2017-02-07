@@ -46,19 +46,19 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
- * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and transferred to Vault's Deployment Advisor.
+ * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
 
  * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
  * Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
-   * Vault's Deployment Master invokes the Trove's API server to create cluster
-   * Vault's Deployment Master generates a series of migration actions like PDBCreation, PDBCopy and TenantPDBDataMovement (More details about migration actions will be discussed [here] (https://github.com/vault-team/vault-website/wiki/Vault-migration-model)). The migration actions deploy tenants onto the parallel database instances following the deployment plan
-   * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the conflict between the actions of Query Router and Deployment Master. Therefore they will be appended to the job queue and will be executed and managed by Deployment Master Scheduler. Vault's backend database is used to act as a job queue for managing database actions and migration actions
+   * Vault's Deployment Master invokes Trove's API server to create cluster
+   * Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) like PDBCreation, PDBCopy and TenantPDBDataMovement. The migration actions deploy tenants onto the parallel database instances following the deployment plan
+   * The PDBCopy and TenantPDBDataMovement action are the migration actions for executing the deployment plan. Both migration actions may induce the action conflict. Therefore, those migration actions will be appended to the job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
 
- * Deployment Master Scheduler is used to manage the migration jobs in the job queue. The scheduler determines the available migration job that could be executed in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict between the actions of Query Router and Deployment Master.  
+ * Vault's Deployment Master Scheduler schedules the migration jobs in the job queue. The scheduler examines the available migration job that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
  * Updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
- *  After examining the existence of the action conflict between Query Router and Deployment Master, the migration job will be executed if no action conflict is detected. For example, the migration action of PDBCopy is examined to be available for execution. Then Deployment Master Scheduler sends the migration action of PDBCopy to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ * The migration job will be executed if no action conflict is detected. For example, the migration action of PDBCopy is examined to be available for execution. Then Deployment Master Scheduler sends the migration action of PDBCopy to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. Query Routing
 
