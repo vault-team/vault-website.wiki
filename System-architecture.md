@@ -40,6 +40,8 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
   * OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  * Trove's Task Manager leaves prepare message to Trove's message bus. Trove's Guest Agent listens to the prepare message to install and configure the database engine in the cluster. Therefore, the parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.
 
+ * Trove's Conductor listens to Trove's message bus and receives the message from Trove's Guest Agent. The received message updates the status of the parallel database instance in the Trove's backend database.
+ 
 ## 2. Consolidation
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
