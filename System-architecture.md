@@ -59,7 +59,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
  * Examines a migration job located at the head of the job queue and updates the status of the migration job from 'Pending' to 'Processing'
  * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
-## 3. Query Routing
+## 3. Query Routing - SQL Select statement
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
@@ -69,6 +69,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 
  * Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
 
+## 4. Query Routing - SQL non-Select statement
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
