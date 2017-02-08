@@ -7,7 +7,7 @@ Vault consists of eight main components:
 
  * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
 
- * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API Server enables Vault to interact with other OpenStack services.
+ * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API server enables Vault to interact with other OpenStack services.
 
  * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
 
@@ -28,19 +28,17 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * Tenants and service providers need to provide authentication credentials to access OpenStack's Horizon. The credentials will be validated against [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials for using the service of Vault, Trove and OpenStack) to permit accessing OpenStack's Horizon. 
+ * Tenants and service providers need to provide authentication credentials to log in Dashboard of OpenStack's Horizon. The credentials will be validated against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack). 
 
- * A tenant sends a request of creating a parallel database instance to Vault through OpenStack's Horizon. More specifically, Vault's API Server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server routes the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ * A tenant sends a request of creating a parallel database instance to Vault through Dashboard of OpenStack's Horizon. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server routes the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
 
- * Trove's API server authenticates the credentials of the request against OpenStack's Keystone and makes the creating cluster API call onward into the Trove's message bus.
+ * Trove's API server authenticates the credentials against OpenStack's Keystone and makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
 
  * Trove's Task Manager which listens to Trove's message bus will be invoked to create cluster.  
   * Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
   * Trove's Task Manager also makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
- * OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. For example, OpenStack's Neutron enables a tenant to assign a floating IP address to a virtual machine. 
- * Trove's Task Manager leaves prepare message to Trove's Message Bus. Trove's Guest Agent listens to the prepare message to install and configure the database engine in the cluster and the parallel database instance is created.
-
- * Vault's API server is able to handle the request of obtaining the information of tenants and parallel database instances. Vault's API server gets the information from Vault's Backend Database and returns the request result to Vault's Dashboard
+  * OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
+ * Trove's Task Manager leaves prepare message to Trove's message bus. Trove's Guest Agent listens to the prepare message to install and configure the database engine in the cluster. Therefore, the parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.
 
 ## 2. Consolidation
 
