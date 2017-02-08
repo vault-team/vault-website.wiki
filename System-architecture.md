@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of eight main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's Backend Database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
+ * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
 
  * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API server enables Vault to interact with other OpenStack services.
 
@@ -45,7 +45,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
- * Vault's Tenant Activity Monitor collects the query history (tracks all SQL statements) of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
+ * Vault's Tenant Activity Monitor collects the query history (tracks all SQL statements) of tenants from Vault's backend database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
 
  * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
@@ -57,7 +57,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
  * Vault's Deployment Master Scheduler schedules the migration jobs in the job queue. The scheduler examines the available migration job that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
  * Examines and updates the status of a migration job located at the head of the job queue from 'Pending' to 'Processing'
- * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's Backend Database for the next inspection attempt
+ * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. Query Routing
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
@@ -68,7 +68,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 Vault's Query Router connects to the available parallel database instance(s) in response to the connection request sent from the JDBC application. Besides, it can also disconnect the connection from the parallel database instance(s) in response to the disconnection request sent from the JDBC application
  * Stores and manages the connection id of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
  * To decide which parallel database instance should be connected, the number of query executing on each parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
- * The SQL Select statement is sent to the parallel database instance directly for query execution and recorded the query history into Vault's Backend Database
+ * The SQL Select statement is sent to the parallel database instance directly for query execution and recorded the query history into Vault's backend database
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
@@ -78,4 +78,4 @@ Vault's Query Router connects to the available parallel database instance(s) in 
 Vault's Query Router Scheduler is used to manage the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
  * Vault's Query Router Scheduler updates the status of a database action located at the head of the job queue from 'Pending' to 'Processing' as shown in the Figure 6
- * After examining the existence of the action conflict, the database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the corresponding cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's Backend Database for the next inspection attempt
+ * After examining the existence of the action conflict, the database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the corresponding cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
