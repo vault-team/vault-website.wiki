@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of nine main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
 
  * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API server enables Vault to interact with other OpenStack services.
 
@@ -47,7 +47,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
- * Vault's Tenant Activity Monitor collects the query history (tracks all SQL statements) of tenants from Vault's backend database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
+ * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
 
  * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
