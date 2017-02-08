@@ -30,7 +30,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 
  * Tenants and service providers need to provide authentication credentials to log in Dashboard of OpenStack's Horizon. The credentials will be validated against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack). 
 
- * A tenant sends a request of creating a parallel database instance to Vault through Dashboard of OpenStack's Horizon. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server routes the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ * A tenant sends a request of creating a parallel database instance to Vault through Dashboard of OpenStack's Horizon. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
 
  * Trove's API server authenticates the credentials against OpenStack's Keystone and makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
 
@@ -45,7 +45,7 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
- * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
+ * Vault's Tenant Activity Monitor collects the query history (tracks all SQL statements) of tenants from Vault's Backend Database. The query history of tenants derives the activities of Tenant PDB and it will be transferred to Vault's Deployment Advisor.
 
  * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDB, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
 
