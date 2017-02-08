@@ -75,7 +75,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
- * With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. The SQL Insert statement is appended to the job queue for scheduling and executing by Vault's Query Router Scheduler 
+ * With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to the job queue for scheduling.
 
 * Vault's Query Router Scheduler schedules the database action of the SQL non-Select statement in the job queue. The scheduler examines the available database action that could be executed in order to avoid the action conflict.
  Please visit the following link for the details of handling the action conflict.  
