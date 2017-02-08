@@ -1,15 +1,15 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with the existing OpenStack services.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with Trove and OpenStack.
 
 Vault consists of nine main components:
- * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
+ * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (provides default web-based user interface). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further scheduling.
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further processing.
 
- * API Server: is an entry point of Vault which authenticates the credentials of tenants and service providers. Vault's API server enables Vault to interact with other OpenStack services.
+ * API Server: is an entry point of Vault which enables Vault to interact with Trove and OpenStack. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (derivation of the term of tenant which allows a tenant creates more than one parallel database instance). The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (the entity is created when a tenant creates a parallel database instance. A unit for consolidation which owns the created parallel database instance). The activities of Tenant PDB describes the query status of Tenant PDB within epochs. Specifically, the query status in the k-th epoch is 1 if Tenant PDB is active in the k-th epoch, otherwise the query status is 0. The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan based on the activities of Tenant PDB, a replication factor R (specified by service providers for high availability) and performance service level agreement(SLA) guarantee P (specified by service providers which ensures tenants can still meet their SLA for a P% after consolidation). The deployment plan includes cluster (a group of virtual machines) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
@@ -28,7 +28,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * Tenants and service providers need to provide authentication credentials to log in Dashboard of OpenStack's Horizon. The credentials will be validated against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack). 
+ * Tenants and service providers need to provide authentication credentials to log in Dashboard of OpenStack's Horizon. The credentials will be validated against OpenStack's Keystone. 
 
  * A tenant sends a request of creating a parallel database instance to Vault through Dashboard of OpenStack's Horizon. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
 
