@@ -63,12 +63,11 @@ Three workflow examples demonstrate the interaction between Vault, Trove and Ope
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
- * Vault's Driver is a JDBC driver implementation which enables database users' JDBC application to interact with the parallel database.
- * Vault's Driver enables database users to establish database connection and interact with it by sending SQL statements
-Vault's Query Router connects to the available parallel database instance(s) in response to the connection request sent from the JDBC application. Besides, it can also disconnect the connection from the parallel database instance(s) in response to the disconnection request sent from the JDBC application
- * Stores and manages the connection id of the connection created by different database users, therefore database users do not need to create the connection for each of their SQL statement query
- * To decide which parallel database instance should be connected, the number of query executing on each parallel database instance in the group is compared to find out the workload of each parallel database instance, the parallel database instance with the lowest workload will be chosen for connection
- * The SQL Select statement is sent to the parallel database instance directly for query execution and recorded the query history into Vault's backend database
+ * Vault's Driver is a JDBC driver implementation which enables database users to interact with the parallel database. It enables database users to establish database connection and sends SQL statements to parallel database
+
+ * Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+
+ * Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
