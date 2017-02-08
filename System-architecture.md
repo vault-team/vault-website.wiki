@@ -54,16 +54,16 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
    * Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) like PDBCreation, PDBCopy and TenantPDBDataMovement. The migration actions deploy tenants onto the parallel database instances following the deployment plan
    * The database replication action and the database transfer action are the migration actions for executing the deployment plan. Both migration actions may induce the action conflict. Therefore, those migration actions will be appended to the job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
 
- * Vault's Deployment Master Scheduler schedules the migration jobs in the job queue. The scheduler examines the available migration job that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
+ * Vault's Deployment Master Scheduler schedules the migration actions in the job queue. The scheduler examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Examines a migration job located at the head of the job queue and updates the status of the migration job from 'Pending' to 'Processing'
- * The migration job will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ * Examines a migration action located at the head of the job queue and updates the status of the migration action from 'Pending' to 'Processing'
+ * The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. Query Routing - SQL Select statement
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
- * Vault's Driver is a JDBC driver implementation which enables database users to interact with the parallel database. It enables database users to establish database connection and sends SQL statements to parallel database
+ * Vault's Driver is a JDBC driver implementation which enables database users to interact with the parallel database. It enables the database user to establish database connection and sends SQL Select statement to a parallel database
 
  * Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
 
@@ -73,9 +73,12 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
- * The SQL non-Select statement will be appended to the job queue and will be executed by Vault's Query Router Scheduler 
+ * The database connection is established with Vault's Driver. A database user sends a SQL Insert statement to Vault's Query Router. The SQL Insert statement is appended to the job queue for scheduling and executing by Vault's Query Router Scheduler 
 
-Vault's Query Router Scheduler is used to manage the database action of the SQL non-Select statement stored in the job queue in order to avoid the action conflict between the actions of Query Router and Deployment Master. Please visit the following link for the details of handling the action conflict.  
+* Vault's Query Router Scheduler schedules the database action of the SQL non-Select statement in the job queue. The scheduler examines the available database action that could be executed in order to avoid the action conflict.
+ Please visit the following link for the details of handling the action conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
+
  * Examines a database action located at the head of the job queue and updates the status of the database action from 'Pending' to 'Processing'
+
  * The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the corresponding cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
