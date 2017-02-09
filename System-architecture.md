@@ -58,8 +58,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 
  * Vault's Deployment Master Scheduler schedules the migration actions in Vault's job queue. The scheduler examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'
- * The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication to the corresponding cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ * Vault's Deployment Master Scheduler examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. Query Routing - SQL Select statement
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
@@ -83,4 +82,4 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 
  * Examines a database action located at the head of Vault's job queue and updates the status of the database action from 'Pending' to 'Processing'
 
- * The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the corresponding cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ * The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
