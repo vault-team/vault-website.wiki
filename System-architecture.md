@@ -28,9 +28,9 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * Tenants and service providers need to provide authentication credentials to log in Dashboard of OpenStack's Horizon. The credentials will be validated against OpenStack's Keystone. 
+ * Tenants and service providers need to provide authentication credentials to log in Vault's Dashboard. The credentials will be validated against OpenStack's Keystone. 
 
- * A tenant sends a request of creating a parallel database instance to Vault through Dashboard of OpenStack's Horizon. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ * A tenant sends a request of creating a parallel database instance to Vault through Vault's Dashboard. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to [Trove](http://docs.openstack.org/developer/trove/)(allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
 
  * Trove's API server authenticates the credentials against OpenStack's Keystone and makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
 
