@@ -7,9 +7,9 @@ Vault consists of nine main components:
 
  * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also acts as a FIFO (First In, First Out) job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further processing.
 
- * API Server: is an entry point of Vault which enables Vault to interact with Trove and OpenStack. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
+ * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (A representation of a tenant possessing the corresponding parallel database instance). The activities of Tenant PDB describes the query status of Tenant PDB within epochs. Specifically, the query status in the k-th epoch is 1 if Tenant PDB is active in the k-th epoch, otherwise the query status is 0. The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB] (https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD)) (A representation of a tenant possessing the corresponding parallel database instance). The activities of Tenant PDB describes the query status of Tenant PDB within epochs. Specifically, the query status in the k-th epoch is 1 if Tenant PDB is active in the k-th epoch. Otherwise, the query status is 0. The information including the activities of Tenant PDB will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan based on the activities of Tenant PDB, a replication factor R (specified by service providers for high availability) and performance service level agreement(SLA) guarantee P (specified by service providers which ensures tenants can still meet their SLA for a P% after consolidation). The deployment plan includes cluster (a group of virtual machines) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
@@ -19,7 +19,7 @@ Vault consists of nine main components:
 
  * Query Router: routes tenants’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster
 
- * Query Router Scheduler: maintains the job queue as the pool of database actions available for it to run. A database action may induce the conflict with another database action or migration action. Vault's Query Router Scheduler examines the available database aciton that could be executed to avoid the action conflict.
+ * Query Router Scheduler: maintains the job queue as the pool of database actions available for it to run. A database action may induce the conflict with another database action or migration action. Vault's Query Router Scheduler examines the available database action that could be executed to avoid the action conflict.
 
 Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create parallel database instances, (2) Consolidation, (3) Query Routing - SQL Select statement (4) Query Routing - SQL non-Select statement.
 
@@ -65,7 +65,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
- * Vault's JDBC Driver enables database users to interact with parallel databases. With the Vault's JDBC Driver, a database user establishes database connection and sends SQL Select statement to Vault's Query Router.
+ * Vault's JDBC Driver enables database users to interact with parallel databases. With the Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
 
  * Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
 
