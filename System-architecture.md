@@ -1,6 +1,6 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with Trove and OpenStack.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine) and OpenStack.
 
 Vault consists of nine main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (provides default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
@@ -30,7 +30,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 
  * Tenants and service providers need to provide authentication credentials to log in Vault's Dashboard. The credentials will be validated against OpenStack's Keystone. 
 
- * A tenant sends a request of creating a parallel database instance to Vault through Vault's Dashboard. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to [Trove] (http://docs.openstack.org/developer/trove/) (allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine). Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ * A tenant sends a request of creating a parallel database instance to Vault through Vault's Dashboard. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
 
  * Trove's API server authenticates the credentials against OpenStack's Keystone and makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
 
