@@ -28,57 +28,58 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 4: Workflow of creating parallel database instances</p>
 
- * Tenants and service providers need to provide authentication credentials to log in Vault's Dashboard. The credentials will be validated against OpenStack's Keystone. 
+ 1. Tenants and service providers need to provide authentication credentials to log in Vault's Dashboard. 
+ 2. The credentials will be validated against OpenStack's Keystone. 
+ 3. A tenant sends a request of creating a parallel database instance to Vault through Vault's Dashboard. 
+ 4. Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to Trove
+ 5. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ 6. Trove's API server authenticates the credentials against OpenStack's Keystone 
+ 7. Trove's API server makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
+ 8. Trove's Task Manager which listens to Trove's message bus will be invoked to create cluster.  
+ 9. Trove's Task Manager also makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
+ 10. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
 
- * A tenant sends a request of creating a parallel database instance to Vault through Vault's Dashboard. More specifically, Vault's API server receives the request and authenticates the credentials against OpenStack's Keystone to permit the tenant accessing Vault services. Then, Vault's API server sends the request to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
-
- * Trove's API server authenticates the credentials against OpenStack's Keystone and makes the create cluster API call onward into the Trove's message bus (allows interaction between Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
-
- * Trove's Task Manager which listens to Trove's message bus will be invoked to create cluster.  
-  * Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
-  * Trove's Task Manager also makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
-  * OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
- * Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. Trove's Guest Agent(s) listen(s) to the prepare message to install and configure the database engine in virtual machine(s). Therefore, the parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.
+ 11. OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. 
+ 12. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
+ 13. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
+ 14. Trove's Guest Agent(s) listen(s) to the prepare message to install and configure the database engine in virtual machine(s).
+ 15. The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.
 
  * Trove's Conductor listens to Trove's message bus and receives the heartbeat message (contains the information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
-## 2. Consolidation
+## 2. Use case when violating SLA performance
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="820" height="430" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
- * Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. The query history of tenants derives the activities of Tenant PDBs and it will be transferred to Vault's Deployment Advisor.
+ 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database
+ 2. The query history of tenants derives the activities of Tenant PDBs and it will be transferred to Vault's Deployment Advisor.
+ 3. Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDBs, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
+ 4. Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance. Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
+ 14. Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) which are database replication and database transfer. The migration actions deploy tenants onto the parallel database instances following the deployment plan. Both actions may induce the action conflict. Therefore, those migration actions will be appended to Vault's job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
+ 15. Vault's Deployment Master Scheduler schedules the migration actions in Vault's job queue. The scheduler examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
+[https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master Scheduler examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
+ 16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
- * Vault's Deployment Advisor generates deployment plan based on the activities of Tenant PDBs, replication factor and the performance SLA guarantee. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
-
- * Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
-   * Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance
-   * Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) which are database replication and database transfer. The migration actions deploy tenants onto the parallel database instances following the deployment plan. Both actions may induce the action conflict. Therefore, those migration actions will be appended to Vault's job queue and will be scheduled and executed by Vault's Deployment Master Scheduler. 
-
- * Vault's Deployment Master Scheduler schedules the migration actions in Vault's job queue. The scheduler examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
-[https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- * Vault's Deployment Master Scheduler examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master Scheduler sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
-
-## 3. Query Routing - SQL Select statement
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="820" height="430" align="center"></p> 
+## 3. Use case of database user sending query
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
- * Vault's JDBC Driver enables database users to interact with parallel databases. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
+ 1. Vault's JDBC Driver enables database users to interact with parallel databases. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
 
- * Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+ 2. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
 
- * Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
+ 3. Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
 
-## 4. Query Routing - SQL non-Select statement
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="820" height="430" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
- * With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
+ 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
 
-* Vault's Query Router Scheduler schedules the database action of the SQL non-Select statement in Vault's job queue. The scheduler examines the available database action that could be executed in order to avoid the action conflict.
+ 2. Vault's Query Router Scheduler schedules the database action of the SQL non-Select statement in Vault's job queue. The scheduler examines the available database action that could be executed in order to avoid the action conflict.
  Please visit the following link for the details of handling the action conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
+ 3. Vault's Query Router records the query from database users in Vault's backend database.
+ 4. Examines a database action located at the head of Vault's job queue and updates the status of the database action from 'Pending' to 'Processing'
 
- * Examines a database action located at the head of Vault's job queue and updates the status of the database action from 'Pending' to 'Processing'
-
- * The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ 5. The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router Scheduler sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
