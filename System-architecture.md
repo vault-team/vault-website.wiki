@@ -2,7 +2,7 @@
 
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine) and OpenStack.
 
-Vault consists of nine main components:
+Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (provides default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
  * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also acts as a FIFO (First In, First Out) Vault's job queue to hold migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further processing.
@@ -13,13 +13,9 @@ Vault consists of nine main components:
 
  * Deployment Advisor: generates deployment plan (guides how to deploy Tenant PDBs onto parallel database instances) based on the activities of Tenant PDBs, a replication factor R (specified by service providers for high availability) and performance service level agreement(SLA) guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation). The deployment plan includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
 
- * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys Tenant PDBs onto parallel database instances following the deployment plan. 
+ * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys Tenant PDBs onto parallel database instances following the deployment plan. A migration action may induce the action conflict with another migration action or database action. Vault's Deployment Master examines the available migration action that could be executed to avoid the action conflict. 
 
- * Deployment Master Scheduler: maintains Vault's job queue as the pool of migration actions available for it to run. A migration action may induce the conflict with another migration action or database action. Vault's Deployment Master Scheduler examines the available migration action that could be executed to avoid the action conflict. 
-
- * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster
-
- * Query Router Scheduler: maintains Vault's job queue as the pool of database actions available for it to run. A database action may induce the conflict with another database action or migration action. Vault's Query Router Scheduler examines the available database action that could be executed to avoid the action conflict.
+ * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action may induce the conflict with another database action or migration action. Vault's Query Router examines the available database action that could be executed to avoid the action conflict.
 
 Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create parallel database instances, (2) Consolidation, (3) Query Routing - SQL Select statement (4) Query Routing - SQL non-Select statement.
 
