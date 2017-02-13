@@ -1,7 +1,7 @@
 # Vault Wiki
 Vault is an open-source implementation of parallel database as a service and adopts the shared-process approach for the purpose of sharing of database installation and process among tenants. It guarantees the performance SLA to ensure that all tenants can obtain the query results as if they are executing their queries on dedicated machines.
 
-Shared-process multi-tenancy model (i.e. sharing the same database process among tenants) is adopted in Vault, so tenants are grouped to share the same database process. The formation of tenant groups depends on tenants' node size (i.e. requesting the same number of nodes), tenants with the same node size will be grouped into the same tenant group. The second consideration of tenant grouping is to ensure a low active tenant ration within each tenant group. the teantns' activities is analysed and put a tenant into a tenant group that minimise the increae in the maximum number of active tenants of that tenant group.
+Shared-process multi-tenancy model (i.e. sharing the same database process among tenants) is adopted in Vault. Therefore, tenants are grouped to share the same database process and the tenant group formation involves two considerations. First, tenants with the same node size (i.e. requesting the same number of nodes) will be grouped into the same tenant group. The second consideration of tenant grouping is to ensure a low active tenant ratio within each tenant group. 
 
 The over-active tenants, tenants in tenant-groups with de-registered tenants and new tenants will get re-consolidated in the next re-consolidation.
 
