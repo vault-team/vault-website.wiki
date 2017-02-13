@@ -3,9 +3,9 @@ Vault is an open-source implementation of parallel database as a service and ado
 
 Shared-process multi-tenancy model (i.e. sharing the same database process among tenants) is adopted in Vault. Therefore, tenants are grouped to share the same database process and the tenant group formation involves two considerations. First, tenants with the same node size (i.e. requesting the same number of nodes) will be grouped into the same tenant group. The second consideration of tenant grouping is to ensure a low active tenant ratio within each tenant group. 
 
-The over-active tenants, tenants in tenant-groups with de-registered tenants and new tenants will get re-consolidated in the next re-consolidation.
+The over-active tenants, new tenants and tenants in tenant-groups with de-registered tenants will get re-consolidated in the next re-consolidation. The consolidation is a process to re-arrange the tenant groups in order to ensure a low active tenant ratio within each tenant group.
 
-When it detects the RT-TTP of a tenant group has dropped below the performance SLA guarantee, consolidation will be performed to ensure tenants can meet their SLA. The consolidation process involves a series of migration actions.
+When it detects the RT-TTP of a tenant group has dropped below the performance SLA guarantee, consolidation will be executed to ensure tenants can meet their SLA. The consolidation process involves a series of migration actions. 
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Service provider:
