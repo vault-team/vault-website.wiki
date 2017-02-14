@@ -45,7 +45,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  
 ## 2. When performance SLA guarantee of tenants is violated
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="560" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="500" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
  1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database
