@@ -1,11 +1,11 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing parallel database instances in OpenStack cloud) and OpenStack.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing database instances in OpenStack cloud) and OpenStack.
 
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants. Vault's backend database also holds migration actions (actions for executing consolidation) and database actions (actions for updating the parallel database) for further processing.
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants, information of migration actions and database actions (SQL queries sent from database users excluding Select SQL query).
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
