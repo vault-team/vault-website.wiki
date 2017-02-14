@@ -9,15 +9,15 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))s (Tenant PDB represents a tenant who owns a particular cluster). The activities of Tenant PDBs describes the query status of a tenant within a particular cluster in epochs. Specifically, the query status of a tenant in the k-th epoch is 1 if the tenant is active within the particular cluster in the k-th epoch. Otherwise, the query status is 0. The information including the activities of Tenant PDBs will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))s (A derivation of tenant which links between a tenant and a cluster). The Tenant PDB activities describe the active status of a tenant within a particular cluster in epochs. The information including the activities of Tenant PDBs will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan (guides how to deploy Tenant PDBs onto parallel database instances) based on the activities of Tenant PDBs, a replication factor R (specified by service providers for high availability) and performance service level agreement(SLA) guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation). The deployment plan includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on.
+ * Deployment Advisor: generates deployment plan which includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on the activities of Tenant PDBs, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys Tenant PDBs onto parallel database instances following the deployment plan. A migration action may induce the action conflict with another migration action or database action. Vault's Deployment Master examines the available migration action that could be executed to avoid the action conflict. 
 
  * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action may induce the conflict with another database action or migration action. Vault's Query Router examines the available database action that could be executed to avoid the action conflict.
 
-Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create parallel database instances, (2) Consolidation, (3) Query Routing - SQL Select statement (4) Query Routing - SQL non-Select statement.
+Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create parallel database instances, (2) When performance SLA guarantee of tenants is violated, (3) When database user sends query request.
 
 ## 1. Create parallel database instances
 
@@ -43,7 +43,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 
  * Trove's Conductor listens to Trove's message bus and receives the heartbeat message (contains the information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
-## 2. Use case when violating SLA performance
+## 2. When performance SLA guarantee of tenants is violated
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
@@ -57,7 +57,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
  16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
-## 3. Use case of database user sending query
+## 3. When database user sends query request
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="560" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
