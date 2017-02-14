@@ -1,6 +1,6 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (allows provisioning and managing database instances in OpenStack cloud, database instance is a database running inside a virtual machine) and OpenStack.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing parallel database instances in OpenStack cloud) and OpenStack.
 
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
