@@ -1,11 +1,11 @@
 # Vault Wiki
 Vault is an open-source implementation of parallel database as a service and adopts the shared-process approach for the purpose of sharing of database installation and process among tenants. It guarantees the performance SLA to ensure that all tenants can obtain the query results as if they are executing their queries on dedicated machines.
 
-Shared-process multi-tenancy model (i.e. sharing the same database process among tenants) is adopted in Vault. Therefore, tenants are grouped to share the same database process and the tenant group formation involves two considerations. First, tenants with the same node size (i.e. requesting the same number of nodes) will be grouped into the same tenant group. The second consideration of tenant grouping is to ensure a low active tenant ratio within each tenant group. 
+Shared-process multi-tenancy model (i.e. sharing the same database process among tenants) is adopted in Vault. Tenants are divided up into different tenant groups, so tenants within the same tenant group share the same database process. The formation of tenant group involves two considerations. First, tenants who request the parallel database instance with the same node size (i.e. requesting the same number of nodes) will be the potential candidates for grouping into the same tenant group. The second consideration of tenant grouping is to ensure a low active tenant ratio within each tenant group. The details of these two considerations can refer to the paper "Parallel Analytics as a Service".
 
-The over-active tenants, new tenants and tenants in tenant-groups with de-registered tenants will get re-consolidated in the next re-consolidation. The consolidation is a process to re-arrange the tenant groups in order to ensure a low active tenant ratio within each tenant group.
+When the performance SLA guarantee of tenants is violated, consolidation is proceeded to ensure tenants can meet their SLA. Therefore, the over-active tenants, new tenants and tenants in tenant-groups with de-registered tenants will get consolidated in the consolidation cycle. 
 
-When it detects the RT-TTP of a tenant group has dropped below the performance SLA guarantee, consolidation will be executed to ensure tenants can meet their SLA. The consolidation process involves a series of migration actions. 
+Consolidation is composed of a series of migration actions, database replication and database transfer. Database replication replicates the parallel database instance into R (replication factor specified by the service provider for high availability) replicas in the cluster to ensure high availability and load balancing. Database transfer shifts a tenant's data to other parallel database instances to ensure the tenant meet the performance SLA guarantee.
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Service provider:
