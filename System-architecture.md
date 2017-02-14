@@ -45,7 +45,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  
 ## 2. When performance SLA guarantee of tenants is violated
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="500" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="470" align="center"></p> 
 <p align="center">Figure 5: Workflow of consolidation</p> 
 
  1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database
@@ -58,7 +58,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
 ## 3. When database user sends query request
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="560" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="470" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
  1. Vault's JDBC Driver enables database users to interact with parallel databases. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
@@ -67,7 +67,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="560" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="470" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
  1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
