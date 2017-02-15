@@ -22,7 +22,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
 ## 1. Create parallel database instances
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="520" align="center"></p> 
-<p align="center">Figure 4: Workflow of creating parallel database instances</p>
+<p align="center">Figure 1: Workflow of creating parallel database instances</p>
 
  1. Tenants and service providers provide authentication credentials to log in Vault's Dashboard. 
  2. The credentials received from Vault's Dashboard will be validated against OpenStack's Keystone. 
@@ -46,7 +46,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 ## 2. When performance SLA guarantee of tenants is violated
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 5: Workflow of consolidation</p> 
+<p align="center">Figure 2: Workflow of when performance SLA guarantee of tenants is violated</p> 
 
  1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database
  2. The query history of tenants derives Tenant PDB activities. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and Tenant PDB activities.
@@ -73,7 +73,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 ## 3. When a database user sends query request
 ### a. Query request with SQL Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 6: Workflow of SQL Select query execution</p>
+<p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
  1. Database users query the parallel database by interacting with Vault's Query Router. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
 
@@ -83,7 +83,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
 ### b. Query request with SQL non-Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 6: Workflow of SQL Insert query execution</p>
+<p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
  1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
 
