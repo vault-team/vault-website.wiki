@@ -76,7 +76,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
- 1. A database user establishes the database connection and sends SQL Select statement to Vault's Query Router with the use of Vault's JDBC Driver. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+ 1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
  2. Vault's backend database records the SQL Select statement to keep track of the query history of the tenants.
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance chosen in the first step.
 
@@ -84,12 +84,13 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
- 1. A database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router with the use of Vault's JDBC Driver. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
+ 1. With Vault's JDBC Driver, a database user establishes the database connections and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and establishes the database connections for all parallel database instances in that cluster.
 
- 2. Vault's Query Router schedules the database action of the SQL non-Select statement in Vault's job queue. It examines the available database action that could be executed in order to avoid the action conflict.
- Please visit the following link for the details of handling the action conflict.  
+ 2. Vault's Query Router appends the SQL Insert statement to Vault's backend database for recording the action information.
+
+ 3. Vault's backend database records the SQL Select statement to keep track of the query history of the tenants.
+ 
+ 4. Updates the status of a database action from 'Pending' to 'Processing'
+
+ 5. Vault's Query Router examines the available database action that could be executed in order to avoid the action conflict. The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt. Please visit the following link for the details of handling the action conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
- 3. Vault's Query Router records the query from database users in Vault's backend database.
- 4. Examines a database action located at the head of Vault's job queue and updates the status of the database action from 'Pending' to 'Processing'
-
- 5. The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
