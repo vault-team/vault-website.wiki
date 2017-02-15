@@ -70,16 +70,18 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
  16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
-## 3. When database user sends query request
+## 3. When a database user sends query request
+### a. Query request with SQL Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Select query execution</p>
 
- 1. Vault's JDBC Driver enables database users to interact with parallel databases. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
+ 1. Database users query the parallel database by interacting with Vault's Query Router. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
 
  2. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
 
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
 
+### b. Query request with SQL non-Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 6: Workflow of SQL Insert query execution</p>
 
