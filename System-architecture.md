@@ -49,9 +49,9 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of tenants is violated</p> 
 
- 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database
- 2. The query history of tenants derives Tenant PDB activities. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and Tenant PDB activities.
- 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
+ 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database and derives the tenant activities.
+ 2. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and tenant activities.
+ 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how tenants deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
  4. Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance. Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys tenants onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new tenants or existing tenants who may lead to SLA guarantee violation in their group.
 
  5. Trove's API server authenticates the credentials against OpenStack's Keystone 
@@ -66,7 +66,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
 
 
- 14. Vault's Deployment Master generates a series of [migration actions](https://github.com/vault-team/vault-website/wiki/Vault-migration-model) which are database replication and database transfer. The migration actions deploy tenants onto the parallel database instances following the deployment plan. Both actions may induce the action conflict. Therefore, those migration actions will be appended to Vault's job queue and will be scheduled and executed by Vault's Deployment Master. 
+ 14. Vault's Deployment Master executes the consolidation process by generating a series of migration actions. The migration actions deploy tenants onto the parallel database instances following the deployment plan. The migration actions may induce action conflict. Therefore, those migration actions will be appended to Vault's backend database. 
  15. Vault's Deployment Master schedules the migration actions in Vault's job queue. It examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
  16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
