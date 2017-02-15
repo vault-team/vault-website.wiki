@@ -75,11 +75,9 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
- 1. Database users query the parallel database by interacting with Vault's Query Router. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router.
-
- 2. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
-
- 3. Vault's Query Router routes the SQL Select statement to the parallel database instance with the lowest workload. It also records the query history of the tenant into Vault's backend database.
+ 1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+ 2. Vault's backend database records the SQL Select statement to keep track of the query history of the tenants.
+ 3. Vault's Query Router routes the SQL Select statement to the parallel database instance chosen in the first step.
 
 ### b. Query request with SQL non-Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
