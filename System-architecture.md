@@ -32,8 +32,8 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  6. Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
  7. Trove's API server authenticates the credentials against OpenStack's Keystone 
  8. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
- 9. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call which will be invoked to create cluster.  
- 10. Trove's Task Manager also makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
+ 9. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call to start the procedure of cluster creation.  
+ 10. Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
  11. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
  12. OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. 
  13. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
@@ -41,6 +41,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  15. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  16. The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.
 
+Other supplements：  
 Trove's Conductor listens to Trove's message bus and receives the heartbeat message (information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
 ## 2. When performance SLA guarantee of tenants is violated
@@ -75,7 +76,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+ 1. A database user establishes the database connection and sends SQL Select statement to Vault's Query Router with the use of Vault's JDBC Driver. Vault's Query Router checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
  2. Vault's backend database records the SQL Select statement to keep track of the query history of the tenants.
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance chosen in the first step.
 
@@ -83,7 +84,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
+ 1. A database user establishes the database connection and sends a SQL Insert statement to Vault's Query Router with the use of Vault's JDBC Driver. Vault's Query Router appends the SQL Insert statement to Vault's job queue for scheduling.
 
  2. Vault's Query Router schedules the database action of the SQL non-Select statement in Vault's job queue. It examines the available database action that could be executed in order to avoid the action conflict.
  Please visit the following link for the details of handling the action conflict.  
