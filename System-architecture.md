@@ -17,9 +17,9 @@ Vault consists of seven main components:
 
  * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action may induce the conflict with another database action or migration action. Vault's Query Router examines the available database action that could be executed to avoid the action conflict.
 
-Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create parallel database instances, (2) When performance SLA guarantee of tenants is violated, (3) When database user sends query request.
+Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of tenants is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
 
-## 1. Create parallel database instances
+## 1. Create a parallel database instance
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="520" align="center"></p> 
 <p align="center">Figure 1: Workflow of creating parallel database instances</p>
