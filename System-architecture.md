@@ -9,9 +9,9 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of Tenant PDB in Vault's backend database to derive the Tenant PDB activities. Tenant PDB activities describe the active status of a Tenant PDB within a particular cluster in epochs. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of Tenant PDB in Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the active status of a Tenant PDB within a particular cluster in epochs. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan which includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on the activities of Tenant PDBs, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+ * Deployment Advisor: generates deployment plan which includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on Tenant PDB activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes the deployment plan received from Vault's Deployment Advisor. It creates parallel database instances and deploys Tenant PDBs onto parallel database instances following the deployment plan. A migration action may induce the action conflict with another migration action or database action. Vault's Deployment Master examines the available migration action that could be executed to avoid the action conflict. 
 
@@ -28,7 +28,7 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  2. The credentials received from Vault's Dashboard will be validated against OpenStack's Keystone. 
  3. A tenant requests to create a parallel database instance through Vault's Dashboard. 
  4. Vault's Dashboard invokes Vault's API server to create a parallel database instance
- 5. Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit the tenant accessing Vault services. 
+ 5. Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit tenant accessing Vault services. 
  6. Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
  7. Trove's API server authenticates the credentials against OpenStack's Keystone 
  8. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
