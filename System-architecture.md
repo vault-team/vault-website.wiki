@@ -49,8 +49,8 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of Tenant PDBs is violated</p> 
 
- 1. Vault's Tenant Activity Monitor collects the query history of Tenant PDB from Vault's backend database and derives the tenant activities.
- 2. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and tenant activities.
+ 1. Vault's Tenant Activity Monitor collects the query history of Tenant PDB from Vault's backend database and derives the Tenant PDB activities.
+ 2. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and Tenant PDB activities.
  3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
  4. Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance. Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys Tenant PDBs onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new Tenant PDBs or existing Tenant PDBs who may lead to SLA guarantee violation in their group.
 
