@@ -7,7 +7,7 @@ Shared-process multi-tenancy model (i.e. sharing the same database process among
 
 The execution of consolidation ensures the service level agreements (SLA) for the Tenant PDBs are met. Consolidation process will be executed when the performance SLA guarantee of Tenant PDB groups is violated. Therefore, the over-active Tenant PDBs, new Tenant PDBs and Tenant PDBs in Tenant PDB groups with de-registered Tenant PDBs will get (re)-consolidated in the (re)-consolidation cycle. 
 
-A consolidation process is composed of a series of migration actions (consolidation-processing action), database replication and database transfer. Database replication replicates the parallel database instance into R (replication factor specified by the service provider for high availability) replicas in the cluster to ensure high availability and load balancing. Database transfer shifts a Tenant PDB's data to other parallel database instances to ensure the SLA for the Tenant PDB is met.
+A consolidation process is composed of a series of migration actions (consolidation-processing action), database replication and database transfer. Database replication replicates the parallel database instance into replicas in the cluster to ensure high availability and load balancing. Database transfer shifts a Tenant PDB's data to other parallel database instances to ensure the SLA for the Tenant PDB is met.
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
 * Service provider:
