@@ -5,11 +5,11 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants, information of migration actions and database actions (SQL queries sent from database users excluding Select SQL query).
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of tenants, information of migration actions and database actions (SQL queries executing in the parallel database that sent by database users excluding Select SQL queries).
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the activities of [Tenant PDB](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))s (A derivation of tenant which links between a tenant and a cluster). The Tenant PDB activities describe the active status of a tenant within a particular cluster in epochs. The information including the activities of Tenant PDBs will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants in Vault's backend database to derive the Tenant PDB activities. Tenant PDB activities describe the active status of a tenant within a particular cluster in epochs. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. The Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on the activities of Tenant PDBs, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
@@ -66,8 +66,8 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
 
 
- 14. Vault's Deployment Master executes the consolidation process by generating a series of migration actions. The migration actions deploy tenants onto the parallel database instances following the deployment plan. The migration actions may induce action conflict. Therefore, those migration actions will be appended to Vault's backend database. 
- 15. Vault's Deployment Master schedules the migration actions in Vault's job queue. It examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
+ 14. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration actions may induce action conflict. Therefore, those migration actions will be recorded into Vault's backend database. 
+ 15. Vault's Deployment Master examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
  16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
 
