@@ -49,11 +49,10 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of Tenant PDBs is violated</p> 
 
- 1. Vault's Tenant Activity Monitor collects the query history of Tenant PDB from Vault's backend database and derives the Tenant PDB activities.
- 2. The information will be transferred to Vault's Deployment Advisor which are performance SLA guarantee, replication factor and Tenant PDB activities.
- 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Deployment Master for further execution.
- 4. Vault's Deployment Master invokes Trove's API server to create cluster as mentioned in the workflow of creating a parallel database instance. Vault's Deployment Master executes consolidation following the deployment plan. It creates parallel database instances and deploys Tenant PDBs onto the parallel database instances. Vault's Deployment Master executes consolidation periodically since some new Tenant PDBs or existing Tenant PDBs who may lead to SLA guarantee violation in their group.
-
+ 1. Vault's Tenant Activity Monitor collects the query history of Tenant PDBs from Vault's backend database and derives Tenant PDB activities.
+ 2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and Tenant PDB activities.
+ 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
+ 4. Vault's Deployment Master invokes Trove's API server to create cluster.
  5. Trove's API server authenticates the credentials against OpenStack's Keystone 
  6. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
  7. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call which will be invoked to create cluster.  
@@ -63,9 +62,6 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  11. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  12. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
-
-
-
  14. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration actions may induce action conflict. Therefore, those migration actions will be recorded into Vault's backend database. 
  15. Vault's Deployment Master examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
