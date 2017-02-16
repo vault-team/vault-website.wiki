@@ -62,10 +62,11 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  11. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  12. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
- 14. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration actions may induce action conflict. Therefore, those migration actions will be recorded into Vault's backend database. 
- 15. Vault's Deployment Master examines the available migration action that could be executed in order to avoid the action conflict. Please visit the following link for the details of handling the action conflict between migration actions and database actions.  
-[https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model). Vault's Deployment Master examines a migration action located at the head of Vault's job queue and updates the status of the migration action from 'Pending' to 'Processing'.
- 16. The migration action will be executed if no action conflict is detected. For example, the database replication is examined to be available for execution. Then Vault's Deployment Master sends the database replication action to the relative cluster. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ 14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
+ 15. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration actions may induce action conflict, therefore those migration actions will be recorded into Vault's backend database. 
+ 16. Updates the status of a migration action from 'Pending' to 'Processing' in Vault's backend database.
+ 17. Vault's Deployment Master examines that migration action in order to avoid the action conflict. The migration action will be executed if no action conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ 18. Vault's Deployment Master sends the migration action of database replication to the parallel database instances for execution. 
 
 ## 3. When a database user sends query request
 ### a. Query request with SQL Select query
@@ -86,7 +87,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
  3. Vault's backend database records the SQL Select statement to keep track of the query history of Tenant PDB.
  
- 4. Updates the status of a database action from 'Pending' to 'Processing'
+ 4. Updates the status of a database action from 'Pending' to 'Processing' in Vault's backend database.
 
  5. Vault's Query Router examines the available database action that could be executed in order to avoid the action conflict. The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt. Please visit the following link for the details of handling the action conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
