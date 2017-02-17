@@ -5,11 +5,11 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of Tenant PDB.
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of Tenant PDBs.
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of Tenant PDBs in Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the active status of each Tenant PDB within a particular cluster in epochs. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of Tenant PDBs from Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the query activity of each Tenant PDB within a particular cluster in epochs. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster (a group of parallel database instances) design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster area arranged into groups. Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on Tenant PDB activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
