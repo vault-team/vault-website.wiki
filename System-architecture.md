@@ -28,13 +28,13 @@ Four workflow examples demonstrate the interaction between Vault, Trove and Open
  2. The credentials received from Vault's Dashboard will be validated against OpenStack's Keystone. 
  3. A tenant requests to create a parallel database instance through Vault's Dashboard. 
  4. Vault's Dashboard invokes Vault's API server to create a parallel database instance
- 5. Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit tenant accessing Vault services. 
+ 5. Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit that tenant accessing Vault services. 
  6. Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
- 7. Trove's API server authenticates the credentials against OpenStack's Keystone 
+ 7. Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.
  8. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
- 9. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call to start the procedure of cluster creation.  
- 10. Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
- 11. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
+ 9. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call to start the cluster creation procedure.  
+ 10. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.
+ 11. Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines. 
  12. OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. 
  13. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  14. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
