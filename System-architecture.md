@@ -63,8 +63,8 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  12. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
- 15. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration actions may induce action conflict, therefore those migration actions will be recorded into Vault's backend database. 
- 16. Updates the status of a migration action from 'Pending' to 'Processing' in Vault's backend database.
+ 15. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration  actions will be recorded into Vault's backend database. 
+ 16. Updates the status of a migration action from 'Pending' to 'Processing' recorded in Vault's backend database.
  17. Vault's Deployment Master examines that migration action in order to avoid the action conflict. The migration action could be executed if no action conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
  18. Vault's Deployment Master sends the migration action of database replication to the parallel database instances for execution. 
 
@@ -74,7 +74,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
  1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
- 2. Vault's backend database records the SQL Select statement to keep track of the query history of Tenant PDB.
+ 2. Vault's backend database records the SQL Select statement to keep track of the query history of that Tenant PDB.
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance chosen in the first step.
 
 ### b. Query request with SQL non-Select query
