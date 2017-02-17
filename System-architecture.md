@@ -5,7 +5,7 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of Tenant PDB, information of migration actions and database actions (SQL queries executing in the parallel database that sent by database users excluding Select SQL queries).
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of Tenant PDB.
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
@@ -16,7 +16,7 @@ Vault consists of seven main components:
  * Deployment Master: executes consolidation following the deployment plan received from Vault's Deployment Advisor. A consolidation process is composed of a series of migration actions (consolidation-processing action), database replication and database transfer. Database replication replicates the parallel database instance into replicas in the cluster to ensure high availability and load balancing. Database transfer shifts a Tenant PDB's data to other parallel database instances to ensure the SLA for Tenant PDB is met. Therefore, Vault's Deployment Master creates parallel database instances and then creates migration actions for deploying Tenant PDBs onto parallel database instances following the deployment plan. Vault's Deployment Master records the migration actions in Vault's backend database and then examines an available migration action that could be executed without any action conflict periodically. 
 
 
- * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action may induce the conflict with another database action or migration action. Vault's Query Router examines an available database action that could be executed without any action conflict periodically.
+ * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action (SQL queries executing in the parallel database that sent by database users excluding Select SQL queries) may induce the conflict with another database action or migration action. Vault's Query Router examines an available database action that could be executed without any action conflict periodically.
 
 Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of Tenant PDBs is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
 
