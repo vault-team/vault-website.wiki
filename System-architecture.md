@@ -9,7 +9,7 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of Tenant PDBs from Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the query activity of each Tenant PDB within parallel database instances in a particular time period. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of Tenant PDBs from Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the query activities of each Tenant PDB within parallel database instances in a particular time period. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on Tenant PDB activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
@@ -17,7 +17,7 @@ Vault consists of seven main components:
 
  * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action (SQL queries executing in the parallel database that sent by database users excluding Select SQL queries) may cause the action conflict with other executing database actions or migration actions and lead to data inconsistency of parallel database instances. Vault's Query Router examines an available database action that could be executed without any action conflict periodically.
 
-Four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of Tenant PDBs is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
+Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of Tenant PDBs is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
 
 ## 1. Create a parallel database instance
 
