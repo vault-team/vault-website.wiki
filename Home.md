@@ -14,13 +14,11 @@ The execution of consolidation ensures the service level agreements (SLA) for Te
     * [How a service provider manages Vault?](https://github.com/vault-team/vault-website/wiki/How-a-service-provider-manages-Vault%3F)
     * [How a tenant uses Vault?](https://github.com/vault-team/vault-website/wiki/How-a-tenant-uses-Vault%3F)
     
-
+* Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-
     * [Tenant-PDB-driven-design(TPDD)](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))
     * [Vault migration model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
-   
     * [Vault driver design](https://github.com/vault-team/vault-website/wiki/Vault-driver-design)
     * [Routing rule model](https://github.com/vault-team/vault-website/wiki/Routing-rule-model)
     * [Rewrite rule model] (https://github.com/vault-team/vault-website/wiki/Rewrite-rule-model)
