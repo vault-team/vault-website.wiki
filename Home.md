@@ -15,8 +15,8 @@ The execution of consolidation ensures the service level agreements (SLA) for PD
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [Vault migration model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
     * [Vault's JDBC driver design](https://github.com/vault-team/vault-website/wiki/Vault's-JDBC-driver-design)
+    * [Job scheduling rule](https://github.com/vault-team/vault-website/wiki/Job-scheduling-rule)
     * [Routing rule model](https://github.com/vault-team/vault-website/wiki/Routing-rule-model)
     * [Query rewrite rule] (https://github.com/vault-team/vault-website/wiki/Query-rewrite-rule)
