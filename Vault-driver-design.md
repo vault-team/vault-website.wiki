@@ -1,11 +1,11 @@
-Two-phase JDBC connection is built in Query Router for SQL statements queried from the database user's JDBC application to the available parallel database instance(s). 
+Two-phase JDBC connection is built in Vault's Query Router for SQL statements queried from the database user's JDBC application to the available parallel database instance(s). 
 
-Vault driver (vault-driver) is one of the component in Query Router located at "query-router/jdbc-driver" which is a JDBC driver implementation to allow the interaction between the Query Router and the database user's JDBC application. 
+Vault's JDBC driver is a JDBC driver implementation to allow the interaction between the Vault's Query Router and the database user's JDBC application. 
 
-After the entry-level JDBC connection built by the Vault driver, the connection manager (vault-connmanager) in Query Router registers with the Vertica JDBC driver to allow the interaction with the Vertica database server in the parallel database instance. For the traditional purpose, the Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements and then receiving results.
+After the entry-level JDBC connection built by the Vault's JDBC driver, Vault's Query Router registers with the Vertica JDBC driver to allow the interaction with the Vertica database server in the parallel database instance. For the traditional purpose, the Vertica JDBC driver enables opening database connection and interacting with the parallel database by sending SQL statements and then receiving results.
 
-# Vault driver structure
-## Using the Vault driver manager class
+# Vault's JDBC driver structure
+## Using the Vault's JDBC driver manager class
  * Entry point - src/main/java/vault/jdbc/driver/VaultDriver.java
  * The method DriverManager.connect() establishes a database connection
  * The prefix of the connection string is checked, only the prefix "jdbc:vault://" of the connection string will be used for the further connection request
@@ -38,7 +38,7 @@ After the entry-level JDBC connection built by the Vault driver, the connection 
 The installed driver must be registered with the program. One of the most common method for registering driver is using forName() method. In our example, Class.forName("vault.jdbc.driver.VaultDriver") is used to register the Vault driver.
 
  2. Creating connection  
- DriverManager.getConnection(String connectionString, String user, String password) method is used to create Connection object. The JDBC connection string can be found in Dashboard where the connection string has a format "jdbc:vault://hostname:port/databaseName/tenantId" 
+ DriverManager.getConnection(String connectionString, String user, String password) method is used to create Connection object. The JDBC connection string can be found in Dashboard where the connection string has a format "jdbc:vault://hostname:port/databaseName/pdbtenantId" 
 
  3. Creating statements                  
 The Statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
