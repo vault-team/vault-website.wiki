@@ -15,7 +15,6 @@ The execution of consolidation ensures the service level agreements (SLA) for PD
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [Tenant-PDB-driven-design(TPDD)](https://github.com/vault-team/vault-website/wiki/Tenant-PDB-driven-design(TPDD))
     * [Vault migration model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
     * [Vault driver design](https://github.com/vault-team/vault-website/wiki/Vault-driver-design)
