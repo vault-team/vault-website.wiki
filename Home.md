@@ -21,4 +21,4 @@ The execution of consolidation ensures the service level agreements (SLA) for Te
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
     * [Vault driver design](https://github.com/vault-team/vault-website/wiki/Vault-driver-design)
     * [Routing rule model](https://github.com/vault-team/vault-website/wiki/Routing-rule-model)
-    * [Basic Query Rewrite] (https://github.com/vault-team/vault-website/wiki/Basic-Query-Rewrite)
+    * [Query rewrite rule] (https://github.com/vault-team/vault-website/wiki/Query-rewrite-rule)
