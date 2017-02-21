@@ -5,19 +5,19 @@ Each OpenStack service has its own RESTful API. Vault interacts with OpenStack s
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
- * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of Tenant PDBs.
+ * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL statements) of PDB-Tenants.
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
 
- * Tenant Activity Monitor: collects the query history of Tenant PDBs from Vault's backend database to derive Tenant PDB activities. Tenant PDB activities describe the query activities of each Tenant PDB within parallel database instances in a particular time period. The information including Tenant PDB activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of PDB-Tenants from Vault's backend database to derive PDB-Tenant activities. PDB-Tenant activities describe the query activities of each PDB-Tenant within parallel database instances in a particular time period. The information including PDB-Tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan which includes cluster design and Tenant PDB placement. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant PDB placement specifies which parallel database instances a Tenant PDB should be deployed on. Based on Tenant PDB activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures Tenant PDBs can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+ * Deployment Advisor: generates deployment plan which includes cluster design and PDB-Tenant placement. The cluster design describes how the machine nodes in the cluster are arranged into groups. PDB-Tenant placement specifies which parallel database instances a PDB-Tenant should be deployed on. Based on PDB-Tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensures PDB-Tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation following the deployment plan received from Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and then creates migration actions for deploying Tenant PDBs onto parallel database instances following the deployment plan. After the migration actions are generated, Vault's Deployment Master records the migration actions into Vault's backend database and then examines an available migration action that could be executed without any action conflict periodically. 
+ * Deployment Master: executes consolidation following the deployment plan received from Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and then creates migration actions for deploying PDB-Tenants onto parallel database instances following the deployment plan. After the migration actions are generated, Vault's Deployment Master records the migration actions into Vault's backend database and then examines an available migration action that could be executed without any action conflict periodically. 
 
  * Query Router: routes database users’ query to the available parallel database instance(s) and balance the workload of the parallel database instance(s) in the cluster. A database action (SQL queries executing in the parallel database that sent by database users excluding Select SQL queries) may cause the action conflict with other executing database actions or migration actions and lead to data inconsistency of parallel database instances. Vault's Query Router examines an available database action that could be executed without any action conflict periodically.
 
-Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of Tenant PDBs is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
+Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of PDB-Tenants is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
 
 ## 1. Create a parallel database instance
 
@@ -44,14 +44,14 @@ Below are four workflow examples demonstrate the interaction between Vault, Trov
 Other supplements：  
 Trove's Conductor listens to Trove's message bus and receives the heartbeat message (information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
-## 2. When performance SLA guarantee of Tenant PDBs is violated
+## 2. When performance SLA guarantee of PDB-Tenants is violated
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 2: Workflow of when performance SLA guarantee of Tenant PDBs is violated</p> 
+<p align="center">Figure 2: Workflow of when performance SLA guarantee of PDB-Tenants is violated</p> 
 
- 1. Vault's Tenant Activity Monitor collects the query history of Tenant PDBs from Vault's backend database and derives Tenant PDB activities.
- 2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and Tenant PDB activities.
- 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how Tenant PDBs deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
+ 1. Vault's Tenant Activity Monitor collects the query history of PDB-Tenants from Vault's backend database and derives PDB-Tenant activities.
+ 2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and PDB-Tenant activities.
+ 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how PDB-Tenants deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
  4. Vault's Deployment Master invokes Trove's API server to create cluster.
  5. Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.
  6. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
@@ -74,7 +74,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
 
  1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
- 2. Vault's backend database records the SQL Select statement to keep track of the query history of that Tenant PDB.
+ 2. Vault's backend database records the SQL Select statement to keep track of the query history of that PDB-Tenant.
  3. Vault's Query Router routes the SQL Select statement to the parallel database instance chosen in the first step.
 
 ### b. Query request with SQL non-Select query
@@ -85,7 +85,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
  2. Vault's Query Router appends the SQL Insert statement to Vault's backend database for recording the action information.
 
- 3. Vault's backend database records the SQL Select statement to keep track of the query history of Tenant PDB.
+ 3. Vault's backend database records the SQL Select statement to keep track of the query history of PDB-Tenant.
  
  4. Updates the status of a database action from 'Pending' to 'Processing' in Vault's backend database.
 
