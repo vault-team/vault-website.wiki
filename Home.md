@@ -9,7 +9,7 @@ When operating, Vault has a _tenant activity monitor_ to collect tenant activiti
 
 Vault keeps multiple database instances for each group to maintain high availability.  When a tenant submits a query, Vault's _query router_ will forward the query to one corresponding parallel database instances for execution.  
 
-More details about Vault's technology could be found here: SIGMOD'13 paper [Parallel Analytics as a Service](http://dl.acm.org/citation.cfm?doid=2463676.2463714).
+More details about Vault's technology could be found here: [Parallel Analytics as a Service](http://dl.acm.org/citation.cfm?doid=2463676.2463714), SIGMOD 2013.
 
 
 [//]: # (* [Introduction](https://github.com/vault-team/vault-website/wiki))
