@@ -3,7 +3,7 @@ Routing rules determine which parallel database instance(s) the query should be 
 # Routing rule for Select SQL statement
  * Select SQL statement selects data from the database
  * Vault keeps multiple database instances for each group to maintain high availability, so the query can be routed to any database instance in the group
- * Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing query in each parallel database instance. The fewer processing query in the parallel database instance, the lower workload of the parallel database instance is within the cluster
+ * Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing queries in each parallel database instance. The fewer processing queries in the parallel database instance, the lower workload of the parallel database instance is in the group
  * The query would be routed to the parallel database instance with the lowest workload in order to ensure load balancing.
 
 # Routing rule for non-Select SQL statement
