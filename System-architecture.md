@@ -63,10 +63,10 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  12. Trove's Task Manager leaves a prepare message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
- 15. Vault's Deployment Master executes consolidation by generating a series of migration actions. The migration  actions will be recorded into Vault's backend database. 
- 16. Updates the status of a migration action from 'Pending' to 'Processing' recorded in Vault's backend database.
- 17. Vault's Deployment Master examines that migration action in order to avoid the action conflict. The migration action could be executed if no action conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the action conflict exists, the status of the migration action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
- 18. Vault's Deployment Master sends the migration action of database replication to the parallel database instances for execution. 
+ 15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs. The deployment jobs will be recorded in job queue
+ 16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue.
+ 17. Vault's Deployment Master examines that deployment job in order to avoid the job conflict. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in Vault's backend database for the next inspection attempt
+ 18. Vault's Deployment Master sends the deployment job of database replication to the parallel database instances for execution. 
 
 ## 3. When a database user sends query request
 ### a. Query request with SQL Select query
@@ -83,11 +83,11 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
  1. With Vault's JDBC Driver, a database user establishes the database connections and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and establishes the database connections for all parallel database instances in that cluster.
 
- 2. Vault's Query Router appends the SQL Insert statement to Vault's backend database for recording the action information.
+ 2. Vault's Query Router appends the SQL Insert statement to Vault's backend database for recording the job information.
 
  3. Vault's backend database records the SQL Select statement to keep track of the query history of PDB-Tenant.
  
- 4. Updates the status of a database action from 'Pending' to 'Processing' in Vault's backend database.
+ 4. Updates the status of a query job from 'Pending' to 'Processing' in Vault's backend database.
 
- 5. Vault's Query Router examines an available database action that could be executed in order to avoid the action conflict. The database action will be executed if no action conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router sends the SQL Insert query to the relative cluster. If the action conflict exists, the status of the database action will be set back to 'Pending' status in Vault's backend database for the next inspection attempt. Please visit the following link for the details of handling the action conflict.  
+ 5. Vault's Query Router examines an available query job that could be executed in order to avoid the job conflict. The query job will be executed if no job conflict is detected. For example, the SQL Insert query is examined to be available for execution. Then Vault's Query Router sends the SQL Insert query to the relative cluster. If the job conflict exists, the status of the query job will be set back to 'Pending' status in Vault's backend database for the next inspection attempt. Please visit the following link for the details of handling the job conflict.  
 [https://github.com/vault-team/vault-website/wiki/Vault-migration-model](https://github.com/vault-team/vault-website/wiki/Vault-migration-model)
