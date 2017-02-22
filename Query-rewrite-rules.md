@@ -5,9 +5,7 @@ A query undergoes several checks to determine whether it is a candidate for quer
 
 # SQL statement rewritten implementation
 ## Default schema
-Each PDB-Tenant has a default schema obtained accompanying by the parallel database instance creation. The default schema is used to be the first priority for searching tables if no schema is specified by the database user.
+Each PDB-Tenant has a default schema obtained accompanying by the parallel database instance creation. The default schema is the first schema for searching tables if no schema is specified by the database user. For example, a database user has a PDB-Tenant id 7838920293, the default schema will be pt7838920293_default. By applying the rewrite rules, the SQL statement "set search_path to default" will be rewritten as "set search_path to pt7838920293_default".
 
 ## Self-defined schema
 Tenants can also create schemas in parallel database if they need to group tables into several partitions logically. In case, a database user John with PDB-Tenant id 2897634876 and a database user Mary with PDB-Tenant id 9087656787 share the same parallel database. By applying the rewrite rules, the SQL statement ”Create Schema authorization” is transformed. For database user John, the SQL statement will be rewritten as ”Create Schema pt2897634876_ authorization”. For database user Mary, the SQL statement will be rewritten as ”Create Schema pt9087656787_ authorization”. Therefore, the id of PDB-Tenant in the SchemaName can avoid the repetition of the schema name within the parallel database.
-
-With the assistance of the rewrite rules, different PDB-Tenants of tenants can have the feeling that their queries are really executed by a parallel database independently due to the data isolation.
