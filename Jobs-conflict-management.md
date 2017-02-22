@@ -1,4 +1,4 @@
-The conflict between the deployment jobs from Deployment Master and query jobs from Query Router, therefore this is necessary to define appropriate job execution order to ensure the data consistency.
+During executing consolidation, there may exist the conflict between the deployment jobs from Deployment Master and query jobs from Query Router. Therefore, this is necessary to define appropriate job execution order to ensure the data consistency.
  * Two modes are introduced to define different job modes in the job queue. 'Pending' mode which is the job pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job scheduler for examining action conflict and starting the action execution after passing the conflict examination. 
  * The SQL Select statement accesses and fetches the data from parallel database, so the SQL Select statement will not be inserted into the job queue
  * The SQL non-Select statement is a database action received from Vault's Query Router. It is used to modify database which is possible to cause the data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the action conflict
@@ -13,7 +13,6 @@ The conflict between the deployment jobs from Deployment Master and query jobs f
 
 # Database replication
  * Database replication replicates the data of the parallel database of the PDB-Tenant within the same group to the newly created parallel database instance which involves the deployment action - **COPY** action
- * The COPY action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
  * The database replication of a PDB-Tenant group is completed if all COPY actions of the PDB-Tenant(s) in the same PDB-Tenant group are finished
  * The ChangesID is used to detect the completion of the database replication. If the ChangesID of the finished COPY action is detected to be the last remaining one, then the database replication of the PDB-Tenant group is completed
  * After the database replication of the PDB-Tenant group is completed, the id of the PDB-Tenant group of the newly created parallel database instance in the Vault's backend database will be updated
