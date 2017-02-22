@@ -1,15 +1,14 @@
 The job scheduling rule resolves the conflict between the deployment jobs or the conflict between the deployment job from Deployment Master and query job from Query Router, therefore the model defines appropriate action execution order to ensure the data consistency.
- * Two modes are introduced to define different action modes in the job queue. 'Pending' mode which is the action pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job scheduler for examining action conflict and starting the action execution after passing the conflict examination. 
- * The SQL Select statement accesses and fetches the data from parallel database with no database modification, so the SQL Select statement will not be inserted into the job queue
+ * Two modes are introduced to define different job modes in the job queue. 'Pending' mode which is the job pend to wait for the regular checking for execution. 'Processing' mode which is the action initiated by job scheduler for examining action conflict and starting the action execution after passing the conflict examination. 
+ * The SQL Select statement accesses and fetches the data from parallel database, so the SQL Select statement will not be inserted into the job queue
  * The SQL non-Select statement is a database action received from Vault's Query Router. It is used to modify database which is possible to cause the data inconsistency issue, so the SQL non-Select statement will be inserted into the job queue and managed by job queue manager to avoid the action conflict
  * The MOVE action is a deployment action from Vault's Deployment Master which moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another. The MOVE action will be inserted into the job queue to avoid the action conflict
  * The COPY action is a deployment action from Vault's Deployment Master which replicates the data of the parallel database of the Tenant MPPDB within the same group to the newly created parallel database instance. The COPY action will be inserted into the job queue to avoid the action conflict
 
 # Database transfer
- * Database transfer moves the data of the parallel database of the Tenant MPPDB from the current parallel database instance to another which involves the deployment action - **MOVE** action
- * The MOVE action have the form MigrationJob(id, action, status, source_mppdb_id, dest_mppdb_id, tenant_mppdb_id, type, changes_id)
- * The database transfer of a Tenant MPPDB is completed if all MOVE actions of that Tenant MPPDB is finished
- * The changes_id is a unique identifier which detects the completion of the database transfer. If the changes_id of the finished MOVE action is detected to be the last remaining one, then the database transfer of the Tenant MPPDB is completed
+ * Database transfer moves the data of a PDB-Tenant from the current parallel database instance to another which involves the deployment job - **MOVE** action
+ * Database transfer of a PDB-Tenant is completed if all MOVE actions of that Tenant MPPDB is finished
+ * The changes_id is a unique identifier which detects the completion of the database transfer. If the changes_id of the finished MOVE action is detected to be the last remaining one, then the database transfer of the PDB-Tenant is completed
  * After the database transfer of the Tenant MPPDB is completed, the tenant_mppdb_group_id of that Tenant MPPDB in the Vault backend database will be updated 
 
 # Database replication
@@ -30,8 +29,3 @@ The job scheduling rule resolves the conflict between the deployment jobs or the
  * Deployment action and database action of the same Tenant MPPDB cannot be executed at the same time. The action status will set to be 'Processing' for examining the existence of the action conflict, the action will be executed if the action conflict do not exist. The action will be set back to 'Pending' mode if the action conflict exists
  * The execution order {deployment action-database action-deployment action} of the same Tenant MPPDB leads to data inconsistency issue such as {COPY action-INSERT SQL action-COPY action} and {MOVE action-DELETE SQL action-MOVE action}. If Tenant MPPDB's database is migrated or replicated but not finished yet, the source parallel database should not be modified in order to allow the continuous database transfer or replication until completed as mentioned in the section of Database transfer and Database replication
  * For executing the database action, job queue manager examines the existence of the deployment action with both of the action progress modes, 'Pending' or 'Processing' mode. If there is no existence of the deployment action with 'Pending' or 'Processing' mode, the database action then could be executed 
-
-# Connection shift
- * The database transfer or database replication is possible to induce the failure of selecting data from database, so connection manager in Query Router need to find a new connection to the available parallel database instance
- * If the connection is already built for selecting data from tables, the database transfer would lead to the absence of the tables in the database. The connection manager need to find the new connection to the parallel database instance in the another cluster after the database transfer
- * The database replication may lead to the data inconsistency issue since the parallel database of that Tenant MPPDB is planned to be migrated to the another cluster, so the parallel database of that Tenant MPPDB will not be replicated to the newly created parallel database instance in the same cluster. Since the parallel database of that Tenant MPPDB is still within the cluster before the completion of the database transfer of that Tenant MPPDB.         The connection manager finds the parallel database instance containing the data of that Tenant MPPDB within the same cluster for the connection
