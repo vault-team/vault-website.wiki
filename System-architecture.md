@@ -63,7 +63,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  12. Trove's Task Manager leaves a preparation message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
- 15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Deployment Master appends the deployment jobs into the job queue for job conflict checking. This is because Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict.
+ 15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Deployment Master submits the deployment jobs into the job queue for job conflict checking. This is because Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict.
  16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue for job conflict checking.
  17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
  18. Vault's Deployment Master sends the deployment job of database replication to the parallel database instances for execution. 
@@ -83,7 +83,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
  1. With Vault's JDBC Driver, a database user establishes the database connections and sends a SQL Insert statement to Vault's Query Router. Vault's Query Router identifies the database user's cluster and establishes the database connections for all parallel database instances in the group.
 
- 2. Vault's Query Router appends the SQL Insert statement (query job) to the job queue for job conflict checking. This is because Vault's Deployment Master need to check the processing query jobs executed by Vault's Query Router before executing the deployment job to avoid job conflict.
+ 2. Vault's Query Router submits the SQL Insert statement (query job) to the job queue for job conflict checking. This is because Vault's Deployment Master need to check the processing query jobs executed by Vault's Query Router before executing the deployment job to avoid job conflict.
 
  3. Vault's backend database records the SQL Select statement to keep track of the query history of PDB-Tenant.
  
