@@ -10,13 +10,13 @@ Vault's Deployment Master executes consolidation by generating a series of deplo
 # Database transfer
  * Database transfer is denoted as a deployment job with a job description "**MOVE**" submitted to the job queue.
  * Database transfer of a PDB-Tenant is completed if all MOVE jobs of that PDB-Tenant is completed
- * ChangesID is a unique identifier owned by each deployment job which detects the completion of the database transfer. Database transfer of a PDB-Tenant has the same ChangesID for the MOVE jobs. If the ChangesID of the finished MOVE job is detected to be the last remaining one, then the database transfer of the PDB-Tenant is completed
+ * ChangesID is a unique identifier owned by each PDB-Tenant's deployment job which can be used to detect the completion of the database transfer. Database transfer of a PDB-Tenant has the same ChangesID for the MOVE jobs. If there is no any deployment jobs has the same ChangesID with the last finished MOVE job, then the database transfer of the PDB-Tenant is completed
  * After the database transfer of the PDB-Tenant is completed, the id of the PDB-Tenant group of that PDB-Tenant in the Vault's backend database will be updated 
 
 # Database replication
  * Database replication is denoted as a deployment job with a job description "**COPY**" submitted to the job queue.
  * The database replication of a PDB-Tenant group is completed if all COPY jobs of the PDB-Tenant(s) in the same PDB-Tenant group are finished
- * The ChangesID is used to detect the completion of the database replication. Database replication of a PDB-Tenant group has the same ChangesID for the COPY jobs.If the ChangesID of the finished COPY job is detected to be the last remaining one, then the database replication of the PDB-Tenant group is completed
+ * The ChangesID is used to detect the completion of the database replication. Database replication of a PDB-Tenant group has the same ChangesID for the COPY jobs. If there is no any deployment jobs has the same ChangesID with the last finished COPY job, then the database replication of the PDB-Tenant group is completed
  * After the database replication of the PDB-Tenant group is completed, the id of the PDB-Tenant group of the newly created parallel database instance in the Vault's backend database will be updated
 
 # Conflict between database transfer and database replication
