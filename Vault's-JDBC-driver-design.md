@@ -1,6 +1,6 @@
 Two-phase JDBC connection is built in Vault's Query Router for SQL statements queried from the database users' JDBC application to the parallel database instance(s). 
 
-Vault's JDBC driver is a JDBC driver implementation that allows the database users' JDBC application connecting to Vault's Query Router. After the entry-level JDBC connection built with Vault's JDBC driver, Vault's Query Router connects to Vertica database server in the parallel database instance by using Vertica JDBC driver. The Vertica JDBC driver enables opening database connection, receiving SQL statements and returning results for the parallel database.
+Vault's JDBC driver is a JDBC driver implementation that allows the database users' JDBC application connecting to Vault's Query Router. After the entry-level JDBC connection built by using Vault's JDBC driver, Vault's Query Router connects to Vertica database server in the parallel database instance by using Vertica JDBC driver. The Vertica JDBC driver enables opening database connection, receiving SQL statements and returning results for the parallel database.
 
 # Vault's JDBC driver structure
 ## Using Vault's JDBC driver manager class
