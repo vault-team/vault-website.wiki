@@ -1,4 +1,4 @@
-Routing rules determine which parallel database instance(s) the query should be routed to. Two query categories can be received from database users which are Select SQL statement and non-Select SQL statement (i.e. Insert SQL statement, Delete SQL statement). Vault's Query Router apply different routing rules to different query categories. 
+Routing rules determine a query should be routed to which parallel database instance(s). Two query categories can be received from database users which are Select SQL statement and non-Select SQL statement (i.e. Insert SQL statement, Delete SQL statement). Vault's Query Router apply different routing rules to queries in different categories. 
 
 # Routing rule for Select SQL statement
  * Select SQL statement selects data from the database
