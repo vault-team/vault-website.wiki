@@ -5,7 +5,7 @@ Vault achieves very low Total-Cost-of-Ownership (TCO) by operating under the sha
 
 Vault is built on top of [OpenStack](https://www.openstack.org) and supports [Vertica](https://www.vertica.com).  
 
-When operating, Vault has a _tenant activity monitor_ to collect tenant activities.  Periodically, Vault's _deployment advisor_ identifies tenants who workload patterns are complementary to each other (e.g., one is in US time zone, one is in Asia time zone) and arranges them to be the same _tenant group_ and output a _deployment plan_ that achieves minimal operating cost without violating the SLA.  Then the _deployment master_ executes the plan to assign the tenants onto different parallel database instances accordingly.  
+When operating, Vault has a _tenant activity monitor_ to collect tenant activities.  Periodically, Vault's _deployment advisor_ identifies tenants who workload patterns are complementary to each other (e.g., one is in US time zone, one is in Asia time zone) and consolidates them to be the same _tenant group_ and output a _deployment plan_ that achieves minimal operating cost without violating the SLA.  Then the _deployment master_ executes the plan to assign the tenants onto different parallel database instances accordingly.  
 
 Vault keeps multiple database instances for each group to maintain high availability.  When a tenant submits a query, Vault's _query router_ will forward the query to one corresponding parallel database instances for execution.  
 
