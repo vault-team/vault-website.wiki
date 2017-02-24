@@ -33,10 +33,10 @@ Vault's JDBC driver is a JDBC driver implementation that allows the database use
 
 # Query execution workflow
  1. Registering JDBC driver  
-The installed driver must be registered with the program. One of the most common methods for registering driver is using forName() method. In our example, Class.forName("vault.jdbc.driver.VaultDriver") is used to register Vault's JDBC driver.
+Vault's JDBC driver must be registered with the program. One of the most common methods for registering driver is using forName() method. In our example, Class.forName("vault.jdbc.driver.VaultDriver") is used to register Vault's JDBC driver.
 
  2. Creating connection  
- DriverManager.getConnection(String connectionString, String user, String password) method is used to create Connection object. The JDBC connection string can be found in Dashboard where the connection string has a format "jdbc:vault://hostname:port/databaseName/pdbtenantId" 
+ DriverManager.getConnection(String connectionString, String user, String password) method is used to create Connection object. The JDBC connection string can be found in Dashboard where the connection string has a format "jdbc:vault://hostname:port/databaseName/pdb-tenantId" 
 
  3. Creating statements                  
 The Statement object is used to implement simple SQL statements. The Connection object will be used to create a Statement object.
