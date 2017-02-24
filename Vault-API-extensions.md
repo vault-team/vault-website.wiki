@@ -1,6 +1,6 @@
-This section introduces a reference for the Vault API which describes common features available to OpenStack user with role 'vault' or 'admin' throughout all Vault APIs.
+This section introduces a reference for the Vault's API server which describes common features available to tenants and service providers throughout the APIs of Vault.
 
-The Vault API is a RESTful web service that usually defines a uniform resource identifier (URI) to provide a set of HTTP methods. Service provider can use the existing resource or create a new resource to provide Vault services. Vault API contains 7 API categories of those HTTP methods for supporting the Vault services.
+The Vault's API server provides a RESTful web service that usually defines a uniform resource identifier (URI) to provide a set of HTTP methods. Service providers can use the existing resource or create a new resource to provide Vault services. The APIs of Vault contains 7 API categories of those HTTP methods for supporting the Vault services.
 
 # Query router API
  1.  
