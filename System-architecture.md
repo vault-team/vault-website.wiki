@@ -89,6 +89,6 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  
  4. Updates the status of a query job from 'Pending' to 'Processing' in the job queue for job conflict checking.
 
- 5. Vault's Query Router checks the processing deployment jobs executed by Vault's Deployment Master before executing that query job. The query job will be executed if no job conflict is detected. For example, the SQL Insert query is examined to be available for execution. If the job conflict exists, the status of the query job will be set back to 'Pending' status in the job queue for the next execution attempt.
+ 5. Vault's Query Router checks the processing deployment jobs executed by Vault's Deployment Master before executing that query job. The query job will be executed if no job conflict is found. For example, the SQL Insert query is examined to be available for execution. If the job conflict exists, the status of the query job will be set back to 'Pending' status in the job queue for the next execution attempt.
 
  6. Vault's Query Router sends the SQL Insert query to the relative cluster for query execution. 
