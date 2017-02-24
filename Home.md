@@ -20,8 +20,7 @@ More details about Vault's technology could be found here: [Parallel Analytics a
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [Vault's JDBC driver design](https://github.com/vault-team/vault-website/wiki/Vault's-JDBC-driver-design)
-    * [Query routing rules](https://github.com/vault-team/vault-website/wiki/Query-routing-rules)
+    * [How Vault's Query Router routes query?](https://github.com/vault-team/vault-website/wiki/How-Vault's-Query-Router-routes-query%3F)
     * [Query rewrite rules] (https://github.com/vault-team/vault-website/wiki/Query-rewrite-rules)
     * [Job conflict management](https://github.com/vault-team/vault-website/wiki/Jobs-conflict-management)
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
