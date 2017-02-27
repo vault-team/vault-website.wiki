@@ -20,7 +20,6 @@ More details about Vault's technology could be found here: [Parallel Analytics a
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [How Vault's Query Router routes query?](https://github.com/vault-team/vault-website/wiki/How-Vault's-Query-Router-routes-query%3F)
     * [How to ensure the privacy of data in Vault?] (https://github.com/vault-team/vault-website/wiki/How-to-ensure-the-privacy-of-data-in-Vault%3F)
     * [How to avoid job conflict during executing consolidation?](https://github.com/vault-team/vault-website/wiki/How-to-avoid-job-conflict-during-executing-consolidation%3F)
     * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
