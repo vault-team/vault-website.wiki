@@ -1,7 +1,7 @@
 Vault's Query Router determines a query (i.e. SQL statement) should be routed to which parallel database instance(s). SQL statements are divided into two major categories: Select SQL statement and IUD (Insert, Update, Delete) SQL statement. Vault's Query Router routes queries based on different categories of SQL statements. 
 
 # How Vault's Query Router routes Select SQL statement
- * Vault keeps multiple database instances for each group to maintain high availability, so the query can be routed to any database instance in the group
+ * Vault keeps multiple database instances for each group to maintain high availability. Theoretically, the query can be routed to any database instance in the group.
  * Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing queries in each parallel database instance. The fewer processing queries the parallel database instance has, the lower workload of the parallel database instance will be.
  * The query would be routed to the parallel database instance with the lowest workload in order to ensure load balancing.
 
