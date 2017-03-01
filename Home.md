@@ -21,4 +21,3 @@ More details about Vault's technology could be found here: [Parallel Analytics a
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
     * [How to avoid job conflict during executing consolidation?](https://github.com/vault-team/vault-website/wiki/How-to-avoid-job-conflict-during-executing-consolidation%3F)
-    * [Vault API extensions](https://github.com/vault-team/vault-website/wiki/Vault-API-extensions)
