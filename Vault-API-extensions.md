@@ -88,7 +88,7 @@ The Vault's API server provides a RESTful web service that usually defines a uni
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
+  tenant_mppdb_id | body| int | The id of the tenant's PDB
   user_id | body| int | The id of the database user in Vault
   user_name | body| string | The name of the database user in Vault
 
@@ -103,7 +103,7 @@ The Vault's API server provides a RESTful web service that usually defines a uni
   Name | In | Type | Description                       
   ------------ | ------------- | ------------- | -------------  
   tenant_id | path | int | The tenant id of the database user
-  tenant_mppdb_id | body | int | The Tenant MPPDB id of the database user
+  tenant_mppdb_id | body | int | The id of the tenant's PDB
   user_name | body | string | The name of the database user
   password | body | string | The password of the database user
 
@@ -113,7 +113,7 @@ The Vault's API server provides a RESTful web service that usually defines a uni
   user_name | body| string | The name of the database user
   user_role | body| string | The role of the database user
   password | body| string | The password of the database user
-  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
+  tenant_mppdb_id | body| int | The id of the tenant's PDB
  
  3.  
   ### Method description
@@ -129,7 +129,7 @@ The Vault's API server provides a RESTful web service that usually defines a uni
   ### Response parameters
   Name | In | Type | Description
   ------------ | ------------- | ------------- | -------------  
-  tenant_mppdb_id | body| int | The Tenant MPPDB id of the database user
+  tenant_mppdb_id | body| int | The id of the tenant's PDB
   user_id | body| int | The user id of the database user
   user_name | body| string | The name of the database user
  
