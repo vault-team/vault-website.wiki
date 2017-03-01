@@ -18,9 +18,7 @@ Vault's Deployment Master generates deployment jobs (tasks define how to deploy 
  * After a tenant group's database replication is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
 
 # How to avoid job conflict during executing consolidation?
-During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict. 
-
-By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD statement) before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
+During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD statement) before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
 
 ## Job conflict between MOVE operation and COPY operation
  * If a tenant's MOVE operation and COPY operation is concurrently executed, it causes job conflict and induces the data inconsistency issue in the cluster.
