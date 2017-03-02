@@ -22,10 +22,10 @@ During Vault's Deployment Master executing consolidation, Vault's Query Router r
 
 ## Job conflict between MOVE operation and COPY operation
  * If a tenant's MOVE operation and COPY operation is concurrently executed, it causes job conflict and induces the data inconsistency issue in the cluster.
- * The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job description from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
+ * The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
 
 ## Job conflict between deployment job and query job
- * A tenant's query job may conflicts with the deployment job to induce the data inconsistency issue in the cluster. There are two possibility of job conflict occurrence:
+ * A tenant's query job may conflicts with the deployment job to induce the data inconsistency issue in the cluster. There are two possibility of job conflict occurrence between deployment job and query job:
    * If a tenant's deployment operation and query operation is concurrently executed, it causes job conflict to induce the data inconsistency issue. 
    * If a tenant is being processed database transfer or replication but have not finished yet, then the query job sent by that tenant should not be executed. The continuous database transfer or replication should be executed as mentioned in the previous section of Database transfer and Database replication. 
  * The solution is that Vault's Query Router examines the existence of deployment jobs with either 'Pending' or 'Processing' job status. If there is no existence of the deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
