@@ -15,11 +15,11 @@ Vault consists of seven main components:
 
  * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs for deploying tenants onto parallel database instances following the deployment plan. Vault's Deployment Master checks the processing query jobs (SQL IUD queries executing on the parallel database) with Vault's Query Router before executing the deployment job to avoid job conflict.  Please visit the following link for the details of managing the job conflict: [https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation](https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation)
 
- * Query Router: determines a query should be routed to which parallel database instance(s). SQL queries are divided into two major categories: Select SQL query and IUD (Insert, Update, Delete) SQL query. Vault's Query Router routes queries based on different categories of SQL query. 
-  * For Select SQL query, Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing queries in each parallel database instance. The fewer processing queries the parallel database instance has, the lower workload of the parallel database instance will be. The query (i.e. Select SQL query) would be routed to the parallel database instance with the lowest workload in order to ensure load balancing. 
-  * For IUD SQL query, Vault's Query Router routes the query (i.e. IUD SQL query) to all database instances in the group. More specifically, Vault's Query Router checks the processing deployment jobs with Vault's Deployment Master before routing the query to all parallel database instances in the group. This can resolve job conflict between deployments jobs and query jobs to ensure the data consistency among the group.
+ * Query Router: determines a query should be routed to which parallel database instance(s). SQL queries are divided into two major categories: SQL SELECT query and SQL IUD query. Vault's Query Router routes queries based on different categories of SQL query. 
+  * For SQL SELECT query, Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing queries in each parallel database instance. The fewer processing queries the parallel database instance has, the lower workload of the parallel database instance will be. The query (i.e. SQL SELECT query) would be routed to the parallel database instance with the lowest workload in order to ensure load balancing. 
+  * For SQL IUD query, Vault's Query Router routes the query (i.e. SQL IUD query) to all database instances in the group. More specifically, Vault's Query Router checks the processing deployment jobs with Vault's Deployment Master before routing the query to all parallel database instances in the group. This can resolve job conflict between deployments jobs and query jobs to ensure the data consistency among the group.
 
-Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3a) When a database user sends query request - SQL Select query and (3b) When database user sends query request - SQL Insert query.
+Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3a) When a database user sends query request - SQL SELECT query and (3b) When database user sends query request - SQL Insert query.
 
 ## 1. Create a parallel database instance
 
@@ -71,15 +71,15 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  18. Vault's Deployment Master sends the deployment job of database replication to the parallel database instances for execution. 
 
 ## 3. When a database user sends query request
-### a. Query request with SQL Select query
+### a. Query request with SQL SELECT query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 3: Workflow of a database user sends a SQL Select query</p>
+<p align="center">Figure 3: Workflow of a database user sends a SQL SELECT query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connection and sends SQL Select query to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
- 2. Vault's backend database records the SQL Select query to keep track of the query history of that tenant on its parallel database instance(s).
- 3. Vault's Query Router routes the SQL Select query to the parallel database instance chosen in the first step.
+ 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL SELECT query to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
+ 2. Vault's backend database records the SQL SELECT query to keep track of the query history of that tenant on its parallel database instance(s).
+ 3. Vault's Query Router routes the SQL SELECT query to the parallel database instance chosen in the first step.
 
-### b. Query request with SQL non-Select query
+### b. Query request with SQL IUD query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
@@ -87,7 +87,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
  2. Vault's Deployment Master need to check the processing query jobs executed by Vault's Query Router before executing the deployment job to avoid job conflict. Therefore, Vault's Query Router submits the SQL Insert query (query job) to the job queue for job conflict checking. 
 
- 3. Vault's backend database records the SQL Select query to keep track of the query history of that tenant on its parallel database instance(s).
+ 3. Vault's backend database records the SQL SELECT query to keep track of the query history of that tenant on its parallel database instance(s).
  
  4. Updates the status of a query job from 'Pending' to 'Processing' in the job queue for job conflict checking.
 
