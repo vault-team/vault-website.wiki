@@ -8,24 +8,24 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
 ## Database transfer
  * A database transfer involves a tenant's multiple MOVE operations. Each MOVE operation moves a tenant's data to a parallel database instance. 
  * If the tenant's data is already moved to all parallel database instances in the group, the tenant's database transfer is completed.
- * All MOVE operations among a tenant's database transfer hold the same unique identifier - changes_id. This unique identifier helps to inspect the completion of a tenant's database transfer. If no any MOVE operation has the same changes_id with the current finished MOVE operation in the job queue, then the tenant's database transfer is completed.
+ * All MOVE operations among a tenant's database transfer hold the same unique identifier - changes_id. This unique identifier helps to inspect the completion of a tenant's database transfer. If the changes_id of the current finished MOVE operation is checked to be the last one, then the tenant's database transfer is completed.
  * After a tenant's database transfer is completed, the tenant's tenant group id in the Vault's backend database will be updated 
 
 ## Database replication
  * A database replication involves a tenant group's multiple COPY operations. Each COPY operation replicates a tenant's data to the newly created parallel database instance.
  * If the tenants' data is already replicated to the newly created parallel database instances in the group, tenant group's database replication is completed.
- * All COPY operations among a tenant group's database replication hold the same changes_id to inspect the completion of a tenant group's database replication. If no any COPY operation has the same changes_id with the current finished COPY operation in the job queue, then the tenant group's database replication is completed.
+ * All COPY operations among a tenant group's database replication hold the same changes_id to inspect the completion of a tenant group's database replication. If the changes_id of the current finished COPY operation is checked to be the last one, then the tenant group's database replication is completed.
  * After a tenant group's database replication is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
 
 # How to avoid job conflict during executing consolidation?
-During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
+During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
+
+## Job conflict between deployment job and query job
+ * A tenant's query job may conflicts with the deployment job to induce the data inconsistency issue in the cluster. There are two possibility of job conflict occurrence between deployment job and query job:
+   * If a tenant's deployment job and query job is concurrently executed, it causes job conflict to induce the data inconsistency issue. 
+   * If a tenant is being processed database transfer or replication but have not been finished yet, then the query job requested by that tenant should not be executed. The whole process of database transfer or replication should be fully completed before executing the query job requested by that tenant. 
+ * The solution is that Vault's Query Router checks the existence of that tenant's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of that tenant's deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
 
 ## Job conflict between MOVE operation and COPY operation
  * If a tenant's MOVE operation and COPY operation is concurrently executed, it causes job conflict and induces the data inconsistency issue in the cluster.
  * The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
-
-## Job conflict between deployment job and query job
- * A tenant's query job may conflicts with the deployment job to induce the data inconsistency issue in the cluster. There are two possibility of job conflict occurrence between deployment job and query job:
-   * If a tenant's deployment operation and query operation is concurrently executed, it causes job conflict to induce the data inconsistency issue. 
-   * If a tenant is being processed database transfer or replication but have not been finished yet, then the query job requested by that tenant should not be executed. The whole process of database transfer or replication should be fully completed before executing the query job requested by that tenant as mentioned in the previous section of Database transfer and Database replication. 
- * The solution is that Vault's Query Router checks the existence of deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of the deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
