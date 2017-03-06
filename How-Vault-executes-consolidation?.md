@@ -19,16 +19,19 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
 
 # What is job conflict?
 During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict.
+
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
 
+Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query. Vault's Deployment Master sends one of the deployment jobs to the cluster and executes the database transfer to move a tenant's data from the current parallel database to another. In the same time, Vault's Query Router routes the SQL Insert query to the same parallel database. 
+
 # How to avoid job conflict during executing consolidation?
-Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
+Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
 
 ## Job conflict between deployment job and query job
- * A tenant's query job may conflicts with the deployment job to induce the data inconsistency issue in the cluster. There are two possibility of job conflict occurrence between deployment job and query job:
+ * A tenant's query job may conflict with the deployment job to induce the data inconsistency issue in the cluster. There are two possibilities of job conflict occurrence between deployment job and query job:
    * If a tenant's deployment job and query job is concurrently executed, it causes job conflict to induce the data inconsistency issue. 
-   * If a tenant is being processed database transfer or replication but have not been finished yet, then the query job requested by that tenant should not be executed. The whole process of database transfer or replication should be fully completed before executing the query job requested by that tenant. 
+   * If a tenant is being processed database transfer or replication but has not been finished yet, then the query job requested by that tenant should not be executed. The whole process of database transfer or replication should be fully completed before executing the query job requested by that tenant. 
  * The solution is that Vault's Query Router checks the existence of that tenant's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of that tenant's deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
 
 ## Job conflict between MOVE operation and COPY operation
