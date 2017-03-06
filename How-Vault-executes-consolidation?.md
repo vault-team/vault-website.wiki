@@ -19,6 +19,8 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
 
 # What is job conflict?
 During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict.
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
 
 # How to avoid job conflict during executing consolidation?
 Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status are divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
