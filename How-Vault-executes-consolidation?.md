@@ -56,7 +56,17 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 
 ### 2. The uncompleted database transfer or replication process 
 
-If a tenant is being processed database transfer or replication process but has not been finished yet, then the query job requested by that tenant should not be executed. The whole process of database transfer or replication should be fully completed before executing the query job requested by that tenant. 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict2.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 1: The uncompleted database transfer or replication process</p>
+
+ 1. Vault's Deployment Master sends a deployment job (PDB COPY operation) to a parallel database instance (PDB0).  
+ 2. Replicates a tenant's data from the current parallel database (PDB0) to another (PDB1).
+ 3. Vault's Query Router routes the SQL Insert query to the parallel database instance (PDB0).
+ 4. The SQL Insert query is executed in the same parallel database (PDB0). 
+ 5. Vault's Deployment Master sends a deployment job (PDB COPY operation) to a parallel database instance (PDB0).  
+ 6. Replicates a tenant's data from the current parallel database (PDB0) to another (PDB2).
+
+From the above example, if a tenant's database transfer or replication process is being processed but has not been finished yet, then that tenant's query job should not be executed. The whole process of database transfer or replication should be fully completed before executing that tenant's query job. 
 
 ### Solution for job conflict
 
