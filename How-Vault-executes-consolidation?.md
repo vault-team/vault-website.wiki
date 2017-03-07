@@ -18,7 +18,7 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
  * After a tenant group's database replication is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
 
 # What is job conflict?
-During Vault's Deployment Master executing consolidation, Vault's Query Router routes the queries to the parallel database instances may induce job conflict.
+Job conflict may exist during Vault's Deployment Master executing consolidation and Vault's Query Router routes the query to the parallel database instances at the same time. It leads to the data integrity issue that the tenant's data on the parallel database instances is inconsistent in the same cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
@@ -31,7 +31,7 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
  5. Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance (PDB0).  
  6. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).
 
-The tenant's data get changed (become 'dirty' data) by the SQL Insert query while the tenant's data is moved to another parallel database (PDB2). The presence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. The data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving the tenant's data to PDB2 again.
+The tenant's data get changed (become 'dirty' data) by the SQL Insert query while the tenant's data is moved to another parallel database (PDB2). The presence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. The tenant's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving the tenant's data to PDB2 again. Job conflict exists among the PDB MOVE operations and the SQL Insert query which leads to the data integrity issue.
 
 # How to avoid job conflict during executing consolidation?
 Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
