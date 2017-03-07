@@ -23,16 +23,13 @@ During Vault's Deployment Master executing consolidation, Vault's Query Router r
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
 
-Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query. 
- 1. Step 1
- 2. Step 2
- 3. Step 3
-   * Item 3a
-   * Item 3b
-   * Item 3c
-  * Item 3a. Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance 
-
-and executes the database transfer to move a tenant's data from the current parallel database to another. In the same time, Vault's Query Router routes the SQL Insert query to the same parallel database. 
+Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.   
+ 1.  
+   a.  Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance (PDB0).  
+   b. Vault's Query Router routes the SQL Insert query to the parallel database instance (PDB0).
+ 2.  
+   a. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).  
+   b. At the same time, the SQL Insert query is executed in the same parallel database (PDB0). 
 
 # How to avoid job conflict during executing consolidation?
 Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
