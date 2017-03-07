@@ -41,7 +41,7 @@ Vault's Query Router and Vault's Deployment Master need to inspect the processin
 A tenant's query job may conflict with the deployment job to induce the data corruption issue in the cluster. There are two possibilities of job conflict occurrence between deployment job and query job:
 
 ### Reasons for job conflict 
-1. The concurrent execution of a tenant's deployment job and query job
+### 1. The concurrent execution of a tenant's deployment job and query job
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
