@@ -67,8 +67,8 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
  15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict. Therefore, Vault's Deployment Master submits the deployment jobs into the job queue for job conflict checking. 
  16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue for job conflict checking.
- 17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the database replication since database replication is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
- 18. Vault's Deployment Master sends the deployment job of database replication to the parallel database instances for execution. 
+ 17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the deployment job (MOVE job) since the job is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
+ 18. Vault's Deployment Master sends the MOVE job to the parallel database instances for execution. 
 
 ## 3. When a database user sends query request
 ### a. Query request with SQL SELECT query
