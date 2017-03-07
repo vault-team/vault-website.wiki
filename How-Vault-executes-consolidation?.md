@@ -31,6 +31,8 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
    a. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).  
    b. At the same time, the SQL Insert query is executed in the same parallel database (PDB0). 
 
+The tenant's data get changed (become 'dirty' data) by the SQL Insert query while the tenant's data is moved to another parallel database (PDB2). The presence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. To ensure data integrity, it requires awareness and control of dirty data by moving the tenant's data to PDB2 again
+
 # How to avoid job conflict during executing consolidation?
 Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
 
