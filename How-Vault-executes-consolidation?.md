@@ -44,7 +44,7 @@ A tenant's query job may conflict with the deployment job to induce the data cor
 ### 1. The concurrent execution of a tenant's deployment job and query job
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
+<p align="center">Figure 2: Concurrent execution of deployment job and query job</p>
 
 Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.   
  1.  
@@ -57,7 +57,7 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 ### 2. The uncompleted database transfer or replication process 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict2.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: The uncompleted database transfer or replication process</p>
+<p align="center">Figure 3: The uncompleted database transfer or replication process</p>
 
  1. Vault's Deployment Master sends a deployment job (PDB COPY operation) to a parallel database instance (PDB0).  
  2. Replicates a tenant's data from the current parallel database (PDB0) to another (PDB1).
@@ -71,10 +71,29 @@ From the above example, if a tenant's database transfer or replication process i
 ### Solution for job conflict
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Resolving job conflict between deployment job and query job</p>
+<p align="center">Figure 4: Resolving job conflict between deployment job and query job</p>
 
 The solution is that Vault's Query Router checks the existence of that tenant's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of that tenant's deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
 
 ## Job conflict between MOVE operation and COPY operation
+The deployment jobs are independent in the job queue, therefore we do not need to define any execution order for the deployment jobs execution.
+
+### Reasons for job conflict
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict3.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 5: MOVE operation execution before COPY operation</p>
+
+Data integrity can be ensured if the execution order of the deployment jobs is as the above example.
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict4.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 6: COPY operation execution before MOVE operation</p>
+
+Since the tenant's data has not been moved to PDB3, so the PDB COPY operation cannot be finished successfully. The MOVE operation moves the tenant's data to PDB2, therefore there is inconsistency in the cluster2.
+
  * If a tenant's MOVE operation and COPY operation is concurrently executed, it causes job conflict and induces the data inconsistency issue in the cluster.
- * The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
+
+### Solution for job conflict
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict5.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 7: Resolving job conflict between PDB MOVE operation and PDB COPY operation</p>
+
+The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
