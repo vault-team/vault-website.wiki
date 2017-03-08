@@ -56,6 +56,8 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 
 ### 2. The uncompleted database transfer or replication process 
 
+The job dependency exists if a job should start depends on the result of another job (job A must run before job B). Data integrity can be ensured if the execution order of the deployment jobs is as the above example.
+
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict2.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 3: The uncompleted database transfer or replication process</p>
 
@@ -76,22 +78,30 @@ From the above example, if a tenant's database transfer or replication process i
 The solution is that Vault's Query Router checks the existence of that tenant's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of that tenant's deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
 
 ## Job conflict between MOVE operation and COPY operation
-The deployment jobs are independent in the job queue, therefore we do not need to define any execution order for the deployment jobs execution.
+The deployment jobs should be independent in the job queue, therefore we do not need to define any execution order for the deployment jobs execution.
 
 ### Reasons for job conflict
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict3.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 5: MOVE operation execution before COPY operation</p>
 
-if job A must run before job B. Data integrity can be ensured if the execution order of the deployment jobs is as the above example.
+1. Vault's Deployment Master sends the PDB MOVE operation to PDB0.
+2. The PDB MOVE operation moves the tenant's data from PDB0 to PDB2.
+3. Vault's Deployment Master sends the PDB COPY operation to PDB2.
+4. The PDB COPY operation replicates the tenant's data (including the moved tenant's data) from PDB2 to PDB3.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict4.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 6: COPY operation execution before MOVE operation</p>
 
-Since the tenant's data has not been moved to PDB3, so the PDB COPY operation cannot be finished successfully. The MOVE operation moves the tenant's data to PDB2, therefore there is inconsistency in the cluster2. Therefore, the PDB MOVE operation must be executed before the PDB COPY operation.
+1. Vault's Deployment Master sends the PDB COPY operation to PDB2.
+2. The PDB COPY operation is failed to be completed since the tenant's data has not been moved to PDB3. 
+3. Vault's Deployment Master sends the PDB MOVE operation to PDB0.
+2. The MOVE operation moves the tenant's data from PDB0 to PDB2. 
+
+The job dependency exists in the job queue that the PDB MOVE operation must be executed before the PDB COPY operation. The wrong execution order brings job conflict and leads to data corruption issue in the cluster.
 
 ### Solution for job conflict
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict5.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 7: Resolving job conflict between PDB MOVE operation and PDB COPY operation</p>
 
-The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the id of the source parallel database instance will be modified as the id of the source parallel database instance of the conflicting MOVE operation.
+The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict. First, the conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the source parallel database instance will be modified as the source parallel database instance of the conflicting MOVE operation.
