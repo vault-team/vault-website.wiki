@@ -43,6 +43,8 @@ A tenant's query job may conflict with the deployment job to induce the data cor
 ### Reasons for job conflict 
 ### 1. The concurrent execution of a tenant's deployment job and query job
 
+The job conflict is due to a conflict in the nature of the concurrent deployment job and query job performed. As the case below, a query job (SQL Insert query) which modifies a tenant's database has a conflicting goal with a deployment job (PDB MOVE operation) that is moving that tenant's database to another.
+
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 2: Concurrent execution of deployment job and query job</p>
 
