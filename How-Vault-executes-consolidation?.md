@@ -7,15 +7,13 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
 
 ## Database transfer
  * A database transfer process involves a tenant's multiple MOVE operations. Each MOVE operation moves a tenant's data to a parallel database instance. 
- * If the tenant's data is already moved to all parallel database instances in the group, the tenant's database transfer process is completed.
- * All MOVE operations among a tenant's database transfer process hold the same unique identifier - changes_id. This unique identifier helps to inspect the completion of a tenant's database transfer process. If the changes_id of the current finished MOVE operation is checked to be the last one, then the tenant's database transfer process is completed.
- * After a tenant's database transfer process is completed, the tenant's tenant group id in the Vault's backend database will be updated 
+ * A tenant's database transfer process is completed if the tenant's data is already moved to all parallel database instances in the group.
+ * After a tenant's database transfer process is completed, the tenant group information of the tenant will be updated in the Vault's backend database.
 
 ## Database replication
  * A database replication process involves a tenant group's multiple COPY operations. Each COPY operation replicates a tenant's data to the newly created parallel database instance.
- * If the tenants' data is already replicated to the newly created parallel database instances in the group, tenant group's database replication process is completed.
- * All COPY operations among a tenant group's database replication process hold the same changes_id to inspect the completion of a tenant group's database replication process. If the changes_id of the current finished COPY operation is checked to be the last one, then the tenant group's database replication process is completed.
- * After a tenant group's database replication process is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
+ * A tenant group's database replication process is completed if the tenants' data is already replicated to the newly created parallel database instances in the group.
+ * After a tenant group's database replication process is completed, the tenant group information of the newly created parallel database instance will be updated in the Vault's backend database.
 
 # 2. What is job conflict?
 Job conflict happens when a job submitted for processing is in conflict with the another active or queued job.  It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
@@ -43,7 +41,7 @@ A tenant's query job may conflict with the deployment job to induce the data cor
 ### Reasons for job conflict 
 ### 1. The concurrent execution of a tenant's deployment job and query job
 
-The job conflict is due to a conflict in the nature of the concurrent deployment job and query job performed. As the case below, a query job (SQL Insert query) which modifies a tenant's database has a conflicting goal with a deployment job (PDB MOVE operation) that is moving that tenant's database to another.
+The job conflict is due to a conflict in the nature of the job performed. As the case below, a query job (SQL Insert query) which modifies a tenant's database has a conflicting goal with a deployment job (PDB MOVE operation) that is moving that tenant's data to another parallel database instance.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 2: Concurrent execution of deployment job and query job</p>
