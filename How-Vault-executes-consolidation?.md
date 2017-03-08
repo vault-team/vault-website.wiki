@@ -110,8 +110,8 @@ The job dependency exists in the job queue that the PDB MOVE operation must be e
 <p align="center">Figure 7: Resolving job conflict between PDB MOVE operation and PDB COPY operation</p>
 
 The solution is to modify the job content of the COPY operation in the job queue for resolving the job conflict as shown in the above figure. 
-1. The conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the source parallel database instance will be modified as the source parallel database instance of the conflicting MOVE operation.
-2. Vault's Deployment Master sends the simulated PDB MOVE operation (originally PDB COPY operation) to PDB0.
-3. The simulated PDB MOVE operation moves tenant's data from PDB0 to PDB3.
-4. Vault's Deployment Master sends the PDB COPY operation to PDB1.
-5. The PDB MOVE operation moves tenant's data from PDB0 to PDB2.
+ 1. The conflicting COPY operations will be simulated as MOVE operation (replace the job name from COPY to MOVE in the job queue). Next, the source parallel database instance will be modified as the source parallel database instance of the conflicting MOVE operation.
+ 2. Vault's Deployment Master sends the simulated PDB MOVE operation (originally PDB COPY operation) to PDB0.
+ 3. The simulated PDB MOVE operation moves tenant's data from PDB0 to PDB3.
+ 4. Vault's Deployment Master sends the PDB COPY operation to PDB1.
+ 5. The PDB MOVE operation moves tenant's data from PDB0 to PDB2.
