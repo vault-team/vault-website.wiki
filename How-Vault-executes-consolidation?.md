@@ -18,7 +18,7 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
  * After a tenant group's database replication process is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
 
 # 2. What is job conflict?
-Job conflict may exist during Vault's Deployment Master executing consolidation and Vault's Query Router routes the query to the parallel database instances at the same time. It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
+Job conflict happens when a job submitted for processing is in conflict with the another active job. It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
