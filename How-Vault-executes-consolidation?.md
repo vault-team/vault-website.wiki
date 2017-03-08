@@ -20,53 +20,53 @@ Job conflict happens when a job submitted for processing is in conflict with the
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
-
-Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.   
+   
  1. Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance (PDB0).  
- 2. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).
+ 2. Move the tenant A's data from the current parallel database (PDB0) to another (PDB2).
  3. Vault's Query Router routes the SQL Insert query to the parallel database instance (PDB0).
- 4. The SQL Insert query is executed in the same parallel database (PDB0). 
+ 4. The tenant A's SQL Insert query is executed in the same parallel database (PDB0). 
  5. Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance (PDB0).  
  6. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).
 
-The tenant's data get changed (become 'dirty' data) by the SQL Insert query while the tenant's data is moved to another parallel database (PDB2). The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. The tenant's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving the tenant's data to PDB2 again. Job conflict exists among the PDB MOVE operations and the SQL Insert query which leads to the data corruption issue.
+The tenant A's data get changed (become 'dirty' data) by the SQL Insert query while the tenant A's data is moved to another parallel database (PDB2). The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. The tenant's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving the tenant's data to PDB2 again. Job conflict exists among the PDB MOVE operations and the SQL Insert query which leads to the data corruption issue.
 
 # 3. How to avoid job conflict during executing consolidation?
 Vault's Query Router and Vault's Deployment Master need to inspect the processing deployment jobs and query jobs (SQL IUD query) with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress and status of deployment jobs and query jobs in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job executing job conflict checking or proceeding the job execution. 
 
+Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
+
 ## Job conflict between deployment job and query job
 
-A tenant's query job may conflict with the deployment job to induce the data corruption issue in the cluster. There are two possibilities of job conflict occurrence between deployment job and query job:
+The tenant A's query job may conflict with the deployment job to induce the data corruption issue in the cluster. There are two possibilities of job conflict occurrence between deployment job and query job:
 
 ### Reasons for job conflict 
 ### 1. The concurrent execution of a tenant's deployment job and query job
 
-The job conflict is due to a conflict in the nature of the job performed. As the case below, a query job (SQL Insert query) which modifies a tenant's database has a conflicting goal with a deployment job (PDB MOVE operation) that is moving that tenant's data to another parallel database instance.
+This job conflict is due to a conflict in the nature of the job performed. As the case below, a query job (SQL Insert query) which modifies a tenant's database has a conflicting goal with a deployment job (PDB MOVE operation) that is moving that tenant's data to another parallel database instance.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 2: Concurrent execution of deployment job and query job</p>
-
-Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.   
+   
  1.  
-   a.  Vault's Deployment Master sends a deployment job (PDB MOVE operation) to a parallel database instance (PDB0).  
+   a.  Vault's Deployment Master sends the deployment job (PDB MOVE operation) to the parallel database instance (PDB0).  
    b. Vault's Query Router routes the SQL Insert query to the parallel database instance (PDB0).
  2.  
-   a. Move a tenant's data from the current parallel database (PDB0) to another (PDB2).  
-   b. At the same time, the SQL Insert query is executed in the same parallel database (PDB0).
+   a. Moves tenant A's data from the current parallel database (PDB0) to another (PDB2).  
+   b. At the same time, tenant A's SQL Insert query is executed in the same parallel database (PDB0).
 
 ### 2. The uncompleted database transfer or replication process 
 
-This job conflict is due to a conflicting dependency of the jobs. The job dependency exists if a job should start depends on the result of another job (job A must run before job B). In the case below, a tenant's query job (SQL Insert query) must be executed after that tenant's deployment jobs (PDB COPY operation) is completed.
+This job conflict is due to a conflicting dependency of the jobs. The job dependency exists if a job should start depends on the result of another job (job A must run before job B). In the case below, a tenant's query job (SQL Insert query) must be executed after the deployment jobs (PDB COPY operation) is completed.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict2.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 3: The uncompleted database transfer or replication process</p>
 
- 1. Vault's Deployment Master sends a deployment job (PDB COPY operation) to a parallel database instance (PDB0).  
- 2. Replicates a tenant's data from the current parallel database (PDB0) to another (PDB1).
+ 1. Vault's Deployment Master sends the deployment job (PDB COPY operation) to the parallel database instance (PDB0).  
+ 2. Replicates tenant A's data from the current parallel database instance (PDB0) to another (PDB1).
  3. Vault's Query Router routes the SQL Insert query to the parallel database instance (PDB0).
- 4. The SQL Insert query is executed in the same parallel database (PDB0). 
- 5. Vault's Deployment Master sends a deployment job (PDB COPY operation) to a parallel database instance (PDB0).  
- 6. Replicates a tenant's data from the current parallel database (PDB0) to another (PDB2).
+ 4. Tenant A's SQL Insert query is executed in the same parallel database (PDB0). 
+ 5. Vault's Deployment Master sends the deployment job (PDB COPY operation) to the parallel database instance (PDB0).  
+ 6. Replicates tenant A's data from the current parallel database (PDB0) to another (PDB2).
 
 From the above example, if a tenant's database transfer or replication process is being processed but has not been finished yet, then that tenant's query job should not be executed. The whole process of database transfer or replication should be fully completed before executing that tenant's query job. 
 
@@ -78,7 +78,7 @@ From the above example, if a tenant's database transfer or replication process i
 The solution is that Vault's Query Router checks the existence of that tenant's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of that tenant's deployment job with 'Pending' or 'Processing' job status, the query job then could be executed.
 
 ## Job conflict between MOVE operation and COPY operation
-The deployment jobs should be independent in the job queue, therefore we do not need to define any execution order for the deployment jobs execution.
+The deployment jobs should have no job dependency in the job queue, therefore we do not need to define any execution order for the job execution.
 
 ### Reasons for job conflict
 
@@ -88,17 +88,17 @@ This job conflict is also due to a conflicting dependency of the jobs. In the ca
 <p align="center">Figure 5: MOVE operation execution before COPY operation</p>
 
 1. Vault's Deployment Master sends the PDB MOVE operation to PDB0.
-2. The PDB MOVE operation moves the tenant's data from PDB0 to PDB2.
+2. The PDB MOVE operation moves tenant A's data from PDB0 to PDB2.
 3. Vault's Deployment Master sends the PDB COPY operation to PDB2.
-4. The PDB COPY operation replicates the tenant's data (including the moved tenant's data) from PDB2 to PDB3.
+4. The PDB COPY operation replicates tenant A's data (including the moved tenant's data) from PDB2 to PDB3.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict4.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 6: COPY operation execution before MOVE operation</p>
 
 1. Vault's Deployment Master sends the PDB COPY operation to PDB2.
-2. The PDB COPY operation is failed to be completed since the tenant's data has not been moved to PDB3. 
+2. The PDB COPY operation is failed to be completed since tenant A's data has not been moved to PDB3. 
 3. Vault's Deployment Master sends the PDB MOVE operation to PDB0.
-2. The MOVE operation moves the tenant's data from PDB0 to PDB2. 
+4. The MOVE operation moves tenant A's data from PDB0 to PDB2. 
 
 The job dependency exists in the job queue that the PDB MOVE operation must be executed before the PDB COPY operation. The wrong execution order brings job conflict and leads to data corruption issue in the cluster.
 
