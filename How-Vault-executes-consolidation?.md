@@ -18,7 +18,7 @@ Vault's Deployment Master generates deployment jobs (partition consolidation-pro
  * After a tenant group's database replication process is completed, the newly created parallel database instance's tenant group id in the Vault's backend database will be updated
 
 # 2. What is job conflict?
-Job conflict happens when a job submitted for processing is in conflict with the another active job. It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
+Job conflict happens when a job submitted for processing is in conflict with the another active or queued job.  It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Concurrent execution of deployment job and query job</p>
@@ -82,14 +82,12 @@ The deployment jobs are independent in the job queue, therefore we do not need t
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict3.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 5: MOVE operation execution before COPY operation</p>
 
-Data integrity can be ensured if the execution order of the deployment jobs is as the above example.
+if job A must run before job B. Data integrity can be ensured if the execution order of the deployment jobs is as the above example.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict4.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 6: COPY operation execution before MOVE operation</p>
 
-Since the tenant's data has not been moved to PDB3, so the PDB COPY operation cannot be finished successfully. The MOVE operation moves the tenant's data to PDB2, therefore there is inconsistency in the cluster2.
-
- * If a tenant's MOVE operation and COPY operation is concurrently executed, it causes job conflict and induces the data inconsistency issue in the cluster.
+Since the tenant's data has not been moved to PDB3, so the PDB COPY operation cannot be finished successfully. The MOVE operation moves the tenant's data to PDB2, therefore there is inconsistency in the cluster2. Therefore, the PDB MOVE operation must be executed before the PDB COPY operation.
 
 ### Solution for job conflict
 
