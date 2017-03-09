@@ -75,7 +75,14 @@ From the above example, if tenant A's database replication process is being proc
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
 
-The solution is that Vault's Query Router checks the existence of tenant A's deployment jobs with either 'Pending' or 'Processing' job status with Vault's Deployment Master. If there is no existence of tenant A's deployment job with 'Pending' or 'Processing' job status, tenant A's query job then could be executed.
+1. Vault's Deployment Master updates a deployment job's status to 'Processing'.
+2. Vault's Deployment Master obtains tenant A's deployment job 
+3. Vault's Deployment Master sends the deployment job (PDB MOVE operation) to PDB0.
+4. Moves tenant A's data from PDB0 to PDB2.
+5. Vault's Query Router updates a query job's status to 'Processing' for checking the job conflict existence.
+6. Vault's Query Router obtains tenant A's query job and checks the existence of tenant A's deployment jobs with either 'Pending' or 'Processing' job status in the job queue. If there is no existence of tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could be executed. (skip step 7)
+7. If there are tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. (go back to step 5)
+8. Vault's Query Router routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
 
 ## Job conflict between PDB MOVE operation and PDB COPY operation
 The deployment jobs should have no job dependency in the job queue, therefore we do not need to define any execution order for the job execution.
