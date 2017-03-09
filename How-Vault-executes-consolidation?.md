@@ -95,8 +95,8 @@ This job conflict is also due to a conflicting dependency of the jobs. In the ca
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict4.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 6: Tenant A's PDB COPY operation execution before PDB MOVE operation</p>
 
-1. Vault's Deployment Master sends the PDB COPY operation to PDB0.
-2. Tenant A's PDB COPY operation is failed to be completed since tenant A's data has not been moved to PDB3. 
+1. Vault's Deployment Master sends the PDB COPY operation to PDB2.
+2. Tenant A's PDB COPY operation is failed to be completed since tenant A's data has not been moved to PDB2. 
 3. Vault's Deployment Master sends the PDB MOVE operation to PDB0.
 4. Tenant A's MOVE operation moves tenant A's data from PDB0 to PDB2. 
 
