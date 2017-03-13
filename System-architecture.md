@@ -80,6 +80,9 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
  3. Vault's Query Router routes the SQL SELECT query to the parallel database instance chosen in the first step.
 
 ### b. Query request with SQL IUD query
+
+The eager update propagation approaches apply the changes to all the replicas. When the update transaction commits, all the copies have the same value. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. Eager techniques typically enforce strong mutual consistency criteria.
+
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
