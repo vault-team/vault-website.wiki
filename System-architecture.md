@@ -75,9 +75,10 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL SELECT query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL SELECT query to Vault's Query Router. Vault's Query Router identifies the database user's cluster and checks the amount of query executions on each parallel database instance in the same cluster. The fewer query executions on the parallel database instance, the lower workload it will be. The parallel database instance with the lowest workload in the cluster will be chosen for the database connection.
- 2. Vault's backend database records the SQL SELECT query to keep track of the query history of that tenant on its parallel database instance(s).
- 3. Vault's Query Router routes the SQL SELECT query to the parallel database instance chosen in the first step.
+ 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL SELECT query to Vault's Query Router. 
+  * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
+ 2. The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
+ 3. Vault's Query Router routes the SQL SELECT query to the available parallel database instance chosen in the first step.
 
 ### b. Query request with SQL IUD query
 
