@@ -1,7 +1,3 @@
-# 1. How to consolidate tenants onto the clusters?
-Vault's Deployment Master executes consolidation based on the deployment plan. The consolidation involves two steps:
-
-
 # 2. What is job conflict?
 Job conflict happens when a job submitted for processing is in conflict with the another active or queued job.  It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
 
@@ -41,12 +37,12 @@ This job conflict is due to a conflict in the nature of the job performed. As th
    a. Moves tenant A's data from PDB0 to PDB2.  
    b. At the same time, tenant A's SQL Insert query is executed in the same parallel database (PDB0).
 
-### 2. The uncompleted database transfer or replication process 
+### 2. The uncompleted database migration or replication process 
 
 This job conflict is due to a conflicting dependency of the jobs. The job dependency exists if a job should start depends on the result of another job (job A must run before job B). In the case below, tenant A's query job (SQL Insert query) must be executed after the deployment jobs (PDB COPY operation) is completed.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict2.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 3: The uncompleted tenant A's database transfer or replication process</p>
+<p align="center">Figure 3: The uncompleted tenant A's database migration or replication process</p>
 
  1. Vault's Deployment Master sends the deployment job (PDB COPY operation) to PDB0.  
  2. Replicates tenant A's data from PDB0 to PDB1.
