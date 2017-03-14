@@ -81,20 +81,19 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 
 ### b. Query request with SQL IUD query
 
-Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. When the update transaction commits, all the replicas have the same value. 
+Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas have identical values when the update transaction terminates.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connections and sends a SQL Insert query to Vault's Query Router.               
-  * Vault's Query Router identifies the database user's cluster and establishes the database connections for all parallel database instances in the group.
+ 1. With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router and sends a SQL Insert query to Vault's Query Router.               
 
- 2. Vault's Deployment Master need to check the processing query jobs executed by Vault's Query Router before executing the deployment job to avoid job conflict. Therefore, Vault's Query Router submits the SQL Insert query (query job) to the job queue for job conflict checking. 
+ 2. The database updates should be performed when all replicas are in mutually consistent state (all the replicas have identical values), so the execution of the SQL Insert query may need to be delayed. Vault's Query Router submits the SQL Insert query (query job) to the job queue in increasing timestamp order.  
 
- 3. Vault's backend database records the SQL SELECT query to keep track of the query history of that tenant on its parallel database instance(s).
+ 3. The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
  
- 4. Updates the status of a query job from 'Pending' to 'Processing' in the job queue for job conflict checking.
+ 4. Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit the start of the database migration job and database replication job.
 
- 5. Vault's Query Router checks the processing deployment jobs executed by Vault's Deployment Master before executing that query job. The query job will be executed if no job conflict is found. For example, the SQL Insert query is examined to be available for execution. If the job conflict exists, the status of the query job will be set back to 'Pending' status in the job queue for the next execution attempt.
+ 5. If no database migraton job or database replication job is being executed by Vault's Deployment Master, all replicas are in mutually consistent state, then the SQL Insert query will be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
 
- 6. Vault's Query Router sends the SQL Insert query to the relative cluster for query execution. 
+ 6. Vault's Query Router sends the SQL Insert query to one of the replicas for query execution. 
