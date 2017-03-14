@@ -46,7 +46,13 @@ Below are four workflow examples demonstrate the interaction between Vault, Trov
 Other supplements：  
 Trove's Conductor listens to Trove's message bus and receives the heartbeat message (information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
-## 2. When performance SLA guarantee of a tenant is violated
+## 2. When performance SLA guarantee of tenants is violated
+Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two steps:
+ * Database migration
+  * Shipping a tenant's data from the source to the destination [parallel database instance]
+
+ * Database replication
+  * replicates tenants' data to maintain multiple data copies in the cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of a tenant is violated</p> 
@@ -95,6 +101,6 @@ Vault provides replication transparency for handling the management of the repli
  
  4. Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit the start of the database migration job and database replication job.
 
- 5. If no database migraton job or database replication job is being executed by Vault's Deployment Master, all replicas are in mutually consistent state, then the SQL Insert query will be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
+ 5. If no database migration job or database replication job is being executed by Vault's Deployment Master, all replicas are in mutually consistent state, then the SQL Insert query will be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
 
  6. Vault's Query Router sends the SQL Insert query to one of the replicas for query execution. 
