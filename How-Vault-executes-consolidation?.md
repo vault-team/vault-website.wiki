@@ -1,13 +1,6 @@
 # 1. How to consolidate tenants onto the clusters?
 Vault's Deployment Master executes consolidation based on the deployment plan. The consolidation involves two steps:
 
-## Database migration
- * Shipping the tenant's data from the source to the destination [parallel database instance]
- * As tenant's data move, the system directory must be updated to reflect the new location. The tenant information will be updated in Vault's backend database to maintain the reliability of the system.  
-
-## Database replication
- * replicates tenant's data to maintain multiple data copies in the cluster.
- * As multiple data copies are replicated in the cluster, the tenant information will also be updated in Vault's backend database.
 
 # 2. What is job conflict?
 Job conflict happens when a job submitted for processing is in conflict with the another active or queued job.  It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
