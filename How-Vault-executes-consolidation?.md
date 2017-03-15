@@ -1,16 +1,6 @@
 # 2. What is job conflict?
 Job conflict happens when a job submitted for processing is in conflict with the another active or queued job.  It leads to the data corruption issue that the tenant's data on the parallel database instances in the same cluster is inconsistent.
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Concurrent execution of tenant A's deployment job and query job</p>
-   
- 1. Vault's Deployment Master sends the migration job to PDB0.  
- 2. Moves tenant A's data from PDB0 to PDB2.
- 3. Vault's Query Router routes the SQL Insert query to PDB0.
- 4. Tenant A's SQL Insert query is executed in the same parallel database (PDB0). 
- 5. Vault's Deployment Master sends the migration job to PDB0.  
- 6. Moves tenant A's data from PDB0 to PDB3.
-
 Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data is already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. Job conflict exists among the PDB MOVE operations and the SQL Insert query which leads to the data corruption issue.
 
 # 3. How to avoid job conflict during executing consolidation?
