@@ -119,8 +119,9 @@ Vault's Query Router and Vault's Deployment Master need to inspect the processin
 4. Moves tenant A's data from PDB0 to PDB2.
 5. Vault's Query Router updates a query job's status to 'Processing' for checking the job conflict existence.
 6. Vault's Query Router obtains tenant A's query job and checks the existence of tenant A's deployment jobs with either 'Pending' or 'Processing' job status in the job queue. If there is no existence of tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could be executed. (skip step 7)
-7. If there are tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. (go back to step 5)
-8. Vault's Query Router routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
+7. If there are tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
+8. Goes through step 1 to step 3, then moves tenant A's data from PDB0 to PDB3.
+9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 3. When a database user sends query request
 ### a. Query request with read-only query
