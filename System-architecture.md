@@ -91,17 +91,19 @@ Let's assume that Vault's Deployment Master has received the deployment plan in 
 
 ### c. Updates conflict with database replication/migration
 #### The cause of the conflict
-A tenant's update query (i.e. query job in job queue) may conflict with database replication/migration (i.e. deployment job in job queue) to induce the data corruption issue in the cluster. As the case below, tenant A's update query which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database instance.
+A tenant's update query (also known as query job in job queue) may conflict with database replication/migration (also known as deployment job in job queue) to induce the data corruption issue in the cluster. As the case below, tenant A's update query which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database instance.
+
+Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 2: Concurrent execution of tenant A's deployment job and query job</p>
    
  1.  
-    a. Vault's Deployment Master sends the deployment job (database migration) to PDB0.  
+    a. Vault's Deployment Master initiates PDB0 to execute database migration.  
     b. Vault's Query Router routes the SQL Insert query to PDB0.
  2.  
     a. Moves tenant A's data from PDB0 to PDB2.  
-    b. At the same time, tenant A's SQL Insert query is executed in the same parallel database (PDB0).
+    b. At the same time, tenant A's SQL Insert query is executed within the same parallel database (PDB0).
 
 Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data is already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. SQL Insert query conflicts with database migration which leads to the data corruption issue.
 
@@ -109,8 +111,6 @@ Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while 
 
 #### The solution to the conflict
 Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and update query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and update query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
-
-Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
