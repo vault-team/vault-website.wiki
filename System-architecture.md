@@ -47,12 +47,12 @@ Other supplements：
 Trove's Conductor listens to Trove's message bus and receives the heartbeat message (information about the database instance including the status of the database instance) from Trove's Guest Agent. Trove's Conductor receives the heartbeat message and updates the status of the parallel database instance in Trove's backend database.
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two steps:
+Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two components:
  * Database migration
-   * Shipping a tenant's data from the source to the destination [parallel database instance]
+   * Shipping a tenant's data from the source to the destination parallel database.
 
  * Database replication
-   * replicates tenants' data to maintain multiple data copies in the cluster.
+   * Replicating tenants' data to maintain multiple data copies in the cluster.
 
 ### a. Meet the replication factor for high availability
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
@@ -73,8 +73,8 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
  15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict. Therefore, Vault's Deployment Master submits the deployment jobs into the job queue for job conflict checking. 
- 16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue for job conflict checking.
- 17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the deployment job (database replication) since the job is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
+ 16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue.
+ 17. Vault's Deployment Master obtains the deployment job (database replication).
  18. Vault's Deployment Master initiates PDB0 to execute database replication.
  19. Replicates tenants' data from PDB0 to PDB1.
  20. Goes through step 16 to 17, the continuous database replication will be executed to replicate tenants' data from PDB0 to PDB2.
