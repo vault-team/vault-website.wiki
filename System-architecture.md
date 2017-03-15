@@ -77,18 +77,19 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the deployment job (database replication) since the job is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
  18. Vault's Deployment Master initiates PDB0 to execute database replication.
  19. Replicates tenants' data from PDB0 to PDB1.
- 20. Goes through step 16 to 17, then continue database replication to replicate tenants' data continuously from PDB0 to PDB2.
+ 20. Goes through step 16 to 17, the continuous database replication will be executed to replicate tenants' data from PDB0 to PDB2.
 
 ### b. Ensure a low active tenant ratio within each tenant group
 Let's assume that Vault's Deployment Master has received the deployment plan in the following figures.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Concurrent execution of tenant A's deployment job and query job</p>
- 1. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue.
- 2. Vault's Deployment Master obtains the deployment job (database migration). 
- 3. Vault's Deployment Master initiates the PDB0 to execute database migration.  
- 4. Moves an over-active tenant A's data from PDB0 to PDB2.
- 5. Go through step 1 to 3, then continue database migration to move tenant A's data from PDB0 to PDB3.
+<p align="center">Figure 1: Execution of tenant A's database migration</p>
+
+ 1. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue. 
+ 2. Vault's Deployment Master obtains the deployment job (database migration).  
+ 3. Vault's Deployment Master initiates the PDB0 to execute database migration.   
+ 4. Moves the over-active tenant A's data from PDB0 to PDB2. 
+ 5. Goes through step 1 to 3, the continuous database migration will be executed to move tenant A's data from PDB0 to PDB3.
 
 ### c. Updates conflict with database replication/migration
 #### The cause of the conflict
