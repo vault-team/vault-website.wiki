@@ -49,15 +49,16 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 ## 2. When performance SLA guarantee of tenants is violated
 Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two steps:
  * Database migration
-  * Shipping a tenant's data from the source to the destination [parallel database instance]
+   * Shipping a tenant's data from the source to the destination [parallel database instance]
 
  * Database replication
-  * replicates tenants' data to maintain multiple data copies in the cluster.
+   * replicates tenants' data to maintain multiple data copies in the cluster.
 
+### a. Meet the replication factor for high availability
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of a tenant is violated</p> 
 
- 1. Vault's tenant Activity Monitor collects the query history of tenants from Vault's backend database and derives tenant activities on their parallel database instance(s).
+ 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database and derives tenant activities on their parallel database instance(s).
  2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and tenant activities.
  3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's tenant Activity Monitor. The deployment plan identifies how the tenants deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
  4. Vault's Deployment Master invokes Trove's API server to create cluster.
@@ -73,8 +74,22 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
  15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict. Therefore, Vault's Deployment Master submits the deployment jobs into the job queue for job conflict checking. 
  16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue for job conflict checking.
- 17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the deployment job (PDB MOVE operation) since the job is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
- 18. Vault's Deployment Master sends the PDB MOVE operation to the parallel database instances for execution. 
+ 17. Vault's Deployment Master checks the processing query jobs executed by Vault's Query Router before executing that deployment job. The deployment job could be executed if no job conflict is detected. In this case, Vault's Deployment Master obtains the deployment job (database replication) since the job is examined to be available for execution. If the job conflict exists, the status of the deployment job will be set back to 'Pending' status in the job queue for the next execution attempt
+ 18. Vault's Deployment Master initiates PDB0 to execute database replication.
+ 19. Replicates tenants' data from PDB0 to PDB1.
+ 20. Replicates tenants' data from PDB0 to PDB2.
+
+### b. Ensure a low active tenant ratio within each tenant group
+Let's assume that Vault's Deployment Master has received the deployment plan in the following figures.
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 1: Concurrent execution of tenant A's deployment job and query job</p>
+   
+ 1. Vault's Deployment Master initiates the PDB0 to execute database migration.  
+ 2. Moves an over-active tenant A's data from PDB0 to PDB2.
+ 3. Moves tenant A's data from PDB0 to PDB3.
+
+### b. Updates conflict with database replication/migration
 
 ## 3. When a database user sends query request
 ### a. Query request with SQL SELECT query
