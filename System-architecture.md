@@ -89,7 +89,20 @@ Let's assume that Vault's Deployment Master has received the deployment plan in 
  2. Moves an over-active tenant A's data from PDB0 to PDB2.
  3. Moves tenant A's data from PDB0 to PDB3.
 
-### b. Updates conflict with database replication/migration
+### c. Updates conflict with database replication/migration
+This conflict is due to a conflict in the nature of the job performed. As the case below, tenant A's query job (SQL Insert query) which modifies tenant A's database has a conflicting goal with tenant A's deployment job (PDB MOVE operation) that is moving tenant A's data to another parallel database instance.
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
+<p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
+
+1. Vault's Deployment Master updates a deployment job's status to 'Processing'.
+2. Vault's Deployment Master obtains tenant A's deployment job 
+3. Vault's Deployment Master sends the deployment job (PDB MOVE operation) to PDB0.
+4. Moves tenant A's data from PDB0 to PDB2.
+5. Vault's Query Router updates a query job's status to 'Processing' for checking the job conflict existence.
+6. Vault's Query Router obtains tenant A's query job and checks the existence of tenant A's deployment jobs with either 'Pending' or 'Processing' job status in the job queue. If there is no existence of tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could be executed. (skip step 7)
+7. If there are tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. (go back to step 5)
+8. Vault's Query Router routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 3. When a database user sends query request
 ### a. Query request with SQL SELECT query
