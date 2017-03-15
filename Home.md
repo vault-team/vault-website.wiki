@@ -20,4 +20,3 @@ More details about Vault's technology could be found here: [Parallel Analytics a
     
 * Developer:
     * [System architecture](https://github.com/vault-team/vault-website/wiki/System-architecture)
-    * [How Vault executes consolidation?](https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F)
