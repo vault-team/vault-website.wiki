@@ -13,9 +13,9 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances following the deployment plan. Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid the issue of database inconsistency (will be discussed in 2c).  
+ * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances following the deployment plan (will be discussed more in section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid the issue of database inconsistency (will be discussed in section 2c).  
 
- * Query Router: determines a query should be routed to which parallel database instance(s). Vault's Query Router routes queries based on different categories of the SQL query. SQL queries are divided into two major categories: read-only query (will be discussed in 3a) and update query (will be discussed in 3b). 
+ * Query Router: determines a query should be routed to which parallel database instance(s). Vault's Query Router routes queries based on different categories of the SQL query. SQL queries are divided into two major categories: SQL Select query (will be discussed in section 3a) and SQL IUD query (will be discussed in section 3b). 
   
 Below are three workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3) When a database user sends query request.
 
@@ -87,7 +87,7 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 
  1. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue. 
  2. Vault's Deployment Master obtains the deployment job (database migration).  
- 3. Vault's Deployment Master initiates the PDB0 to execute database migration.   
+ 3. Vault's Deployment Master initiates PDB0 to execute database migration.   
  4. Moves the over-active tenant A's data from PDB0 to PDB2. 
  5. Goes through step 1 to 3 again, the continuous tenant A's database migration will be executed to move tenant A's data from PDB0 to PDB3. 
 
@@ -95,7 +95,7 @@ After that, tenant A's database migration has been completed since tenant A's da
 
 ### c. Updates conflict with database replication/migration
 #### The cause of the conflict
-A tenant's update query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, tenant A's update query (SQL Insert query) which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database.
+A tenant's SQL IUD query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, tenant A's SQL IUD query (SQL Insert query) which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database.
 
 Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
 
@@ -112,7 +112,7 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
 
 #### The solution to the conflict
-From the above case, tenant A's database migration should be completed without interruption of tenant A's update query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and update query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and update query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
+From the above case, tenant A's database migration should be completed without interruption of tenant A's SQL IUD query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
@@ -128,16 +128,16 @@ From the above case, tenant A's database migration should be completed without i
 9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 3. When a database user sends query request
-### a. Query request with read-only query
+### a. Query request with SQL Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL SELECT query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes a connection and sends a SQL SELECT query to Vault's Query Router. 
-   * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
+ 1. With Vault's JDBC Driver, a database user establishes a connection and sends a SQL Select query to Vault's Query Router. 
+    * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
  2. The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
  3. As Vault's Query Router finds that PDB0 has the lowest workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
 
-### b. Query request with update query
+### b. Query request with SQL IUD query
 
 Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas have identical values when the update transaction terminates.
 
