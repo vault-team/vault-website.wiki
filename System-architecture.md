@@ -75,7 +75,9 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  17. Vault's Deployment Master obtains the deployment job (database replication).
  18. Vault's Deployment Master initiates PDB0 to execute database replication.
  19. Replicates tenants' data from PDB0 to PDB1.
- 20. Goes through step 16 to 17 again, the continuous database replication of the cluster will be executed to replicate tenants' data from PDB0 to PDB2. After that, database replication of the cluster has been completed since parallel databases (PDB0, PDB1, PDB2) are totally copied and mutually consistent.
+ 20. Goes through step 16 to 17 again, the continuous database replication of the cluster will be executed to replicate tenants' data from PDB0 to PDB2. 
+
+After that, database replication of the cluster has been completed since parallel databases (PDB0, PDB1, PDB2) are totally copied and mutually consistent. 
 
 ### b. Ensure a low active tenant ratio within each tenant group
 Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
@@ -87,7 +89,9 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
  2. Vault's Deployment Master obtains the deployment job (database migration).  
  3. Vault's Deployment Master initiates the PDB0 to execute database migration.   
  4. Moves the over-active tenant A's data from PDB0 to PDB2. 
- 5. Goes through step 1 to 3 again, the continuous tenant A's database migration will be executed to move tenant A's data from PDB0 to PDB3. After that, tenant A's database migration has been completed since tenant A's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2.
+ 5. Goes through step 1 to 3 again, the continuous tenant A's database migration will be executed to move tenant A's data from PDB0 to PDB3. 
+
+After that, tenant A's database migration has been completed since tenant A's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ### c. Updates conflict with database replication/migration
 #### The cause of the conflict
