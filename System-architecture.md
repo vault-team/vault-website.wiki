@@ -17,7 +17,7 @@ Vault consists of seven main components:
 
  * Query Router: determines a query should be routed to which parallel database instance(s). Vault's Query Router routes queries based on different categories of the SQL query. SQL queries are divided into two major categories: read-only query (will be discussed in 3a) and update query (will be discussed in 3b). 
   
-Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3) When a database user sends query request.
+Below are three workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3) When a database user sends query request.
 
 ## 1. Create a parallel database instance
 
