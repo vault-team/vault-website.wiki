@@ -13,11 +13,11 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs for deploying tenants onto parallel database instances following the deployment plan. Vault's Deployment Master checks the processing query jobs (SQL IUD queries executing on the parallel database) with Vault's Query Router before executing the deployment job to avoid job conflict.  Please visit the following link for the details of managing the job conflict: [https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation](https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation)
+ * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances following the deployment plan. Vault's Deployment Master checks the processing query jobs (SQL IUD queries executing on the parallel database) with Vault's Query Router before executing the deployment job to avoid job conflict.  Please visit the following link for the details of managing the job conflict: [https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation](https://github.com/vault-team/vault-website/wiki/How-Vault-executes-consolidation%3F#how-to-avoid-job-conflict-during-executing-consolidation)
 
  * Query Router: determines a query should be routed to which parallel database instance(s). SQL queries are divided into two major categories: SQL SELECT query and SQL IUD query. Vault's Query Router routes queries based on different categories of SQL query. 
    * For read-only query, Vault's Query Router computes the workload of each parallel database instance in the group by counting the number of processing queries in each parallel database instance. The fewer processing queries the parallel database instance has, the lower workload of the parallel database instance will be. The read-only query would be routed to the parallel database instance with the lowest workload in order to ensure load balancing. 
-   * For update query, Vault's Query Router routes the update query to all database instances in the group. More specifically, Vault's Query Router checks the processing deployment jobs with Vault's Deployment Master before routing the query to all parallel database instances in the group. This can resolve job conflict between deployments jobs and query jobs to ensure the data consistency among the group.
+   * For update query (also known as query job in job queue), Vault's Query Router routes the update query to all database instances in the group. More specifically, Vault's Query Router checks the processing deployment jobs with Vault's Deployment Master before routing the query to all parallel database instances in the group. This can resolve job conflict between deployments jobs and query jobs to ensure the data consistency among the group.
 
 Below are four workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3) When a database user sends query request.
 
@@ -49,7 +49,7 @@ Trove's Conductor listens to Trove's message bus and receives the heartbeat mess
 ## 2. When performance SLA guarantee of tenants is violated
 Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two components:
  * Database migration
-   * Shipping a tenant's data from the source to the destination parallel database.
+   * Shipping a tenant's data from the source to the destination parallel database(s).
 
  * Database replication
    * Replicating tenants' data to maintain multiple data copies in the cluster.
@@ -58,9 +58,9 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of a tenant is violated</p> 
 
- 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database and derives tenant activities on their parallel database instance(s).
+ 1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.
  2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and tenant activities.
- 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's tenant Activity Monitor. The deployment plan identifies how the tenants deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
+ 3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how the tenants deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
  4. Vault's Deployment Master invokes Trove's API server to create cluster.
  5. Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.
  6. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
@@ -72,15 +72,15 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  12. Trove's Task Manager leaves a preparation message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus. 
  13. Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).
  14. The parallel database instance is created and Vault's Deployment Master updates the parallel database instance information in Vault's backend database.
- 15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Query Router need to check the processing deployment jobs executed by Vault's Deployment Master before executing the query job to avoid job conflict. Therefore, Vault's Deployment Master submits the deployment jobs into the job queue for job conflict checking. 
+ 15. Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Deployment Master submits the deployment jobs into the job queue for avoiding job conflict (will be discussed in 2c). 
  16. Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue.
  17. Vault's Deployment Master obtains the deployment job (database replication).
  18. Vault's Deployment Master initiates PDB0 to execute database replication.
  19. Replicates tenants' data from PDB0 to PDB1.
- 20. Goes through step 16 to 17, the continuous database replication will be executed to replicate tenants' data from PDB0 to PDB2.
+ 20. Goes through step 16 to 17 again, the continuous database replication will be executed to replicate tenants' data from PDB0 to PDB2. Database replication of the cluster is completed since parallel databases (PDB0,PDB1,PDB2) are mutually consistent.
 
 ### b. Ensure a low active tenant ratio within each tenant group
-Let's assume that Vault's Deployment Master has received the deployment plan in the following figures.
+Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 1: Execution of tenant A's database migration</p>
@@ -89,11 +89,11 @@ Let's assume that Vault's Deployment Master has received the deployment plan in 
  2. Vault's Deployment Master obtains the deployment job (database migration).  
  3. Vault's Deployment Master initiates the PDB0 to execute database migration.   
  4. Moves the over-active tenant A's data from PDB0 to PDB2. 
- 5. Goes through step 1 to 3, the continuous database migration will be executed to move tenant A's data from PDB0 to PDB3.
+ 5. Goes through step 1 to 3 again, the continuous database migration will be executed to move tenant A's data from PDB0 to PDB3. Tenant A's database migration is completed since Tenant A's data has been moved from cluster 1 to cluster 2.
 
 ### c. Updates conflict with database replication/migration
 #### The cause of the conflict
-A tenant's update query (also known as query job in job queue) may conflict with database replication/migration (also known as deployment job in job queue) to induce the data corruption issue in the cluster. As the case below, tenant A's update query which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database instance.
+A tenant's update query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, tenant A's update query (SQL Insert query) which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database.
 
 Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
 
@@ -101,13 +101,13 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 <p align="center">Figure 2: Updates conflict with database migration</p>
    
  1. Vault's Deployment Master initiates PDB0 to execute database migration.  
- 2. Moves tenant A's data from PDB0 to PDB2.
+ 2. Moves the over-active tenant A's data from PDB0 to PDB2.
  3. Vault's Query Router routes the SQL Insert query to PDB0.
  4. Tenant A's SQL Insert query is executed in the same parallel database (PDB0). 
  5. Vault's Deployment Master initiates PDB0 to continue database migration execution.  
- 6. Moves tenant A's data from PDB0 to PDB3.
+ 6. Tenant A's database migration is executed continuously to move tenant A's data from PDB0 to PDB3.
 
-Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data is already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. SQL Insert query conflicts with database migration which leads to the data corruption issue.
+Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
 
 #### The solution to the conflict
 Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and update query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and update query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
