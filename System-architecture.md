@@ -112,7 +112,7 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
 
 #### The solution to the conflict
-Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and update query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and update query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
+From the above case, tenant A's database migration should be completed without interruption of tenant A's update query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and update query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and update query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
@@ -121,9 +121,9 @@ Vault's Query Router and Vault's Deployment Master need to inspect the processin
 2. Vault's Deployment Master obtains tenant A's database migration. 
 3. Vault's Deployment Master sends the deployment job (database migration) to PDB0.
 4. Moves tenant A's data from PDB0 to PDB2.
-5. Vault's Query Router updates a query job's status to 'Processing' for checking the job conflict existence.
-6. Vault's Query Router obtains tenant A's query job and checks the existence of tenant A's deployment jobs with either 'Pending' or 'Processing' job status in the job queue. If there is no existence of tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could be executed. (skip step 7)
-7. If there are tenant A's deployment jobs with 'Pending' or 'Processing' job status, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
+5. Vault's Query Router updates a query job's status to 'Processing'.
+6. Vault's Query Router obtains tenant A's query job and checks the existence of the processing tenant A's deployment jobs in the job queue. If there is no existence of the processing tenant A's deployment jobs, tenant A's query job then could be executed. (skip step 7)
+7. If there are tenant A's processing deployment jobs, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
 8. Goes through step 1 to step 3, then moves tenant A's data from PDB0 to PDB3.
 9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
 
