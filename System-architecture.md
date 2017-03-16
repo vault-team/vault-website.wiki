@@ -139,14 +139,14 @@ From the above case, tenant A's database migration should be completed without i
 
 ### b. Query request with SQL IUD query
 
-Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas have identical values when the update transaction terminates.
+Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
  1. With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router. The database user sends a SQL Insert query to Vault's Query Router with the connection.               
 
- 2. The database updates should be performed when all replicas are in mutually consistent state (all the replicas have identical values), so the execution of the SQL Insert query may need to be delayed. Vault's Query Router submits the SQL Insert query (query job) to the job queue in increasing timestamp order.  
+ 2. The database updates should be performed when all replicas are in mutually consistent state (all the replicas of each of its data items have identical values), so the execution of the SQL Insert query may need to be delayed. Vault's Query Router submits the SQL Insert query (query job) to the job queue in increasing timestamp order.  
 
  3. The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
  
@@ -158,4 +158,4 @@ Vault provides replication transparency for handling the management of the repli
 
  7. The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router connects to PDB1 and sends the SQL Insert query to PDB1 for continuous updates in the cluster.
 
- 8. Vault's Query Router connects to PDB2 and sends the SQL Insert query to PDB2. The eager update propagation is completed since all replicas have identical values when the update transaction terminates.
+ 8. Vault's Query Router connects to PDB2 and sends the SQL Insert query to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
