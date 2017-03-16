@@ -29,11 +29,11 @@ Below are four workflow examples demonstrate the interaction between Vault, Trov
  3. A tenant requests to create a parallel database instance through Vault's Dashboard. 
  4. Vault's Dashboard invokes Vault's API server to create a parallel database instance
  5. Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit that tenant accessing Vault services. 
- 6. Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create cluster. 
+ 6. Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create a cluster. 
  7. Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.
  8. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
  9. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call to start the cluster creation procedure.  
- 10. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster. 
+ 10. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster. 
  11. OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. 
  12. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  13. Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mounts the persistent base storage on virtual machines.
@@ -59,11 +59,11 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  1. Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.
  2. The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and tenant activities.
  3. Vault's Deployment Advisor generates deployment plan based on the information received from Vault's Tenant Activity Monitor. The deployment plan identifies how the tenants deploy on parallel database instances. The generated deployment plan will be transferred to Vault's Deployment Master for further execution.
- 4. Vault's Deployment Master invokes Trove's API server to create cluster.
+ 4. Vault's Deployment Master invokes Trove's API server to create a cluster.
  5. Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.
  6. Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).
- 7. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call which will be invoked to create cluster.  
- 8. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create cluster.  
+ 7. Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call which will be invoked to create a cluster.  
+ 8. Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster.  
  9. OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines. 
  10. OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network. 
  11. Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mounts the persistent base storage on virtual machines.
@@ -75,7 +75,7 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  17. Vault's Deployment Master obtains the deployment job (database replication).
  18. Vault's Deployment Master initiates PDB0 to execute database replication.
  19. Replicates tenants' data from PDB0 to PDB1.
- 20. Goes through step 16 to 17 again, the continuous database replication of the cluster will be executed to replicate tenants' data from PDB0 to PDB2. After that, database replication of the cluster has been completed since parallel databases (PDB0,PDB1,PDB2) are totally copied and mutually consistent.
+ 20. Goes through step 16 to 17 again, the continuous database replication of the cluster will be executed to replicate tenants' data from PDB0 to PDB2. After that, database replication of the cluster has been completed since parallel databases (PDB0, PDB1, PDB2) are totally copied and mutually consistent.
 
 ### b. Ensure a low active tenant ratio within each tenant group
 Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
@@ -128,10 +128,10 @@ Vault's Query Router and Vault's Deployment Master need to inspect the processin
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 3: Workflow of a database user sends a SQL SELECT query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes the database connection and sends a SQL SELECT query to Vault's Query Router. 
-  * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
+ 1. With Vault's JDBC Driver, a database user establishes a connection and sends a SQL SELECT query to Vault's Query Router. 
+   * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
  2. The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
- 3. Vault's Query Router routes the SQL SELECT query to the available parallel database instance chosen in the first step.
+ 3. As Vault's Query Router finds that PDB0 has the lowest workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
 
 ### b. Query request with update query
 
@@ -140,14 +140,18 @@ Vault provides replication transparency for handling the management of the repli
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
 
- 1. With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router and sends a SQL Insert query to Vault's Query Router.               
+ 1. With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router. The database user sends a SQL Insert query to Vault's Query Router with the connection.               
 
  2. The database updates should be performed when all replicas are in mutually consistent state (all the replicas have identical values), so the execution of the SQL Insert query may need to be delayed. Vault's Query Router submits the SQL Insert query (query job) to the job queue in increasing timestamp order.  
 
  3. The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
  
- 4. Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit the start of the database migration job and database replication job.
+ 4. Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit the initiation of database migration or database replication within the cluster.
 
- 5. If no database migration job or database replication job is being executed by Vault's Deployment Master, all replicas are in mutually consistent state, then the SQL Insert query will be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
+ 5. If no database migration job or database replication job is being executed by Vault's Deployment Master, then the SQL Insert query could be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
 
- 6. Vault's Query Router sends the SQL Insert query to one of the replicas for query execution. 
+ 6. Vault's Query Router connects to PDB0 and starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0. 
+
+ 7. The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router connects to PDB1 and sends the SQL Insert query to PDB1 for continuous updates in the cluster.
+
+ 8. Vault's Query Router connects to PDB2 and sends the SQL Insert query to PDB2. The eager update propagation is completed since all replicas have identical values when the update transaction terminates.
