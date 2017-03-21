@@ -34,13 +34,13 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
 
  Step 5: Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit that tenant accessing Vault services.   
 
- Step 6: Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server to create a cluster.   
+ Step 6: Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server (an entry point of Trove to receive the database operation requests) to create a cluster.   
 
  Step 7: Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.  
 
- Step 8: Trove's API server makes the create cluster API call onward into the Trove's message bus (coordinates the exchange of information among Trove's API server, Trove's Task Manager, and Trove's Guest Agent).  
+ Step 8: Trove's API server makes the create cluster API call onward into the Trove's message bus (allows communication among Trove's components).  
 
- Step 9: Trove's Task Manager listens to Trove's message bus. It receives the create cluster API call to start the cluster creation procedure.  
+ Step 9: Trove's Task Manager (listens on the message queue for database operations in the database instance) receives the create cluster API call to start the cluster creation procedure.  
 
  Step 10: Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster.  
  
@@ -52,7 +52,7 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
 
  Step 14: Trove's Task Manager leaves a preparation message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus.   
 
- Step 15: Trove's Guest Agent(s) listen(s) to Trove's message bus. It receives the prepare message to install and configure the database engine in virtual machine(s).  
+ Step 15: Trove's Guest Agent (runs on the database instance which allows other Trove components performing database operations on the database) receives the prepare message to install and configure the database engine in virtual machine(s).  
 
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
