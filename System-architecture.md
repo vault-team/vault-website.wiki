@@ -57,12 +57,9 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. The (re)-consolidation process involves two components:
+Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. One of the elements in the (re)-consolidation process:
  * Database migration
    * Shipping a tenant's data from the source to the destination parallel database(s).
-
- * Database replication
-   * Replicating tenants' data to maintain multiple data copies in the cluster.
 
 Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
 
@@ -80,6 +77,9 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 After that, tenant A's database migration has been completed since tenant A's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
+Vault meets the replication factor in the group by duplicating copies in the cluster. One of the elements in the (re)-consolidation process:
+ * Database replication
+   * Replicating tenants' data to maintain multiple data copies in the cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 2: Workflow of when performance SLA guarantee of a tenant is violated</p> 
