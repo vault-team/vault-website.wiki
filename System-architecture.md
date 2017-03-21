@@ -38,7 +38,7 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
 
  Step 7: Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.  
 
- Step 8: Trove's API server makes the create cluster API call onward into the Trove's message bus (allows communication among Trove's components).  
+ Step 8: Trove's API server makes an API call to send a cluster creation message to the Trove's message bus (allows communication among Trove's components).  
 
  Step 9: Trove's Task Manager (listens on the message queue for database operations in the database instance) receives the create cluster API call to start the cluster creation procedure.  
 
@@ -61,20 +61,20 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
  * Database migration
    * Shipping a tenant's data from the source to the destination parallel database(s).
 
-Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
+Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Execution of tenant A's database migration</p>
+<p align="center">Figure 1: Execution of VaultTeam's database migration</p>
 
  Step 1: Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue. 
  
  Step 2: Vault's Deployment Master obtains the deployment job (database migration) and initiates PDB0 to execute database migration.    
 
- Step 3: Moves the over-active tenant A's data from PDB0 to PDB2. 
+ Step 3: Moves the over-active VaultTeam's data from PDB0 to PDB2. 
 
- Step 4: Goes through step 1 to 2 again, the continuous tenant A's database migration will be executed to move tenant A's data from PDB0 to PDB3. 
+ Step 4: Goes through step 1 to 2 again, the continuous VaultTeam's database migration will be executed to move VaultTeam's data from PDB0 to PDB3. 
 
-After that, tenant A's database migration has been completed since tenant A's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
+After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
 Vault meets the replication factor in the group by duplicating copies in the cluster. One of the elements in the (re)-consolidation process:
@@ -109,7 +109,7 @@ After that, database replication of the cluster has been completed since paralle
 
 ## 4. When updates conflict with database replication/migration
 #### The cause of the conflict
-A tenant's SQL IUD query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, tenant A's SQL IUD query (SQL Insert query) which modifies tenant A's database has a conflicting goal with tenant A's database migration that is moving tenant A's data to another parallel database.
+A tenant's SQL IUD query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, VaultTeam's SQL IUD query (SQL Insert query) which modifies VaultTeam's database has a conflicting goal with VaultTeam's database migration that is moving VaultTeam's data to another parallel database.
 
 Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
 
@@ -118,41 +118,41 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
    
  Step 1: Vault's Deployment Master initiates PDB0 to execute database migration. 
  
- Step 2: Moves the over-active tenant A's data from PDB0 to PDB2.
+ Step 2: Moves the over-active VaultTeam's data from PDB0 to PDB2.
 
  Step 3: Vault's Query Router routes the SQL Insert query to PDB0.
 
- Step 4: Tenant A's SQL Insert query is executed in the same parallel database (PDB0). 
+ Step 4: VaultTeam's SQL Insert query is executed in the same parallel database (PDB0). 
 
  Step 5: Vault's Deployment Master initiates PDB0 to continue database migration execution.  
 
- Step 6: Tenant A's database migration is executed continuously to move tenant A's data from PDB0 to PDB3.
+ Step 6: VaultTeam's database migration is executed continuously to move VaultTeam's data from PDB0 to PDB3.
 
-Tenant A's data get changed (become 'dirty' data) by the SQL Insert query while tenant A's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. Tenant A's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving tenant A's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
+VaultTeam's data get changed (become 'dirty' data) by the SQL Insert query while VaultTeam's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. VaultTeam's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving VaultTeam's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
 
 #### The solution to the conflict
-From the above case, tenant A's database migration should be completed without interruption of tenant A's SQL IUD query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
+From the above case, VaultTeam's database migration should be completed without interruption of VaultTeam's SQL IUD query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 4: Resolving job conflict between tenant A's deployment job and query job</p>
+<p align="center">Figure 4: Resolving job conflict between VaultTeam's deployment job and query job</p>
 
 Step 1. Vault's Deployment Master updates a deployment job's status to 'Processing'.
 
-Step 2. Vault's Deployment Master obtains tenant A's database migration. 
+Step 2. Vault's Deployment Master obtains VaultTeam's database migration. 
 
 Step 3. Vault's Deployment Master sends the deployment job (database migration) to PDB0.
 
-Step 4. Moves tenant A's data from PDB0 to PDB2.
+Step 4. Moves VaultTeam's data from PDB0 to PDB2.
 
 Step 5. Vault's Query Router updates a query job's status to 'Processing'.
 
-Step 6. Vault's Query Router obtains tenant A's query job and checks the existence of the processing tenant A's deployment jobs in the job queue. If there is no existence of the processing tenant A's deployment jobs, tenant A's query job then could be executed. (skip step 7)
+Step 6. Vault's Query Router obtains VaultTeam's query job and checks the existence of the processing VaultTeam's deployment jobs in the job queue. If there is no existence of the processing VaultTeam's deployment jobs, VaultTeam's query job then could be executed. (skip step 7)
 
-Step 7. If there are tenant A's processing deployment jobs, tenant A's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
+Step 7. If there are VaultTeam's processing deployment jobs, VaultTeam's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
 
-Step 8. Goes through step 1 to step 3, then moves tenant A's data from PDB0 to PDB3.
+Step 8. Goes through step 1 to step 3, then moves VaultTeam's data from PDB0 to PDB3.
 
-Step 9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes tenant A's query job (SQL Insert query) to PDB0 for query execution.
+Step 9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes VaultTeam's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 5. When a database user sends query request
 ### a. Query request with SQL Select query
