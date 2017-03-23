@@ -77,7 +77,7 @@ Given that 'VaultTeam' is an over-active tenant who leads to performance SLA gua
 After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
-Vault meets the replication factor in the group by duplicating copies in the cluster. One of the elements in the (re)-consolidation process:
+Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses the considerable challenge of keeping the replicas synchronized. In the case of fully replicated databases, any replicas can be a primary copy for replication.  
  * Database replication
    * Replicating tenants' data to maintain multiple data copies in the cluster.
 
