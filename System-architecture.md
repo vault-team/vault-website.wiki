@@ -13,13 +13,13 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
-Parallel database | PDB0 | PDB1 | PDB2 | PDB3 | PDB4 | PDB5 | PDB6 | PDB7 | PDB8 | ...                     
------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -------------  
-Hosting | T1,T4 | T1,T4 | T1,T4 | T2,T3,T6 | T2,T3,T6 | T2,T3,T6 | T5,T7 | T5,T7 | T5,T7 | ...
+Parallel database | PDB0 | PDB1 | PDB2 | PDB3 | PDB4 | PDB5 | ...                     
+------------ | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -------------   
+Hosting | T1,T4 | T1,T4 | T1,T4 | T2,T3,T6 | T2,T3,T6 | T2,T3,T6 | ...
 
 <p align="center">Figure 1: Tenant placement according to the deployment plan</p>
 
-For example, it assigns tenant1 and tenant4 to PDB0, PDB1 and PDB2, tenant2, tenant3 and tenant6 to PDB3, PDB4 and PDB5, tenant5 and tenant7 to PDB7 and PDB8. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+For example, it assigns tenant1 and tenant4 to PDB0, PDB1 and PDB2, tenant2, tenant3 and tenant6 to PDB3, PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 2c).  
 
