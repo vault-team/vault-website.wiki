@@ -165,10 +165,12 @@ Step 9. Vault's Query Router goes through step 5 and 6 to check if the Insert qu
 
 ## 5. When a database user sends query request
 ### a. Query request with SQL Select query
+The SQL IUD query is not considered committed until all parallel databases have committed the SQL IUD query. All parallel database in the cluster will return consistent results no matter which parallel database is queried with the SQL Select query.
+
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 7: Workflow of a database user sends a SQL SELECT query</p>
 
- Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. 
+ Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router.
     * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
 
  Step 2: The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
