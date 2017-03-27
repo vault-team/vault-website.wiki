@@ -1,23 +1,23 @@
 # Vault architecture
 
-Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid the reimplementation of the existing functionality. The following sections introduce the components of Vault and then describe more about how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing database instances in OpenStack cloud) and OpenStack.
+Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid reimplementation of the existing functionality. The following sections introduce the components of Vault and explain how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing database instances in OpenStack cloud) and OpenStack.
 
 Vault consists of seven main components:
  * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
 
  * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL queries) of each tenant.
 
- * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit accessing Vault services.
+ * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit access to Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive the activities of each tenant. Tenant activities describe the query activities of each tenant on parallel database instance(s) in a particular time period. The information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to tenant activities. Tenant activities indicate the query activities of tenants on the parallel database instance(s) in a particular time period. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. For example, it assigns tenant1 and tenant4 to PDB0 and PDB1, tenant2 to PDB2 and PDB3, tenant3 and tenant5 to PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation following the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances first and then creates deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances following the deployment plan (will be discussed more in section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid the issue of database inconsistency (will be discussed in section 2c).  
+ * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 2c).  
 
- * Query Router: determines a query should be routed to which parallel database instance(s). Vault's Query Router routes queries based on different categories of the SQL query. SQL queries are divided into two major categories: SQL Select query (will be discussed in section 3a) and SQL IUD query (will be discussed in section 3b). 
+ * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL Select query (see section 3a) and SQL IUD query (see section 3b). 
   
-Below are three workflow examples demonstrate the interaction between Vault, Trove and OpenStack which are (1) Create a parallel database instance, (2) When performance SLA guarantee of a tenant is violated, (3) When a database user sends query request.
+Below are three workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of a tenant is violated, (3) a database user's query request is sent.
 
 ## 1. Create a parallel database instance
 
@@ -32,23 +32,23 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
 
  Step 4: Vault's Dashboard invokes Vault's API server to create a parallel database instance.  
 
- Step 5: Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit that tenant accessing Vault services.   
+ Step 5: Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit access of the tenant to Vault services.   
 
  Step 6: Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server (an entry point of Trove to receive the database operation requests) to create a cluster.   
 
- Step 7: Trove's API server authenticates the credentials against OpenStack's Keystone to permit that tenant accessing Trove services.  
+ Step 7: Trove's API server authenticates the credentials against OpenStack's Keystone to permit access of the tenant to Trove services.  
 
  Step 8: Trove's API server makes an API call to send a cluster creation message to the Trove's message bus (allows communication among Trove's components).  
 
- Step 9: Trove's Task Manager (listens on the message queue for database operations in the database instance) receives the create cluster API call to start the cluster creation procedure.  
+ Step 9: Trove's Task Manager (listens to the message queue for database operations in the database instance) receives the API call to start the cluster creation procedure.  
 
  Step 10: Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster.  
  
- Step 11: OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova during creating virtual machines.  
+ Step 11: OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova while creating virtual machines.  
  
  Step 12: OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network.   
 
- Step 13: Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mounts the persistent base storage on virtual machines.  
+ Step 13: Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines.  
 
  Step 14: Trove's Task Manager leaves a preparation message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus.   
 
@@ -57,14 +57,15 @@ Below are three workflow examples demonstrate the interaction between Vault, Tro
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. One of the elements in the (re)-consolidation process:
+Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. Database migration is one of the elements in the (re)-consolidation process.
+
  * Database migration
    * Shipping a tenant's data from the source to the destination parallel database(s).
 
-Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. Let's assume that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue in the following figures.
+Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. It is assumed that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 1: Execution of VaultTeam's database migration</p>
+<p align="center">Figure 2: Execution of VaultTeam's database migration</p>
 
  Step 1: Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue. 
  
@@ -77,12 +78,12 @@ Given that 'VaultTeam' is an over-active tenant who leads to performance SLA gua
 After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
-Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses the considerable challenge of keeping the replicas synchronized. In the case of fully replicated databases, any replicas can be a primary copy for replication.  
+Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses a challenge to keep the replicas synchronized. In the case of fully replicated databases, any replicas can be a primary copy for replication.  
  * Database replication
    * Replicating tenants' data to maintain multiple data copies in the cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 2: Workflow of when performance SLA guarantee of a tenant is violated</p> 
+<p align="center">Figure 3: Workflow of when performance SLA guarantee of a tenant is violated</p> 
 
  Step 1: Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.  
 
@@ -94,9 +95,9 @@ Vault maintains multiple replicas to meets the replication factor in the cluster
 
  Step 5 - Step 14: Same as step 7 to step 16 in the first workflow - Create a parallel database instance.
   
- Step 15: Vault's Deployment Master executes consolidation by generating a series of deployment jobs following the deployment plan. Vault's Deployment Master submits the deployment jobs into the job queue for avoiding job conflict (will be discussed in 4). 
+ Step 15: Vault's Deployment Master executes consolidation by generating a series of deployment jobs according to the deployment plan. Vault's Deployment Master submits the deployment jobs into the job queue to avoid job conflict (see section 4). 
 
- Step 16: Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue.
+ Step 16: Updates the status of a deployment job from 'Pending' to 'Processing' as recorded in the job queue.
 
  Step 17: Vault's Deployment Master obtains the deployment job (database replication) and initiates PDB0 to execute database replication.
 
@@ -109,12 +110,12 @@ After that, database replication of the cluster has been completed since paralle
 
 ## 4. When updates conflict with database replication/migration
 #### The cause of the conflict
-A tenant's SQL IUD query may conflict with database replication/migration to induce the data corruption issue in the cluster. As the case below, VaultTeam's SQL IUD query (SQL Insert query) which modifies VaultTeam's database has a conflicting goal with VaultTeam's database migration that is moving VaultTeam's data to another parallel database.
+A tenant's SQL IUD query may conflict with database replication/migration which induces data corruption in the cluster. The below case demonstrates how data corruption may arise due to conflicting goal between VaultTeam's SQL IUD query (SQL Insert query) and VaultTeam's database migration. The VaultTeam's SQL IUD query modifies the VaultTeam's database and the VaultTeam's database migration moves VaultTeam's data from (where) to another parallel database.
 
-Let's assume that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query in the following figures.
+It is assumed that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 2: Updates conflict with database migration</p>
+<p align="center">Figure 4: Updates conflict with database migration</p>
    
  Step 1: Vault's Deployment Master initiates PDB0 to execute database migration. 
  
@@ -128,13 +129,13 @@ Let's assume that Vault's Deployment Master has received the deployment plan and
 
  Step 6: VaultTeam's database migration is executed continuously to move VaultTeam's data from PDB0 to PDB3.
 
-VaultTeam's data get changed (become 'dirty' data) by the SQL Insert query while VaultTeam's data has been already moved to PDB2 in step 2. The existence of the dirty data is due to inaccuracies or inconsistencies within a collection of data. VaultTeam's data on PDB2 and PDB3 in the same cluster is inconsistent due to the data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving VaultTeam's data to PDB2 again. In this case, SQL Insert query conflicts with database migration which leads to the data corruption issue.
+VaultTeam's data is changed (became 'dirty' data) by the SQL Insert query while VaultTeam's data has been already moved to PDB2 in step 2. Dirty data is generated by inaccuracies or inconsistencies within collection of data. VaultTeam's data on PDB2 and PDB3 in the same cluster is inconsistent due to data modification by the SQL Insert query. To ensure data integrity, it requires awareness and control of dirty data by moving VaultTeam's data to PDB2 again. In short, SQL Insert query conflicts with database migration and leads to data corruption.
 
 #### The solution to the conflict
-From the above case, VaultTeam's database migration should be completed without interruption of VaultTeam's SQL IUD query. By this reason, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before starting to run their jobs. Job status is divided into two major categories: 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode defines a job waiting for execution. 'Processing' mode defines a job under job conflict checking or proceeding the job execution. 
+The above case illustrates that VaultTeam's database migration should be completed without interruption of VaultTeam's SQL IUD query. Therefore, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before running their jobs. Job status is divided into two main categories, namely 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode indicates that a job is waiting for execution. 'Processing' mode indicates that a job is either under job conflict checking or being proceeded to execution. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 4: Resolving job conflict between VaultTeam's deployment job and query job</p>
+<p align="center">Figure 5: Resolving job conflict between VaultTeam's deployment job and query job</p>
 
 Step 1. Vault's Deployment Master updates a deployment job's status to 'Processing'.
 
@@ -146,32 +147,32 @@ Step 4. Moves VaultTeam's data from PDB0 to PDB2.
 
 Step 5. Vault's Query Router updates a query job's status to 'Processing'.
 
-Step 6. Vault's Query Router obtains VaultTeam's query job and checks the existence of the processing VaultTeam's deployment jobs in the job queue. If there is no existence of the processing VaultTeam's deployment jobs, VaultTeam's query job then could be executed. (skip step 7)
+Step 6. Vault's Query Router obtains VaultTeam's query job and checks the existence of the processing VaultTeam's deployment jobs in the job queue. If the processing VaultTeam's deployment jobs are not in the queue, VaultTeam's query job could then be executed. (skip step 7)
 
-Step 7. If there are VaultTeam's processing deployment jobs, VaultTeam's query job then could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
+Step 7. If there are VaultTeam's processing deployment jobs, then VaultTeam's query job could not be executed. The deployment job's status will be updated to 'Pending' for next execution attempt. 
 
-Step 8. Goes through step 1 to step 3, then moves VaultTeam's data from PDB0 to PDB3.
+Step 8. Goes through steps 1 to 3, then moves VaultTeam's data from PDB0 to PDB3.
 
-Step 9. Vault's Query Router goes through step 5 to step 6 to check the Insert query is available to execute. It routes VaultTeam's query job (SQL Insert query) to PDB0 for query execution.
+Step 9. Vault's Query Router goes through step 5 and 6 to check if the Insert query is available for execution. It routes VaultTeam's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 5. When a database user sends query request
 ### a. Query request with SQL Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 3: Workflow of a database user sends a SQL SELECT query</p>
+<p align="center">Figure 6: Workflow of a database user sends a SQL SELECT query</p>
 
- Step 1: With Vault's JDBC Driver, a database user establishes a connection and sends a SQL Select query to Vault's Query Router. 
-    * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the lower workload it will be. The parallel database with the lowest workload in the cluster will be chosen for the database connection.
+ Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. 
+    * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
 
  Step 2: The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As Vault's Query Router finds that PDB0 has the lowest workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
+ Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
 
 ### b. Query request with SQL IUD query
 
-Vault provides replication transparency for handling the management of the replicas. Database users will not involve with handling replicas or specifying what should be taken on multiple replicas to ensure the replicas in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforce strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
+Vault provides replication transparency for handling the management of the replicas. Database users will not involve in the process of handling replicas or specifying what should be taken on multiple replicas to ensure the replicas are in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 4: Workflow of a database user sends a SQL Insert query</p>
+<p align="center">Figure 7: Workflow of a database user sends a SQL Insert query</p>
 
  Step 1: With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router. The database user sends a SQL Insert query to Vault's Query Router with the connection.               
 
@@ -179,8 +180,8 @@ Vault provides replication transparency for handling the management of the repli
 
  Step 3: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
  
- Step 4: Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit the initiation of database migration or database replication within the cluster.
+ Step 4: Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit initiation of database migration or database replication within the cluster.
 
  Step 5: If no database migration job or database replication job is being executed by Vault's Deployment Master, then the SQL Insert query could be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
 
- Step 6: The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then PDB1 for continuous updates and finally sends the SQL Insert query to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
+ Step 6: The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
