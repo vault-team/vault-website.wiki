@@ -11,7 +11,15 @@ Vault consists of seven main components:
 
  * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to tenant activities. Tenant activities indicate the query activities of tenants on the parallel database instance(s) in a particular time period. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
- * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. For example, it assigns tenant1 and tenant4 to PDB0 and PDB1, tenant2 to PDB2 and PDB3, tenant3 and tenant5 to PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+ * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
+
+Parallel database | PDB0 | PDB1 | PDB2 | PDB3 | PDB4 | PDB5 | PDB6 | PDB7 | PDB8 | ...                     
+------------ | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | -------------  
+Hosting | T1,T4 | T1,T4 | T1,T4 | T2,T3,T6 | T2,T3,T6 | T2,T3,T6 | T5,T7 | T5,T7 | T5,T7 | ...
+
+<p align="center">Figure 1: Tenant placement according to the deployment plan</p>
+
+For example, it assigns tenant1 and tenant4 to PDB0, PDB1 and PDB2, tenant2, tenant3 and tenant6 to PDB3, PDB4 and PDB5, tenant5 and tenant7 to PDB7 and PDB8. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 2c).  
 
@@ -22,7 +30,7 @@ Below are three workflow examples demonstrating the interactions between Vault, 
 ## 1. Create a parallel database instance
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="520" align="center"></p> 
-<p align="center">Figure 1: Workflow of creating parallel database instances</p>
+<p align="center">Figure 2: Workflow of creating parallel database instances</p>
 
  Step 1: Tenants and service providers provide authentication credentials to log in Vault's Dashboard.  
 
@@ -65,7 +73,7 @@ Vault's Deployment Master executes consolidation based on the deployment plan wh
 Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. It is assumed that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 2: Execution of VaultTeam's database migration</p>
+<p align="center">Figure 3: Execution of VaultTeam's database migration</p>
 
  Step 1: Updates the status of a deployment job from 'Pending' to 'Processing' recorded in the job queue. 
  
@@ -83,7 +91,7 @@ Vault maintains multiple replicas to meets the replication factor in the cluster
    * Replicating tenants' data to maintain multiple data copies in the cluster.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 3: Workflow of when performance SLA guarantee of a tenant is violated</p> 
+<p align="center">Figure 4: Workflow of when performance SLA guarantee of a tenant is violated</p> 
 
  Step 1: Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.  
 
@@ -115,7 +123,7 @@ A tenant's SQL IUD query may conflict with database replication/migration which 
 It is assumed that Vault's Deployment Master has received the deployment plan and Vault's Query Router has received the SQL Insert query.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/job_conflict1.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 4: Updates conflict with database migration</p>
+<p align="center">Figure 5: Updates conflict with database migration</p>
    
  Step 1: Vault's Deployment Master initiates PDB0 to execute database migration. 
  
@@ -135,7 +143,7 @@ VaultTeam's data is changed (became 'dirty' data) by the SQL Insert query while 
 The above case illustrates that VaultTeam's database migration should be completed without interruption of VaultTeam's SQL IUD query. Therefore, Vault's Query Router and Vault's Deployment Master need to inspect the processing database migration/replication and SQL IUD query with each other before running their jobs. Job status is divided into two main categories, namely 'Pending' and 'Processing' to track the progress of database migration/replication and SQL IUD query in the job queue. 'Pending' mode indicates that a job is waiting for execution. 'Processing' mode indicates that a job is either under job conflict checking or being proceeded to execution. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/resolve_job_conflict.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 5: Resolving job conflict between VaultTeam's deployment job and query job</p>
+<p align="center">Figure 6: Resolving job conflict between VaultTeam's deployment job and query job</p>
 
 Step 1. Vault's Deployment Master updates a deployment job's status to 'Processing'.
 
@@ -158,7 +166,7 @@ Step 9. Vault's Query Router goes through step 5 and 6 to check if the Insert qu
 ## 5. When a database user sends query request
 ### a. Query request with SQL Select query
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 6: Workflow of a database user sends a SQL SELECT query</p>
+<p align="center">Figure 7: Workflow of a database user sends a SQL SELECT query</p>
 
  Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. 
     * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
@@ -172,7 +180,7 @@ Step 9. Vault's Query Router goes through step 5 and 6 to check if the Insert qu
 Vault provides replication transparency for handling the management of the replicas. Database users will not involve in the process of handling replicas or specifying what should be taken on multiple replicas to ensure the replicas are in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 7: Workflow of a database user sends a SQL Insert query</p>
+<p align="center">Figure 8: Workflow of a database user sends a SQL Insert query</p>
 
  Step 1: With Vault's JDBC Driver, a database user establishes a connection to Vault's Query Router. The database user sends a SQL Insert query to Vault's Query Router with the connection.               
 
