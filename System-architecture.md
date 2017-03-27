@@ -19,11 +19,11 @@ Hosting | T1,T4 | T1,T4 | T1,T4 | T2,T3,T6 | T2,T3,T6 | T2,T3,T6 | ...
 
 <p align="center">Figure 1: Tenant placement according to the deployment plan</p>
 
-For example, it assigns tenant1 and tenant4 to PDB0, PDB1 and PDB2, tenant2, tenant3 and tenant6 to PDB3, PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+Figure 1 shows that the deployment plan assigns tenant1 and tenant4 to PDB0, PDB1 and PDB2, tenant2, tenant3 and tenant6 to PDB3, PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 2c).  
+ * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 2). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 4).  
 
- * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL Select query (see section 3a) and SQL IUD query (see section 3b). 
+ * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL IUD query (see section 3a) and SQL Select query (see section 3b). 
   
 Below are three workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of a tenant is violated, (3) a database user's query request is sent.
 
@@ -86,7 +86,8 @@ Given that 'VaultTeam' is an over-active tenant who leads to performance SLA gua
 After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
-Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses a challenge to keep the replicas synchronized. In the case of fully replicated databases, any replicas can be a primary copy for replication.  
+Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses a challenge to keep the replicas synchronized. 
+
  * Database replication
    * Replicating tenants' data to maintain multiple data copies in the cluster.
 
@@ -164,20 +165,7 @@ Step 8. Goes through steps 1 to 3, then moves VaultTeam's data from PDB0 to PDB3
 Step 9. Vault's Query Router goes through step 5 and 6 to check if the Insert query is available for execution. It routes VaultTeam's query job (SQL Insert query) to PDB0 for query execution.
 
 ## 5. When a database user sends query request
-### a. Query request with SQL Select query
-The SQL IUD query is not considered committed until all parallel databases have committed the SQL IUD query. All parallel database in the cluster will return consistent results no matter which parallel database is queried with the SQL Select query.
-
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 7: Workflow of a database user sends a SQL SELECT query</p>
-
- Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router.
-    * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
-
- Step 2: The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
-
- Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
-
-### b. Query request with SQL IUD query
+### a. Query request with SQL IUD query
 
 Vault provides replication transparency for handling the management of the replicas. Database users will not involve in the process of handling replicas or specifying what should be taken on multiple replicas to ensure the replicas are in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
 
@@ -195,3 +183,16 @@ Vault provides replication transparency for handling the management of the repli
  Step 5: If no database migration job or database replication job is being executed by Vault's Deployment Master, then the SQL Insert query could be executed. Otherwise, the status of the SQL Insert query is reset as 'Pending' in the job queue for the next execution attempt.
 
  Step 6: The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
+
+### b. Query request with SQL Select query
+The SQL IUD query is not considered committed until all parallel databases have committed the SQL IUD query. All parallel database in the cluster will return consistent results no matter which parallel database is queried with the SQL Select query.
+
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
+<p align="center">Figure 7: Workflow of a database user sends a SQL SELECT query</p>
+
+ Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router.
+    * Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
+
+ Step 2: The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
+
+ Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
