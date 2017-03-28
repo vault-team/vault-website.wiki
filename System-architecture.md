@@ -40,15 +40,15 @@ Below are three workflow examples demonstrating the interactions between Vault, 
 
  Step 4: Vault's Dashboard invokes Vault's API server to create a parallel database instance.  
 
- Step 5: Vault's API server authenticates the credentials of the request against OpenStack's Keystone to permit access of the tenant to Vault services.   
+ Step 5: Vault's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access of the tenant to Vault services.   
 
- Step 6: Vault's API server sends the request of creating a parallel database instance to Trove. Specifically, Vault 's API server invokes Trove's API server (an entry point of Trove to receive the database operation requests) to create a cluster.   
+ Step 6: Vault's API server requests Trove to create a parallel database instance. Specifically, Vault's API server invokes [Trove's API server](https://wiki.openstack.org/wiki/Trove#trove-api) (an entry point of Trove to receive the database operation requests) to create a cluster.   
 
- Step 7: Trove's API server authenticates the credentials against OpenStack's Keystone to permit access of the tenant to Trove services.  
+ Step 7: Trove's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access of the tenant to Trove components.  
 
- Step 8: Trove's API server makes an API call to send a cluster creation message to the Trove's message bus (allows communication among Trove's components).  
+ Step 8: Trove's API server posts a message of cluster creation to Trove's message bus (communication mechanism among Trove's components).  
 
- Step 9: Trove's Task Manager (listens to the message queue for database operations in the database instance) receives the API call to start the cluster creation procedure.  
+ Step 9: [Trove's Task Manager](https://wiki.openstack.org/wiki/Trove#trove-taskmanager) (listens to the message queue for database operations in the database instance) receives the message of cluster creation to start the cluster creation procedure.  
 
  Step 10: Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster.  
  
@@ -58,9 +58,9 @@ Below are three workflow examples demonstrating the interactions between Vault, 
 
  Step 13: Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines.  
 
- Step 14: Trove's Task Manager leaves a preparation message (invokes Trove's Guest Agent to install and configure the database engine in its virtual machine) to Trove's message bus.   
+ Step 14: Trove's Task Manager leaves a message to invoke [Trove's Guest Agent](https://wiki.openstack.org/wiki/Trove#trove-guestagent) (runs on the virtual machine which allows other Trove components performing database operations on the database) to install and configure the database engine in its virtual machine.   
 
- Step 15: Trove's Guest Agent (runs on the database instance which allows other Trove components performing database operations on the database) receives the prepare message to install and configure the database engine in virtual machine(s).  
+ Step 15: Trove's Guest Agent receives the message to install and configure the database engine in virtual machine(s).  
 
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
