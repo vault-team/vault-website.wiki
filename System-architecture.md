@@ -191,6 +191,6 @@ The SQL IUD query is not considered committed until all parallel databases have 
 
  Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
 
- Step 2: The SQL SELECT query is recorded in Vault's backend database to keep track of the query history of the tenant.
+ Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL SELECT query to PDB0.
+ Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0.
