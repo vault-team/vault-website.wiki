@@ -65,7 +65,7 @@ The below sections are five workflow examples demonstrating the interactions bet
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When applies replication on the tenant data
-Vault maintains multiple replicas to meets high availability and load balancing, but it needs to keep the replicas synchronized. Vault's Deployment Master replicates tenants' data to form multiple data copies in the cluster which is so-called 'database replication'.
+Vault maintains multiple replicas to serve tenants with high availability and load balancing, but it needs to keep the replicas synchronized. Vault's Deployment Master replicates tenants' data to form multiple data copies in the cluster which is so-called 'database replication'.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of database replication</p> 
