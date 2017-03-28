@@ -58,17 +58,14 @@ Below are three workflow examples demonstrating the interactions between Vault, 
 
  Step 13: Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines.  
 
- Step 14: Trove's Task Manager leaves a message to invoke [Trove's Guest Agent](https://wiki.openstack.org/wiki/Trove#trove-guestagent) (runs on the virtual machine which allows other Trove components performing database operations on the database) to install and configure the database engine in its virtual machine.   
+ Step 14: Trove's Task Manager leaves a message to invoke [Trove's Guest Agent](https://wiki.openstack.org/wiki/Trove#trove-guestagent) (runs on the virtual machine which allows other Trove components performing database operations on the database) to create database in its virtual machine.   
 
  Step 15: Trove's Guest Agent receives the message to install and configure the database engine in virtual machine(s).  
 
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation based on the deployment plan when the performance SLA guarantee of tenants is violated. Database migration is one of the elements in the (re)-consolidation process.
-
- * Database migration
-   * Shipping a tenant's data from the source to the destination parallel database(s).
+Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. During executing (re)-consolidation, Vault's Deployment Master ships tenants' data from the overloaded parallel database(s) to the underloaded parallel database(s) which is so-called 'database migration'.
 
 Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. It is assumed that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue.
 
