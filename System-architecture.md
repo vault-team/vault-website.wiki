@@ -65,7 +65,8 @@ Below are three workflow examples demonstrating the interactions between Vault, 
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. During executing (re)-consolidation, Vault's Deployment Master ships tenants' data from the overloaded parallel database(s) to the underloaded parallel database(s) which is so-called 'database migration'.
+Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. During executing (re)-consolidation, Vault's Deployment Master ships tenants' data from the overloaded cluster (the maximum number of active tenants in the
+cluster does not exceed R for less than P% of time) to the underloaded cluster which is so-called 'database migration'.
 
 Given that 'VaultTeam' is an over-active tenant who leads to performance SLA guarantee violation in the group. It is assumed that Vault's Deployment Master has received the deployment plan and submitted deployment jobs into the job queue.
 
@@ -76,11 +77,11 @@ Given that 'VaultTeam' is an over-active tenant who leads to performance SLA gua
  
  Step 2: Vault's Deployment Master obtains the deployment job (database migration) and initiates PDB0 to execute database migration.    
 
- Step 3: Moves the over-active VaultTeam's data from PDB0 to PDB2. 
+ Step 3: Moves the VaultTeam's data from PDB0 to PDB2. 
 
  Step 4: Goes through step 1 to 2 again, the continuous VaultTeam's database migration will be executed to move VaultTeam's data from PDB0 to PDB3. 
 
-After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster 2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
+After that, VaultTeam's database migration has been completed since VaultTeam's data has been moved to all parallel databases (in PDB2 and PDB3) within cluster2. Through database migration, the over-active tenants can be moved out, so Vault ensures low active tenant ratio in each tenant group.
 
 ## 3. When applies replication on the tenant data
 Vault maintains multiple replicas to meets the replication factor in the cluster, but it poses a challenge to keep the replicas synchronized. 
