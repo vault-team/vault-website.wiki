@@ -21,11 +21,11 @@ Hosting | T1,T4 | T1,T4 | T1,T4 | T2,T3,T5 | T2,T3,T5 | T2,T3,T5 | ...
 
 Figure 1 shows that the deployment plan assigns tenant1 (T1) and tenant4 (T4) to PDB0, PDB1 and PDB2, tenant2 (T2), tenant3 (T3) and tenant5 (T5) to PDB3, PDB4 and PDB5. The cluster design describes how the machine nodes in the cluster are arranged into groups. Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
- * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deployment jobs (also known as database migration/replication) for deploying tenants onto parallel database instances as indicated by the deployment plan (see section 3). Vault's Deployment Master checks the processing query jobs with Vault's Query Router before initiating the deployment job to avoid database inconsistency (see section 4).  
+ * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deploys tenants onto parallel database instances as indicated by the deployment plan.  
 
- * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL IUD query (see section 5a) and SQL Select query (see section 5b). 
+ * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL IUD query (see section 3a) and SQL Select query (see section 3b). 
   
-The below sections are five workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (4) updates conflict with database replication/migration, (5) a database user's query request is sent.
+The below sections are five workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
 
 ## 1. When a parallel database instance is created
 
