@@ -13,7 +13,7 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_placement.png" width="400" height="80" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_placement.png" width="480" height="80" align="center"></p> 
 
 <p align="center">Figure 1: Tenant placement according to the deployment plan</p>
 
@@ -84,8 +84,7 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
 
 ## 3. When a database user's query request is sent
 ### a. Query request with SQL IUD query
-
-Vault provides replication transparency for handling the management of the replicas. Database users will not involve in the process of handling replicas or specifying what should be taken on multiple replicas to ensure the replicas are in a mutually consistent state. Protocols that follow eager update propagation are known as read-one/write-all (ROWA) protocols. The eager update propagation approaches apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. Strong mutual consistency ensures that all replicas of each of its data items have identical values when the update transaction terminates.
+SQL IUD query should apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. ROWA (read-one/write-all) protocols ensure that all replicas of each of its data items have identical values when the update transaction terminates. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 5: Workflow of processing a database user's SQL Insert query</p>
@@ -103,7 +102,7 @@ Vault provides replication transparency for handling the management of the repli
  Step 6: The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
 
 ### b. Query request with SQL Select query
-The SQL IUD query is not considered committed until all parallel databases have committed the SQL IUD query. All parallel database in the cluster will return consistent results no matter which parallel database is queried with the SQL Select query.
+SQL Select query will return consistent results no matter which parallel database is queried since all parallel database in the cluster are mutually consistent.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 6: Workflow of processing a database user's SQL Select query</p>
