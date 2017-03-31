@@ -17,7 +17,7 @@ Vault consists of seven main components:
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance holds identical tenants' data in the cluster. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
+A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
 
 Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
 
