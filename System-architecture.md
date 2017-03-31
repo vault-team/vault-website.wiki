@@ -9,7 +9,7 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit access to Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to tenant activities. Tenant activities indicate the query activities of tenants on the parallel database instance(s) in a particular time period. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive tenant activities. Tenant activities indicate the query activities of tenants on the parallel database instance(s) in a particular time period. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
@@ -17,7 +17,7 @@ Vault consists of seven main components:
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
+A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance holds identical tenants' data in the cluster. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
 
 Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
 
@@ -27,7 +27,7 @@ Based on tenant activities, a replication factor R (specified by service provide
 
  * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL IUD query (see section 3a) and SQL Select query (see section 3b). 
   
-The below sections are five workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
+The below sections are three workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
 
 ## 1. When a parallel database instance is created
 
@@ -67,7 +67,7 @@ The below sections are five workflow examples demonstrating the interactions bet
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
 ## 2. When performance SLA guarantee of tenants is violated
-Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. New tenants, over-active tenants and tenants in tenant-groups with deregistered tenants will get consolidated to ensure that the cluster does not exceed R for P% of time.
+Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. New tenants, over-active tenants and tenants in tenant-groups with deregistered tenants will get consolidated to ensure that parallel database instances in the clusters does not exceed R for P% of time.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="680" height="390" align="center"></p> 
 <p align="center">Figure 3: Workflow of VaultTeam's database migration</p>
@@ -78,11 +78,11 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
 
  Step 3: Vault's Deployment Advisor generates deployment plan based on the information received in step 2. Figure 1 shows the deployment plan and it will be transferred to Vault's Deployment Master for further execution. 
 
- Step 4: Vault's Deployment Master consolidates tenant T1, tenant T4, tenant T5 and tenant T6 in cluster1 as the deployment plan shown in figure 1.    
+ Step 4: Vault's Deployment Master consolidates tenant T1, tenant T4, tenant T5 and tenant T6 in the same cluster as the deployment plan shown in figure 1.    
 
 ## 3. When a database user's query request is sent
 ### a. Query request with SQL IUD query
-SQL IUD query should apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that all replicas of each of its data items have identical values when the update transaction terminates. 
+SQL IUD query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
@@ -91,7 +91,7 @@ SQL IUD query should apply the changes to all the replicas whereby Vault enforce
 
  Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3-5: Applies the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. All replicas of each of its data items have identical values when the update transaction terminates.
+ Step 3-5: Applies the changes to all the parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
 
 ### b. Query request with SQL Select query
 SQL Select query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
