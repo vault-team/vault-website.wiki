@@ -13,15 +13,13 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/tenant_placement.png" width="480" height="80" align="center"></p> 
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/deployment_plan.png" width="550" height="120" align="center"></p>
 
-<p align="center">Figure 1: Tenant placement according to the deployment plan</p>
+<p align="center">Figure 1: Deployment plan</p>
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/cluster_design.png" width="400" height="120" align="center"></p>
+A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
 
-<p align="center">Figure 2: Cluster Design according to the deployment plan</p>
-
-Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to PDB0, PDB1 and PDB2. The cluster design describes how the machine nodes in the cluster are arranged into groups. Figure 2 shows that the parallel database PDB0, PDB1 and PDB2 will be grouped into the same cluster. 
+Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
 
 Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
@@ -34,7 +32,7 @@ The below sections are five workflow examples demonstrating the interactions bet
 ## 1. When a parallel database instance is created
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="520" align="center"></p> 
-<p align="center">Figure 3: Workflow of a parallel database instance creation</p>
+<p align="center">Figure 2: Workflow of a parallel database instance creation</p>
 
  Step 1: Tenants and service providers provide authentication credentials to log in Vault's Dashboard.  
 
@@ -72,7 +70,7 @@ The below sections are five workflow examples demonstrating the interactions bet
 Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. New tenants, over-active tenants and tenants in tenant-groups with deregistered tenants will get consolidated to ensure that the cluster does not exceed R for P% of time.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 4: Workflow of VaultTeam's database migration</p>
+<p align="center">Figure 3: Workflow of VaultTeam's database migration</p>
 
 Step 1: Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.  
 
@@ -84,31 +82,25 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
 
 ## 3. When a database user's query request is sent
 ### a. Query request with SQL IUD query
-SQL IUD query should apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. ROWA (read-one/write-all) protocols ensure that all replicas of each of its data items have identical values when the update transaction terminates. 
+SQL IUD query should apply the changes to all the replicas whereby Vault enforces strong mutual consistency criteria among the replicas. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that all replicas of each of its data items have identical values when the update transaction terminates. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 5: Workflow of processing a database user's SQL Insert query</p>
+<p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
 
  Step 1: A database user establishes a connection to Vault's Query Router with Vault's JDBC Driver and sends a SQL Insert query to Vault's Query Router with the connection.               
 
- Step 2: The database updates should be performed when all replicas are in mutually consistent state (all the replicas of each of its data items have identical values). Vault's Query Router submits the SQL Insert query (query job) to the job queue in increasing timestamp order. Though timestamping, job executions are ordered based on timestamp.
+ Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
- 
- Step 4: Updates the status of the SQL Insert query from 'Pending' to 'Processing' in the job queue to inhibit initiation of database migration or database replication within the cluster.
-
- Step 5: If no database migration job or database replication job is being executed by Vault's Deployment Master, then the SQL Insert query could be executed. Otherwise, the status of the SQL Insert query is restored to 'Pending' in the job queue for the next execution attempt.
-
- Step 6: The eager update propagation approaches apply the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. The eager update propagation is completed since all replicas of each of its data items have identical values when the update transaction terminates.
+ Step 3-5: Applies the changes to all the replicas within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. All replicas of each of its data items have identical values when the update transaction terminates.
 
 ### b. Query request with SQL Select query
-SQL Select query will return consistent results no matter which parallel database is queried since all parallel database in the cluster are mutually consistent.
+SQL Select query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
-<p align="center">Figure 6: Workflow of processing a database user's SQL Select query</p>
+<p align="center">Figure 5: Workflow of processing a database user's SQL Select query</p>
 
- Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. Vault's Query Router identifies the available parallel database by checking the amount of query executions on each parallel database in the cluster. The fewer query executions on the parallel database, the less workload there will be. The parallel database with the least workload in the cluster will be chosen for the database connection.
+ Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. Vault's Query Router identifies the available parallel database instance by checking the amount of query executions on each parallel database instance in the cluster. The fewer query executions on the parallel database instance, the less workload there will be. The parallel database instance with the least workload in the cluster will be chosen for the database connection.
 
  Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As Vault's Query Router finds that PDB0 has the least workload in step 1. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0.
+ Step 3: As Vault's Query Router finds that parallel database instance PDB0 has the least workload in step 1. Vault's Query Router connects to parallel database instance PDB0 and routes the SQL Select query to parallel database instance PDB0.
