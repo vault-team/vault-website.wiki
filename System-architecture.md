@@ -70,7 +70,7 @@ The below sections are three workflow examples demonstrating the interactions be
 Vault's Deployment Master executes consolidation according to the deployment plan when the performance SLA guarantee of tenants is violated. New tenants, over-active tenants and tenants in tenant-groups with de-registered tenants will get consolidated to ensure that the maximum number of active tenants in the cluster does not exceed R for P% of time.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/consolidation.png" width="680" height="390" align="center"></p> 
-<p align="center">Figure 3: Workflow of VaultTeam's database migration</p>
+<p align="center">Figure 3: Workflow of consolidation execution</p>
 
 Step 1: Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.  
 
