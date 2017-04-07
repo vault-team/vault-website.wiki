@@ -13,11 +13,11 @@ Vault consists of seven main components:
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/deployment_plan.png" width="550" height="120" align="center"></p>
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/deployment_plan.png" width="850" height="120" align="center"></p>
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster involves one or more parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In case, the replication factor is 3. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster.
+A cluster is a collection of parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In figure 1, the replication factor is 3, so cluster hold 3 parallel database instances. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster and also parallel database instance PDB3, parallel database instance PDB4 and parallel database instance PDB5 are in the same cluster.
 
 Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
 
