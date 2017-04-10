@@ -17,7 +17,7 @@ Vault consists of seven main components:
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster is a collection of parallel database instances (with the same requested number of nodes) depending on the replication factor defined by the service provider. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In figure 1, the replication factor is 3, so cluster hold 3 parallel database instances. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster and also parallel database instance PDB3, parallel database instance PDB4 and parallel database instance PDB5 are in the same cluster.
+A cluster involves replication on tenants' data to create A parallel database instances (with the same requested number of nodes) where A is the replication factor. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In figure 1, the replication factor is 3, so cluster holds 3 parallel database instances. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster and also parallel database instance PDB3, parallel database instance PDB4 and parallel database instance PDB5 will be grouped into the same cluster.
 
 Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
 
@@ -25,9 +25,9 @@ Based on tenant activities, a replication factor R (specified by service provide
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deploys tenants onto parallel database instances as indicated by the deployment plan.  
 
- * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: SQL IUD query (see section 3a) and SQL Select query (see section 3b). 
+ * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: write query (see section 3a) and read query (see section 3b). 
   
-The below sections are three workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
+The sections below are three workflow examples demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
 
 ## 1. When a parallel database instance is created
 
@@ -81,8 +81,8 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
  Step 4: Vault's Deployment Master consolidates tenant T1, tenant T4, tenant T5 and tenant T6 in the same cluster as the deployment plan shown in figure 1.    
 
 ## 3. When a database user's query request is sent
-### a. Query request with SQL IUD query
-SQL IUD query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
+### a. Query request with write query
+A write query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
@@ -91,16 +91,16 @@ SQL IUD query should apply the changes to all parallel database instances in the
 
  Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3-5: Applies the changes to all the parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
+ Step 3: Applies the changes to all the parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
 
-### b. Query request with SQL Select query
-SQL Select query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
+### b. Query request with a read query
+A read query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 5: Workflow of processing a database user's SQL Select query</p>
 
- Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router. Vault's Query Router identifies the available parallel database instance by checking the amount of query executions on each parallel database instance in the cluster. The fewer query executions on the parallel database instance, the less workload there will be. The parallel database instance with the least workload in the cluster will be chosen for the database connection.
+ Step 1: A database user establishes a connection with Vault's JDBC Driver and sends a SQL Select query to Vault's Query Router.  
 
  Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As Vault's Query Router finds that parallel database instance PDB0 has the least workload in step 1. Vault's Query Router connects to parallel database instance PDB0 and routes the SQL Select query to parallel database instance PDB0.
+ Step 3: As all parallel database instances in the cluster are free, query gets routed to parallel database instance PDB0. Vault's Query Router connects to parallel database instance PDB0 and routes the SQL Select query to parallel database instance PDB0.
