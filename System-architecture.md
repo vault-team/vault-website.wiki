@@ -9,19 +9,21 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit access to Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive tenant activities. Tenant activities indicate the query activities of tenants on the parallel database instance(s) in a particular time period. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive tenant activities. 
+
+Tenant activities indicate query requests carried out by the tenants in a particular time period. Tenant activities can be represented as (a<sub>1</sub>,a<sub>2</sub>,...,a<sub>n</sub>) between 1-st epoch and n-th epoch where a<sub>k</sub>=1 if the tenant is active in the k-th epoch or a<sub>k</sub>=0 otherwise. For example, tenant T1's activity is represented as (1,1,1,0,0), meaning that it was active from 1-st epoch to 3-rd epoch and inactive from 4-th epoth to 5-th epoch. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
-<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/deployment_plan.png" width="850" height="120" align="center"></p>
+<p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/deployment_plan.png" width="900" height="150" align="center"></p>
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster is formed by replicating tenants' data R times to create R parallel database instances (data copies) where R is the replication factor (specified by the service provider for high availability). The cluster design describes how parallel database instances are arranged into clusters. As figure 1 shows, two clusters are under the replication factor R = 3. PDB0, PDB1, and PDB2 are grouped into the first cluster and PDB3, PDB4 and PDB5 are grouped into the second cluster. 
+A cluster is formed by replicating tenants' data R times to create R parallel database instances (data copies) where R is the replication factor (specified by the service provider for high availability). The cluster design describes how parallel database instances are arranged into clusters. As figure 1 shows, two clusters are under the replication factor R = 3. PDB0, PDB1, and PDB2 are grouped into cluster1 and PDB3, PDB4 and PDB5 are grouped into cluster2. 
 
 Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to PDB0, PDB1 and PDB2.  
 
-Based on tenant activities, a replication factor and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+Based on the tenant activities, replication factor and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deploys tenants onto parallel database instances as indicated by the deployment plan.  
 
@@ -34,7 +36,7 @@ The sections below are three workflow examples demonstrating the interactions be
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/create-parallel-database-instances.png" width="980" height="520" align="center"></p> 
 <p align="center">Figure 2: Workflow of a parallel database instance creation</p>
 
- Step 1: Tenants and service providers provide authentication credentials to log in Vault's Dashboard.  
+ Step 1: Tenants or service providers provide authentication credentials to log in Vault's Dashboard.  
 
  Step 2: The credentials received from Vault's Dashboard will be validated against OpenStack's Keystone.
   
@@ -42,11 +44,11 @@ The sections below are three workflow examples demonstrating the interactions be
 
  Step 4: Vault's Dashboard invokes Vault's API server to create a parallel database instance.  
 
- Step 5: Vault's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access of the tenant to Vault services.   
+ Step 5: Vault's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access to Vault services.   
 
  Step 6: Vault's API server requests Trove to create a parallel database instance. Specifically, Vault's API server invokes [Trove's API server](https://wiki.openstack.org/wiki/Trove#trove-api) (an entry point of Trove to receive the database operation requests) to create a cluster.   
 
- Step 7: Trove's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access of the tenant to Trove components.  
+ Step 7: Trove's API server authenticates the credentials of the tenant against OpenStack's Keystone to permit access to Trove components.  
 
  Step 8: Trove's API server posts a message of cluster creation to Trove's message bus (communication mechanism among Trove's components).  
 
@@ -54,15 +56,15 @@ The sections below are three workflow examples demonstrating the interactions be
 
  Step 10: Trove's Task Manager makes API call to OpenStack's [Nova](http://docs.openstack.org/developer/nova/) (supports the deployment and management of virtual machines in OpenStack cloud) to create a cluster.  
  
- Step 11: OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a qcow2, ISO or img file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova while creating virtual machines.  
+ Step 11: OpenStack's Nova locates the virtual machine image in OpenStack's [Glance](http://docs.openstack.org/developer/glance/) (holds the virtual machine image which typically is a QCOW2, ISO or IMG file) to create virtual machines. The virtual machine image contains an operating system, so OpenStack's Glance delivers the virtual machine image to OpenStack's Nova while creating virtual machines.  
  
- Step 12: OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to network.   
+ Step 12: OpenStack's Nova also requests OpenStack's [Neutron](http://docs.openstack.org/developer/neutron/) (provides a variety of networking options for OpenStack cloud like router, firewall and DHCP server) to attach virtual machines to the network.   
 
  Step 13: Trove's Task Manager makes API call to OpenStack's [Cinder](http://docs.openstack.org/developer/cinder/) (provides persistent base storage or additional storage to virtual machines) to create a persistent base storage and mount the persistent base storage on virtual machines.  
 
- Step 14: Trove's Task Manager leaves a message to invoke [Trove's Guest Agent](https://wiki.openstack.org/wiki/Trove#trove-guestagent) (runs on the virtual machine which allows other Trove components performing database operations on the database) to create database in its virtual machine.   
+ Step 14: Trove's Task Manager leaves a message to invoke [Trove's Guest Agent](https://wiki.openstack.org/wiki/Trove#trove-guestagent) (runs on the virtual machine which allows other Trove components performing database operations on the database) to create a database in its virtual machine.   
 
- Step 15: Trove's Guest Agent receives the message to install and configure the database engine in virtual machine(s).  
+ Step 15: Trove's Guest Agent receives the message to install and configure the database engine in the virtual machine(s).  
 
  Step 16: The parallel database instance is created and Vault's API server updates the parallel database instance information in Vault's backend database.  
  
@@ -74,27 +76,27 @@ Vault's Deployment Master executes consolidation according to the deployment pla
 
 Step 1: Vault's Tenant Activity Monitor collects the query history of tenants from Vault's backend database. It derives tenant activities from the query history.  
 
- Step 2: The information will be transferred to Vault's Deployment Advisor including performance SLA guarantee, replication factor and tenant activities.  
+ Step 2: The information will be transferred to Vault's Deployment Advisor including the replication factor, performance SLA guarantee and tenant activities.  
 
  Step 3: Vault's Deployment Advisor generates deployment plan based on the information received in step 2. Figure 1 shows the deployment plan and it will be transferred to Vault's Deployment Master for further execution. 
 
- Step 4: Vault's Deployment Master consolidates tenant T1, tenant T4, tenant T5 and tenant T6 in the same cluster as the deployment plan shown in figure 1.    
+ Step 4: Vault's Deployment Master consolidates tenant T1, tenant T4, tenant T5 and tenant T6 in cluster1 as the deployment plan shown in figure 1.    
 
 ## 3. When a database user's query request is sent
 ### a. Query request with write query
-A write query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With ROWA (read-one write-all) protocols, write queries are sent to all parallel database instances. ROWA protocols ensure that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
+A write query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With the ROWA (read-one write-all) protocol, write queries are sent to all parallel database instances. The ROWA protocol ensures that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
 
- Step 1: A database user establishes a connection to Vault's Query Router with Vault's JDBC Driver and sends a SQL Insert query to Vault's Query Router with the connection.               
+ Step 1: A database user establishes a connection to Vault's Query Router with Vault's JDBC Driver and sends a SQL Insert query to Vault's Query Router.               
 
  Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: Applies the changes to all parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
+ Step 3: Applies the changes to all parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in cluster1. It sends the SQL Insert query to PDB0, PDB1 and PDB2. Data items of each parallel database instance in cluster1 have identical values when the update transaction terminates.
 
 ### b. Query request with a read query
-A read query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
+A read query will return consistent results no matter which parallel database instance is queried since all parallel database instances in cluster1 are mutually consistent. With the ROWA protocol, a read query is sent to one of the parallel database instances to return results.
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 5: Workflow of processing a database user's SQL Select query</p>
@@ -103,4 +105,4 @@ A read query will return consistent results no matter which parallel database in
 
  Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As all parallel database instances in the cluster are free, the query gets routed to PDB0. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0.
+ Step 3: As all parallel database instances in cluster1 are free, the SQL Select query gets routed to PDB0. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0. More details about query routing algorithm could be found here: [Parallel Analytics as a Service](http://dl.acm.org/citation.cfm?doid=2463676.2463714), SIGMOD 2013.
