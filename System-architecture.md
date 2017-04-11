@@ -9,9 +9,7 @@ Vault consists of seven main components:
 
  * API Server: is an entry point of Vault which enables tenants and service providers to use the services of Vault. It authenticates the credentials of tenants and service providers against OpenStack's [Keystone](http://docs.openstack.org/developer/keystone) (authenticates the credentials to permit the use of the service of Vault, Trove and OpenStack) to permit access to Vault services.
 
- * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive tenant activities. 
-
-Tenant activities indicate query requests carried out by the tenants in a particular time period. Tenant activities can be represented as (a<sub>1</sub>,a<sub>2</sub>,...,a<sub>n</sub>) between 1-st epoch and n-th epoch where a<sub>k</sub>=1 if the tenant is active in the k-th epoch or a<sub>k</sub>=0 otherwise. For example, tenant T1's activity is represented as (1,1,1,0,0), meaning that it was active from 1-st epoch to 3-rd epoch and inactive from 4-th epoch to 5-th epoch. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
+ * Tenant Activity Monitor: collects the query history of tenants from Vault's backend database to derive tenant activities. Tenant activities indicate query requests carried out by the tenants in a particular time period. Tenant activities can be represented as (a<sub>1</sub>,a<sub>2</sub>,...,a<sub>n</sub>) between 1-st epoch and n-th epoch where a<sub>k</sub>=1 if the tenant is active in the k-th epoch or a<sub>k</sub>=0 otherwise. For example, tenant T1's activity is represented as (1,1,1,0,0), meaning that it was active from 1-st epoch to 3-rd epoch and inactive from 4-th epoch to 5-th epoch. Information including tenant activities will be passed to Vault's Deployment Advisor for further processing.
 
  * Deployment Advisor: generates deployment plan which includes cluster design and tenant placement. 
 
