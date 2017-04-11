@@ -105,4 +105,4 @@ A read query will return consistent results no matter which parallel database in
 
  Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As all parallel database instances in cluster1 are free, the SQL Select query gets routed to PDB0. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0. More details about query routing algorithm could be found here: [Parallel Analytics as a Service](http://dl.acm.org/citation.cfm?doid=2463676.2463714), SIGMOD 2013.
+ Step 3: As all parallel database instances in cluster1 are free, the SQL Select query gets routed to PDB0. More details about query routing algorithm could be found here: [Parallel Analytics as a Service](http://dl.acm.org/citation.cfm?doid=2463676.2463714), SIGMOD 2013.
