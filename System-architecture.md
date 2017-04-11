@@ -3,7 +3,7 @@
 Each OpenStack service has its own RESTful API. Vault interacts with OpenStack services through their RESTful API to avoid reimplementation of the existing functionality. The following sections introduce the components of Vault and explain how Vault interacts with [Trove](http://docs.openstack.org/developer/trove/) (provisioning and managing database instances in OpenStack cloud) and OpenStack.
 
 Vault consists of seven main components:
- * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances through Vault's Dashboard.
+ * Dashboard: is built on OpenStack's [Horizon](https://wiki.openstack.org/wiki/Horizon) (OpenStack default web-based dashboard). Service providers and tenants can monitor, provision and manage the parallel database instances (PDBs) through Vault's Dashboard.
 
  * Backend Database: stores information about tenants and parallel database instances including query history (tracks all SQL queries) of each tenant.
 
@@ -17,11 +17,11 @@ Vault consists of seven main components:
 
 <p align="center">Figure 1: Deployment plan</p>
 
-A cluster involves replication on tenants' data to create A parallel database instances (with the same requested number of nodes) where A is the replication factor. Each parallel database instance in the cluster holds identical tenants' data. The cluster design describes how parallel database instances are arranged into clusters. In figure 1, the replication factor is 3, so cluster holds 3 parallel database instances. Figure 1 shows that parallel database instance PDB0, parallel database instance PDB1, and parallel database instance PDB2 will be grouped into the same cluster and also parallel database instance PDB3, parallel database instance PDB4 and parallel database instance PDB5 will be grouped into the same cluster.
+A cluster is formed by replicating tenants' data R times to create R parallel database instances (data copies) where R is the replication factor (specified by the service provider for high availability). The cluster design describes how parallel database instances are arranged into clusters. As figure 1 shows, two clusters are under the replication factor R = 3. PDB0, PDB1, and PDB2 are grouped into the first cluster and PDB3, PDB4 and PDB5 are grouped into the second cluster. 
 
-Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to parallel database instance PDB0, parallel database instance PDB1 and parallel database instance PDB2.  
+Tenant placement specifies which parallel database instance(s) a tenant should be deployed on. Figure 1 shows that the deployment plan assigns tenant T1, tenant T4, tenant T5 and tenant T6 to PDB0, PDB1 and PDB2.  
 
-Based on tenant activities, a replication factor R (specified by service providers for high availability) and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
+Based on tenant activities, a replication factor and performance SLA guarantee P (specified by service providers which ensure all the tenants can still meet their SLA for a P% after consolidation), the deployment plan is generated and passed to Vault's Deployment Master. 
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deploys tenants onto parallel database instances as indicated by the deployment plan.  
 
@@ -91,7 +91,7 @@ A write query should apply the changes to all parallel database instances in the
 
  Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: Applies the changes to all the parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to parallel database instance PDB0, then to parallel database instance PDB1 for continuous updates and finally to parallel database instance PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
+ Step 3: Applies the changes to all parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in the cluster. First, it sends the SQL Insert query to PDB0, then to PDB1 for continuous updates and finally to PDB2. Data items of each parallel database instance in the cluster have identical values when the update transaction terminates.
 
 ### b. Query request with a read query
 A read query will return consistent results no matter which parallel database instance is queried since all parallel database instances in the cluster are mutually consistent. With ROWA protocols, a read query is sent to one of the parallel database instances to return results.
@@ -103,4 +103,4 @@ A read query will return consistent results no matter which parallel database in
 
  Step 2: The SQL Select query is recorded in Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: As all parallel database instances in the cluster are free, query gets routed to parallel database instance PDB0. Vault's Query Router connects to parallel database instance PDB0 and routes the SQL Select query to parallel database instance PDB0.
+ Step 3: As all parallel database instances in the cluster are free, the query gets routed to PDB0. Vault's Query Router connects to PDB0 and routes the SQL Select query to PDB0.
