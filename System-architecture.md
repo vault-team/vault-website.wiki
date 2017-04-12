@@ -82,7 +82,7 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
 
 ## 3. When a database user's query request is sent
 ### a. Query request with write query
-A write query should apply the changes to all parallel database instances in the cluster whereby Vault enforces strong mutual consistency criteria among the cluster. With the ROWA (read-one write-all) protocol, write queries are sent to all parallel database instances. The ROWA protocol ensures that data items of each parallel database instance in the cluster have identical values when the update transaction terminates. 
+Write queries are performed on all parallel database instances in the cluster using the ROWA (read-one write-all) protocol whereby to enforce strong mutual consistency among the cluster.  
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
@@ -91,7 +91,7 @@ A write query should apply the changes to all parallel database instances in the
 
  Step 2: The SQL Insert query is recorded within Vault's backend database to keep track of the query history of the tenant.
 
- Step 3: Applies the changes to all parallel database instances in the cluster within the update transaction. Vault's Query Router starts the update transaction in cluster1. It sends the SQL Insert query to PDB0, PDB1 and PDB2. Data items of each parallel database instance in cluster1 have identical values when the update transaction terminates.
+ Step 3: Applies the changes to all parallel database instances in the cluster. Vault's Query Router sends the SQL Insert query to PDB0, PDB1 and PDB2. 
 
 ### b. Query request with a read query
 A read query will return consistent results no matter which parallel database instance is queried since all parallel database instances in cluster1 are mutually consistent. With the ROWA protocol, a read query is sent to one of the parallel database instances to return results.
