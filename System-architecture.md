@@ -25,7 +25,7 @@ Based on the tenant activities, replication factor and performance SLA guarantee
 
  * Deployment Master: executes consolidation according to the deployment plan devised by Vault's Deployment Advisor. Vault's Deployment Master creates parallel database instances and deploys tenants onto parallel database instances as indicated by the deployment plan.  
 
- * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: write query (see section 3a) and read query (see section 3b). 
+ * Query Router: determines to which parallel database instance(s) a query should be routed. Vault's Query Router routes queries based on the categories of the SQL query. SQL queries are divided into two major categories: IUD Queries (see section 3a) and SELECT Queries (see section 3b). 
   
 The sections below are three workflows demonstrating the interactions between Vault, Trove and OpenStack when (1) a parallel database instance is created, (2) performance SLA guarantee of tenants is violated, (3) a database user's query request is sent.
 
@@ -82,7 +82,7 @@ Step 1: Vault's Tenant Activity Monitor collects the query history of tenants fr
 
 ## 3. When a database user's query request is sent
 Vault uses ROWA (read-one write-all) to enforce strong mutual consistency among the parallel database instances in a cluster.
-### a. Query request with write query
+### a. IUD Queries
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/insert_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 4: Workflow of processing a database user's SQL Insert query</p>
@@ -93,7 +93,7 @@ Vault uses ROWA (read-one write-all) to enforce strong mutual consistency among 
 
  Step 3: Vault's Query Router sends the SQL Insert query to PDB0, PDB1 and PDB2. The SQL Insert query is performed on all parallel database instances in cluster1.
 
-### b. Query request with a read query
+### b. SELECT Queries
 
 <p align="center"><img src="https://github.com/polyu-vault/vault-website/blob/master/guide_img/select_query.png" width="980" height="420" align="center"></p> 
 <p align="center">Figure 5: Workflow of processing a database user's SQL Select query</p>
